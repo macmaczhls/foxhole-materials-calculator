@@ -18,6 +18,11 @@ import {
   RawResources,
 } from "./domain";
 
+/**
+ * Full stuff catalog for search / inventory UI.
+ * Vehicle entries come from pack name registries via `availableVehicleMaterials`
+ * (derived once in the collector — no per-category materials arrays).
+ */
 export const availableMaterials: Stuff[] = [
   { name: RawResources.Salvage },
   { name: RawResources.Components },

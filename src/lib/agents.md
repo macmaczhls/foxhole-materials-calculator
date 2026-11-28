@@ -12,7 +12,7 @@ Each pack owns:
 - **recipes** — `Map` of Stuff → recipe list (use `createRecipe` from `src/lib/recipes/base.ts`)
 - **wikiTypes** — wiki `vehicles.type` values for this chapter
 
-Stuff-list entries and wiki chapter paths are derived from the pack (`materialsFromNames`, `chapterMapFromPack`). Register a new category by adding its pack to `vehicleCategoryPacks` in `src/lib/vehicles/index.ts`.
+Stuff-list entries are derived once by the pack collector (`materialsFromNames` over pack names → `availableVehicleMaterials`). Do **not** add a per-category `*Materials` array. Wiki chapter paths use `chapterMapFromPack` / pack `wikiTypes`. Register a new category by adding its pack to `vehicleCategoryPacks` in `src/lib/vehicles/index.ts`.
 
 ## Adding an icon for a new vehicle
 

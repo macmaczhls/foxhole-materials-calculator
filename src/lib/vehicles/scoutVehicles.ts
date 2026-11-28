@@ -1,9 +1,6 @@
 /** Placeholder pack for future scout vehicles (non-tank). */
 import { IRecipe } from "../domain";
-import {
-  VehicleCategoryPack,
-  materialsFromNames,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum ScoutVehicles {}
 
@@ -21,6 +18,3 @@ export const scoutVehiclesPack: VehicleCategoryPack = {
   wikiTypes: scoutVehiclesWikiTypes,
 };
 
-export const scoutVehiclesMaterials = materialsFromNames(
-  ScoutVehicles as unknown as Record<string, string>
-);

@@ -3,7 +3,6 @@ import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import {
   VehicleCategoryPack,
-  materialsFromNames,
   chapterMapFromPack,
 } from "./pack";
 
@@ -383,9 +382,6 @@ export const fieldWeaponsPack: VehicleCategoryPack = {
   recipes: fieldWeaponRecipes,
   wikiTypes: fieldWeaponsWikiTypes,
 };
-
-/** Stuff list entries derived from names (compat for #587 callers). */
-export const fieldWeaponsMaterials = materialsFromNames(FieldWeapons);
 
 /** Wiki chapter map derived from pack wiki types (compat re-export). */
 export const fieldWeaponsChapterMap = chapterMapFromPack(fieldWeaponsPack);

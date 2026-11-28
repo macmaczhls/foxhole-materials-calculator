@@ -1,5 +1,7 @@
 /**
  * Integrity checks for the split Vehicles / icons / chapter registries.
+ * Vehicle stuff-list entries are derived from pack names (no per-category
+ * materials arrays).
  */
 import { ICONS_MAP } from "../lib/constants";
 import { Vehicles, availableMaterials } from "../lib/models";
@@ -7,8 +9,12 @@ import {
   InfantryCars,
   NavalVehicles,
   availableVehicleMaterials,
+  materialsFromNames,
+  vehicleCategoryPacks,
   vehicleIcons,
 } from "../lib/vehicles";
+import * as ambulancesModule from "../lib/vehicles/ambulances";
+import * as navalVehiclesModule from "../lib/vehicles/navalVehicles";
 import {
   WIKI_TYPE_CHAPTER_MAP,
   infantryCarsChapterMap,
@@ -24,14 +30,23 @@ describe("split vehicle registries", () => {
     expect(Vehicles.OBrienWarsmithV215).toBe(InfantryCars.OBrienWarsmithV215);
   });
 
-  test("availableVehicleMaterials covers every Vehicles value", () => {
-    const names = new Set(availableVehicleMaterials.map((s) => s.name));
-    for (const name of Object.values(Vehicles)) {
-      expect(names.has(name)).toBe(true);
-    }
+  test("availableVehicleMaterials is derived from pack names", () => {
+    const derived = vehicleCategoryPacks.flatMap((pack) =>
+      materialsFromNames(pack.names)
+    );
+    expect(availableVehicleMaterials).toEqual(derived);
     expect(availableVehicleMaterials).toHaveLength(
       Object.values(Vehicles).length
     );
+  });
+
+  test("category packs do not export pass-through materials arrays", () => {
+    expect(
+      Object.keys(ambulancesModule).some((key) => key.endsWith("Materials"))
+    ).toBe(false);
+    expect(
+      Object.keys(navalVehiclesModule).some((key) => key.endsWith("Materials"))
+    ).toBe(false);
   });
 
   test("availableMaterials includes all vehicle materials", () => {
