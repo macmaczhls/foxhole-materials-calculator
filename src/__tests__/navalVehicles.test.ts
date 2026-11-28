@@ -29,6 +29,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Blacksteele,
         Vehicles.BMSBowhead,
         Vehicles.BMSBluefin,
+        Vehicles.Nakki,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -60,6 +61,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Blacksteele,
         Vehicles.BMSBowhead,
         Vehicles.BMSBluefin,
+        Vehicles.Nakki,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -96,6 +98,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.Blacksteele)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.BMSBowhead)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.BMSBluefin)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.Nakki)).toBe(true);
     });
   });
 
@@ -218,6 +221,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Blacksteele,
         Vehicles.BMSBowhead,
         Vehicles.BMSBluefin,
+        Vehicles.Nakki,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -1175,6 +1179,52 @@ describe("Naval Vehicles", () => {
       expect(result.initial).toEqual([
         { stuff: Materials.NavalHullSegments, count: 75 },
         { stuff: Materials.NavalShellPlating, count: 75 },
+      ]);
+    });
+  });
+
+  describe("Nakki (Submarine)", () => {
+    let nakkiRecipes: IRecipe[];
+    let nakkiRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      nakkiRecipes = RecipiesByStuff.get(Vehicles.Nakki)!;
+      nakkiRecipeTree = {
+        stuff: Vehicles.Nakki,
+        selectedRecipe: nakkiRecipes[0],
+        recipes: nakkiRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct dry dock recipe requirements", () => {
+      const recipe = nakkiRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 15 },
+        { stuff: Materials.NavalShellPlating, count: 15 },
+      ]);
+      expect(recipe.produced).toEqual([{ stuff: Vehicles.Nakki, count: 1 }]);
+    });
+
+    test("has only dry dock recipe (no mass production)", () => {
+      expect(nakkiRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(nakkiRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 15 },
+        { stuff: Materials.NavalShellPlating, count: 15 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(nakkiRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 45 },
+        { stuff: Materials.NavalShellPlating, count: 45 },
       ]);
     });
   });
