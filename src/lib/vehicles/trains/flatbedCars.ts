@@ -12,6 +12,7 @@ export enum FlatbedCars {
   BMSRoadhouse = "BMS Roadhouse",
   BMSBlackBolt = "BMS Black Bolt",
   BMSBloodtender = "BMS Bloodtender",
+  TempestCannonRA2 = "Tempest Cannon RA-2",
 }
 
 /** Icon map entries for trains/flatbedCars vehicles. */
@@ -21,6 +22,7 @@ export const flatbedCarsIcons: ReadonlyArray<readonly [string, string]> = [
   [FlatbedCars.BMSRoadhouse, "TrainCabooseItemIcon"],
   [FlatbedCars.BMSBlackBolt, "TrainEngineVehicleIcon"],
   [FlatbedCars.BMSBloodtender, "TrainHospitalItemIcon"],
+  [FlatbedCars.TempestCannonRA2, "TrainLRArtilleryVehicleIcon"],
 ];
 
 // BMS Longrider (Flatbed Car) recipes
@@ -90,12 +92,29 @@ const bmsBloodtenderRecipes: IRecipe[] = [
   ),
 ];
 
+// Tempest Cannon RA-2 (Long-Range Artillery Car) recipes
+const tempestCannonRA2Recipes: IRecipe[] = [
+  // Large Assembly Station: 285 x Steel Construction Materials + 95 x Assembly Materials III + 105 x Assembly Materials IV + 105 x Assembly Materials V + 35 x Rare Alloys + 45 x Thermal Shielding → 1 x Tempest Cannon RA-2
+  createRecipe(
+    [
+      { stuff: Materials.SteelConstructionMaterials, count: 285 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 95 },
+      { stuff: Materials.AssemblyMaterialsIV, count: 105 },
+      { stuff: Materials.AssemblyMaterialsV, count: 105 },
+      { stuff: Materials.RareAlloys, count: 35 },
+      { stuff: Materials.ThermalShielding, count: 45 },
+    ],
+    [{ stuff: FlatbedCars.TempestCannonRA2, count: 1 }]
+  ),
+];
+
 export const flatbedCarRecipes = new Map<string, IRecipe[]>([
   [FlatbedCars.BMSLongrider, bmsLongriderRecipes],
   [FlatbedCars.BMSRockhold, bmsRockholdRecipes],
   [FlatbedCars.BMSRoadhouse, bmsRoadhouseRecipes],
   [FlatbedCars.BMSBlackBolt, bmsBlackBoltRecipes],
   [FlatbedCars.BMSBloodtender, bmsBloodtenderRecipes],
+  [FlatbedCars.TempestCannonRA2, tempestCannonRA2Recipes],
 ]);
 
 /** Wiki types owned by this category pack. */
