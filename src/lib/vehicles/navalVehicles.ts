@@ -34,6 +34,7 @@ export enum NavalVehicles {
   ACbTrident = 'AC-b "Trident"',
   Mercy = "Mercy",
   Poseidon = "Poseidon",
+  RonanFathomer68A4 = "68A-4 Ronan Fathomer",
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -65,6 +66,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.ACbTrident, "LargeShipSubmarineCIcon"],
   [NavalVehicles.Mercy, "LargeShipBattleshipAircraftWIcon"],
   [NavalVehicles.Poseidon, "LargeshipAircraftCIcon"],
+  [NavalVehicles.RonanFathomer68A4, "LightBoatInfantryWVehicleIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -394,6 +396,30 @@ const k81eSombreRecipes: IRecipe[] = [
   ),
 ];
 
+// 68A-4 Ronan Fathomer (Warden Infantry Boat) recipes
+const ronanFathomer68A4Recipes: IRecipe[] = [
+  // Shipyard production: 250 x Basic Materials → 1 x 68A-4 Ronan Fathomer
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 250 }],
+    [{ stuff: NavalVehicles.RonanFathomer68A4, count: 1 }]
+  ),
+  // Mass Production Factory: 1800 x Basic Materials → 3 crates of 3 x 68A-4 Ronan Fathomer (9 total)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 1800 }],
+    [{ stuff: NavalVehicles.RonanFathomer68A4, count: 9 }]
+  ),
+  // Mass Production Factory: 2250 x Basic Materials → 4 crates of 3 x 68A-4 Ronan Fathomer (12 total)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 2250 }],
+    [{ stuff: NavalVehicles.RonanFathomer68A4, count: 12 }]
+  ),
+  // Mass Production Factory: 2625 x Basic Materials → 5 crates of 3 x 68A-4 Ronan Fathomer (15 total)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 2625 }],
+    [{ stuff: NavalVehicles.RonanFathomer68A4, count: 15 }]
+  ),
+];
+
 // Rinnspeir Ornitier-Class Gunship (Warden Gunship) recipes
 const rinnspeirOrnitierRecipes: IRecipe[] = [
   // Shipyard production: 450 x Basic Materials → 1 x Rinnspeir Ornitier-Class Gunship
@@ -590,6 +616,7 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.ACbTrident, acbTridentRecipes],
   [NavalVehicles.Mercy, mercyRecipes],
   [NavalVehicles.Poseidon, poseidonRecipes],
+  [NavalVehicles.RonanFathomer68A4, ronanFathomer68A4Recipes],
 ]);
 
 /** Wiki types owned by this category pack. */
