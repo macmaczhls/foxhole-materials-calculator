@@ -26,6 +26,7 @@ describe("split vehicle registries", () => {
     expect(Vehicles.BMSBluefin).toBe(NavalVehicles.BMSBluefin);
     expect(Vehicles.Nakki).toBe(NavalVehicles.Nakki);
     expect(Vehicles.TummlerByVAC).toBe(NavalVehicles.TummlerByVAC);
+    expect(Vehicles.Conqueror).toBe(NavalVehicles.Conqueror);
     expect(Vehicles.AegisSteelbreakerK5a).toBe(
       InfantryCars.AegisSteelbreakerK5a
     );
