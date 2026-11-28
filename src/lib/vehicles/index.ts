@@ -188,6 +188,13 @@ import {
   torpedoBomberAircraftsPack,
 } from "./aircrafts/torpedoBomberAircrafts";
 import {
+  DiveBomberAircrafts,
+  diveBomberAircraftsIcons,
+  diveBomberAircraftsChapterMap,
+  diveBomberAircraftRecipes,
+  diveBomberAircraftsPack,
+} from "./aircrafts/diveBomberAircrafts";
+import {
   ScoutVehicles,
   scoutVehiclesIcons,
   scoutVehicleRecipes,
@@ -222,6 +229,7 @@ export const vehicleCategoryPacks: readonly VehicleCategoryPack[] = [
   amphibiousFighterAircraftsPack,
   heavyBomberAircraftsPack,
   torpedoBomberAircraftsPack,
+  diveBomberAircraftsPack,
   scoutVehiclesPack,
 ];
 
@@ -260,6 +268,7 @@ export const Vehicles = {
   ...AmphibiousFighterAircrafts,
   ...HeavyBomberAircrafts,
   ...TorpedoBomberAircrafts,
+  ...DiveBomberAircrafts,
 } as const;
 
 export type Vehicles = (typeof Vehicles)[keyof typeof Vehicles];
@@ -407,6 +416,11 @@ export {
   torpedoBomberAircraftsChapterMap,
   torpedoBomberAircraftRecipes,
   torpedoBomberAircraftsPack,
+  DiveBomberAircrafts,
+  diveBomberAircraftsIcons,
+  diveBomberAircraftsChapterMap,
+  diveBomberAircraftRecipes,
+  diveBomberAircraftsPack,
   ScoutVehicles,
   scoutVehiclesIcons,
   scoutVehicleRecipes,
