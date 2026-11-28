@@ -41,6 +41,11 @@ describe("wikiVehicleSync chapter maps by category", () => {
     expect(mapWikiTypeToChapter("Liquid Transport Ship")).toBe(
       "navalVehicles.ts"
     );
+    expect(navalVehiclesChapterMap["Aircraft Carrier"]).toBe(
+      "navalVehicles.ts"
+    );
+    expect(mapWikiTypeToChapter("Aircraft Carrier")).toBe("navalVehicles.ts");
+    expect(isUnmappedWikiType("Aircraft Carrier")).toBe(false);
   });
 
   test("fighter aircraft chapter map", () => {
@@ -124,13 +129,11 @@ describe("wikiVehicleSync chapter maps by category", () => {
     ).toBe("aircrafts/amphibiousScoutAircrafts.ts");
   });
 
-  test("unmapped chapter map covers carrier and mech", () => {
+  test("unmapped chapter map covers mech and remaining gaps", () => {
     expect(unmappedChapterMap["Dive Bomber Aircraft"]).toBeUndefined();
-    expect(unmappedChapterMap["Aircraft Carrier"]).toBe("unmapped");
+    expect(unmappedChapterMap["Aircraft Carrier"]).toBeUndefined();
     expect(unmappedChapterMap.Mech).toBe("unmapped");
     expect(unmappedChapterMap["Torpedo Bomber Aircraft"]).toBeUndefined();
-    expect(mapWikiTypeToChapter("Aircraft Carrier")).toBeNull();
-    expect(isUnmappedWikiType("Aircraft Carrier")).toBe(true);
     expect(isUnmappedWikiType("Mech")).toBe(true);
     expect(isUnmappedWikiType("Light Tank")).toBe(false);
   });
