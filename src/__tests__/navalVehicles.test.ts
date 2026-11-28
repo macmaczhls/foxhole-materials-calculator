@@ -30,6 +30,7 @@ describe("Naval Vehicles", () => {
         Vehicles.BMSBowhead,
         Vehicles.BMSBluefin,
         Vehicles.Nakki,
+        Vehicles.TummlerByVAC,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -62,6 +63,7 @@ describe("Naval Vehicles", () => {
         Vehicles.BMSBowhead,
         Vehicles.BMSBluefin,
         Vehicles.Nakki,
+        Vehicles.TummlerByVAC,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -99,6 +101,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.BMSBowhead)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.BMSBluefin)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.Nakki)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.TummlerByVAC)).toBe(true);
     });
   });
 
@@ -222,6 +225,7 @@ describe("Naval Vehicles", () => {
         Vehicles.BMSBowhead,
         Vehicles.BMSBluefin,
         Vehicles.Nakki,
+        Vehicles.TummlerByVAC,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -1224,6 +1228,54 @@ describe("Naval Vehicles", () => {
 
       expect(result.initial).toEqual([
         { stuff: Materials.NavalHullSegments, count: 45 },
+        { stuff: Materials.NavalShellPlating, count: 45 },
+      ]);
+    });
+  });
+
+  describe("Tümmler by VAC (Liquid Transport Ship)", () => {
+    let tummlerByVACRecipes: IRecipe[];
+    let tummlerByVACRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      tummlerByVACRecipes = RecipiesByStuff.get(Vehicles.TummlerByVAC)!;
+      tummlerByVACRecipeTree = {
+        stuff: Vehicles.TummlerByVAC,
+        selectedRecipe: tummlerByVACRecipes[0],
+        recipes: tummlerByVACRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct dry dock recipe requirements", () => {
+      const recipe = tummlerByVACRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 8 },
+        { stuff: Materials.NavalShellPlating, count: 15 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.TummlerByVAC, count: 1 },
+      ]);
+    });
+
+    test("has only dry dock recipe (no mass production)", () => {
+      expect(tummlerByVACRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(tummlerByVACRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 8 },
+        { stuff: Materials.NavalShellPlating, count: 15 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(tummlerByVACRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 24 },
         { stuff: Materials.NavalShellPlating, count: 45 },
       ]);
     });
