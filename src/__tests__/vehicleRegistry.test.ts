@@ -27,6 +27,7 @@ describe("split vehicle registries", () => {
     expect(Vehicles.Nakki).toBe(NavalVehicles.Nakki);
     expect(Vehicles.TummlerByVAC).toBe(NavalVehicles.TummlerByVAC);
     expect(Vehicles.Conqueror).toBe(NavalVehicles.Conqueror);
+    expect(Vehicles.ACbTrident).toBe(NavalVehicles.ACbTrident);
     expect(Vehicles.AegisSteelbreakerK5a).toBe(
       InfantryCars.AegisSteelbreakerK5a
     );
