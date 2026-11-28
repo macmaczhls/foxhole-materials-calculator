@@ -35,6 +35,7 @@ describe("Naval Vehicles", () => {
         Vehicles.ACbTrident,
         Vehicles.Mercy,
         Vehicles.Poseidon,
+        Vehicles.RonanFathomer68A4,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -72,6 +73,7 @@ describe("Naval Vehicles", () => {
         Vehicles.ACbTrident,
         Vehicles.Mercy,
         Vehicles.Poseidon,
+        Vehicles.RonanFathomer68A4,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -114,6 +116,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.ACbTrident)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.Mercy)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.Poseidon)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.RonanFathomer68A4)).toBe(true);
     });
   });
 
@@ -242,6 +245,7 @@ describe("Naval Vehicles", () => {
         Vehicles.ACbTrident,
         Vehicles.Mercy,
         Vehicles.Poseidon,
+        Vehicles.RonanFathomer68A4,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -917,6 +921,77 @@ describe("Naval Vehicles", () => {
 
       expect(result.initial).toEqual([
         { stuff: Materials.BasicMaterials, count: 600 },
+      ]);
+    });
+  });
+
+  describe("68A-4 Ronan Fathomer (Warden Infantry Boat)", () => {
+    let fathomerRecipes: IRecipe[];
+    let fathomerRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      fathomerRecipes = RecipiesByStuff.get(Vehicles.RonanFathomer68A4)!;
+      fathomerRecipeTree = {
+        stuff: Vehicles.RonanFathomer68A4,
+        selectedRecipe: fathomerRecipes[0],
+        recipes: fathomerRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct shipyard recipe requirements", () => {
+      const recipe = fathomerRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.BasicMaterials, count: 250 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.RonanFathomer68A4, count: 1 },
+      ]);
+    });
+
+    test("has mass production recipes", () => {
+      expect(fathomerRecipes.length).toBe(4);
+      const batch9 = fathomerRecipes.find((r) => r.produced[0].count === 9);
+      expect(batch9).toBeDefined();
+      expect(batch9!.required).toEqual([
+        { stuff: Materials.BasicMaterials, count: 1800 },
+      ]);
+    });
+
+    test("has all mass production batch recipes", () => {
+      // Check 12-vehicle batch
+      expect(
+        fathomerRecipes.some(
+          (r) =>
+            r.produced[0].count === 12 &&
+            r.required[0].count === 2250 &&
+            r.required[0].stuff === Materials.BasicMaterials
+        )
+      ).toBe(true);
+      // Check 15-vehicle batch
+      expect(
+        fathomerRecipes.some(
+          (r) =>
+            r.produced[0].count === 15 &&
+            r.required[0].count === 2625 &&
+            r.required[0].stuff === Materials.BasicMaterials
+        )
+      ).toBe(true);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(fathomerRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.BasicMaterials, count: 250 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(fathomerRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.BasicMaterials, count: 750 },
       ]);
     });
   });
