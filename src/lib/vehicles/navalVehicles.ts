@@ -28,6 +28,7 @@ export enum NavalVehicles {
   Blacksteele = "Blacksteele",
   BMSBowhead = "BMS - Bowhead",
   BMSBluefin = "BMS - Bluefin",
+  Nakki = "Nakki",
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -53,6 +54,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.Blacksteele, "LargeShipDestroyerWIcon"],
   [NavalVehicles.BMSBowhead, "LargeShipResourceIcon"],
   [NavalVehicles.BMSBluefin, "LargeShipStorageShipIcon"],
+  [NavalVehicles.Nakki, "LargeShipSubmarineWIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -475,6 +477,18 @@ const bmsBluefinRecipes: IRecipe[] = [
   ),
 ];
 
+// Nakki (Submarine) recipes
+const nakkiRecipes: IRecipe[] = [
+  // Dry Dock production: 15 x Naval Hull Segments + 15 x Naval Shell Plating → 1 x Nakki
+  createRecipe(
+    [
+      { stuff: Materials.NavalHullSegments, count: 15 },
+      { stuff: Materials.NavalShellPlating, count: 15 },
+    ],
+    [{ stuff: NavalVehicles.Nakki, count: 1 }]
+  ),
+];
+
 export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [Materials.NavalHullSegments, navalHullSegmentsRecipes],
   [Materials.NavalShellPlating, navalShellPlatingRecipes],
@@ -500,6 +514,7 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.Blacksteele, blacksteeleRecipes],
   [NavalVehicles.BMSBowhead, bmsBowheadRecipes],
   [NavalVehicles.BMSBluefin, bmsBluefinRecipes],
+  [NavalVehicles.Nakki, nakkiRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */

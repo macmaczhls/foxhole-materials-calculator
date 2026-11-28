@@ -24,6 +24,7 @@ import {
 describe("split vehicle registries", () => {
   test("Vehicles re-export includes category enum members", () => {
     expect(Vehicles.BMSBluefin).toBe(NavalVehicles.BMSBluefin);
+    expect(Vehicles.Nakki).toBe(NavalVehicles.Nakki);
     expect(Vehicles.AegisSteelbreakerK5a).toBe(
       InfantryCars.AegisSteelbreakerK5a
     );
