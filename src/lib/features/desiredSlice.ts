@@ -1,8 +1,8 @@
 import { createSlice, PayloadAction, nanoid } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
 import { stuffList } from "@/lib/models";
-import { RecipiesByStuff } from "../recipes";
 import { IRecipe, RecipeTree } from "../models";
+import { buildRecipeTree, selectRecipeAtPath } from "../recipeTree";
 
 export interface DesiredRow {
   id: string;
@@ -18,32 +18,6 @@ interface DesiredState {
 // Helper function for validation as suggested in review
 const isValidPositiveNumber = (n: number): boolean =>
   Number.isFinite(n) && n > 0;
-
-const findRecipes = (stuffName: string): IRecipe[] => {
-  const stuffRecipes = RecipiesByStuff.get(stuffName);
-  // Apply nullish coalescing operator as suggested in review
-  return stuffRecipes ?? [];
-};
-
-const requiredByRecipe = (recipe: IRecipe): RecipeTree[] => {
-  return recipe.required.map((e) => createRecipeTree(e.stuff));
-};
-
-const updateRequiredComponents = (tree: RecipeTree) => {
-  tree.required = requiredByRecipe(tree.selectedRecipe);
-};
-
-const createRecipeTree = (targetStuff: string): RecipeTree => {
-  const recipes = findRecipes(targetStuff);
-  const selectedRecipe = recipes[0];
-  const requiredComponents = requiredByRecipe(selectedRecipe);
-  return {
-    stuff: targetStuff,
-    recipes,
-    selectedRecipe,
-    required: requiredComponents,
-  };
-};
 
 const initialState: DesiredState = {
   rows: [{ id: nanoid(), count: 0, stuffName: "" }],
@@ -86,7 +60,7 @@ export const desiredSlice = createSlice({
       row.stuffName = action.payload.value;
       const found = stuffList.find((s) => s.name === action.payload.value);
       if (found) {
-        row.recipeTree = createRecipeTree(found.name);
+        row.recipeTree = buildRecipeTree(found.name);
       } else {
         row.recipeTree = undefined;
       }
@@ -95,14 +69,14 @@ export const desiredSlice = createSlice({
       const row = state.rows.find((r) => r.id === action.payload.rowId);
       if (!row || !row.recipeTree) return;
 
-      let currentTree: RecipeTree | undefined = row.recipeTree;
-      action.payload.treePath.slice(1).forEach((e) => {
-        currentTree = currentTree?.required.find((sub) => sub.stuff === e);
-      });
-      if (!currentTree) return;
-
-      currentTree.selectedRecipe = action.payload.recipe;
-      updateRequiredComponents(currentTree);
+      const updated = selectRecipeAtPath(
+        row.recipeTree,
+        action.payload.treePath,
+        action.payload.recipe
+      );
+      if (updated) {
+        row.recipeTree = updated;
+      }
     },
   },
 });

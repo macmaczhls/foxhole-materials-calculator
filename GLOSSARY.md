@@ -13,7 +13,7 @@ A production option for **Stuff**: inputs required and outputs produced in one c
 _Avoid_: Craft, blueprint
 
 **RecipeTree**:
-A rooted selection of **Recipe**s for desired **Stuff** and each nested input, recording which recipe is chosen at every level.
+A rooted selection of **Recipe**s for desired **Stuff** and each nested input, recording which recipe is chosen at every level. Construction and path selection live in `src/lib/recipeTree.ts` (`buildRecipeTree`, `selectRecipeAtPath`); callers store or traverse trees without reimplementing that graph walk.
 
 **Existing inventory**:
 **Stuff** the player already owns, credited against report requirements before remaining needs are shown.
