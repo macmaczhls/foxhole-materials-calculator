@@ -31,6 +31,7 @@ describe("Naval Vehicles", () => {
         Vehicles.BMSBluefin,
         Vehicles.Nakki,
         Vehicles.TummlerByVAC,
+        Vehicles.Conqueror,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -64,6 +65,7 @@ describe("Naval Vehicles", () => {
         Vehicles.BMSBluefin,
         Vehicles.Nakki,
         Vehicles.TummlerByVAC,
+        Vehicles.Conqueror,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -102,6 +104,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.BMSBluefin)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.Nakki)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.TummlerByVAC)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.Conqueror)).toBe(true);
     });
   });
 
@@ -226,6 +229,7 @@ describe("Naval Vehicles", () => {
         Vehicles.BMSBluefin,
         Vehicles.Nakki,
         Vehicles.TummlerByVAC,
+        Vehicles.Conqueror,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -1277,6 +1281,54 @@ describe("Naval Vehicles", () => {
       expect(result.initial).toEqual([
         { stuff: Materials.NavalHullSegments, count: 24 },
         { stuff: Materials.NavalShellPlating, count: 45 },
+      ]);
+    });
+  });
+
+  describe("Conqueror (Destroyer)", () => {
+    let conquerorRecipes: IRecipe[];
+    let conquerorRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      conquerorRecipes = RecipiesByStuff.get(Vehicles.Conqueror)!;
+      conquerorRecipeTree = {
+        stuff: Vehicles.Conqueror,
+        selectedRecipe: conquerorRecipes[0],
+        recipes: conquerorRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct dry dock recipe requirements", () => {
+      const recipe = conquerorRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 12 },
+        { stuff: Materials.NavalShellPlating, count: 12 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.Conqueror, count: 1 },
+      ]);
+    });
+
+    test("has only dry dock recipe (no mass production)", () => {
+      expect(conquerorRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(conquerorRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 12 },
+        { stuff: Materials.NavalShellPlating, count: 12 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(conquerorRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 36 },
+        { stuff: Materials.NavalShellPlating, count: 36 },
       ]);
     });
   });

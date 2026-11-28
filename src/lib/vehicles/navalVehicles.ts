@@ -30,6 +30,7 @@ export enum NavalVehicles {
   BMSBluefin = "BMS - Bluefin",
   Nakki = "Nakki",
   TummlerByVAC = "Tümmler by VAC",
+  Conqueror = "Conqueror",
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -57,6 +58,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.BMSBluefin, "LargeShipStorageShipIcon"],
   [NavalVehicles.Nakki, "LargeShipSubmarineWIcon"],
   [NavalVehicles.TummlerByVAC, "LargeShipLiquidShipIcon"],
+  [NavalVehicles.Conqueror, "LargeShipDestroyerCIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -503,6 +505,18 @@ const tummlerByVACRecipes: IRecipe[] = [
   ),
 ];
 
+// Conqueror (Destroyer) recipes
+const conquerorRecipes: IRecipe[] = [
+  // Dry Dock production: 12 x Naval Hull Segments + 12 x Naval Shell Plating → 1 x Conqueror
+  createRecipe(
+    [
+      { stuff: Materials.NavalHullSegments, count: 12 },
+      { stuff: Materials.NavalShellPlating, count: 12 },
+    ],
+    [{ stuff: NavalVehicles.Conqueror, count: 1 }]
+  ),
+];
+
 export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [Materials.NavalHullSegments, navalHullSegmentsRecipes],
   [Materials.NavalShellPlating, navalShellPlatingRecipes],
@@ -530,6 +544,7 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.BMSBluefin, bmsBluefinRecipes],
   [NavalVehicles.Nakki, nakkiRecipes],
   [NavalVehicles.TummlerByVAC, tummlerByVACRecipes],
+  [NavalVehicles.Conqueror, conquerorRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
