@@ -1,4 +1,12 @@
 /** Vehicle registry entries for `lightTanks` recipes. */
+import { IRecipe, Materials } from "../domain";
+import { createRecipe } from "../recipes/base";
+import {
+  VehicleCategoryPack,
+  materialsFromNames,
+  chapterMapFromPack,
+} from "./pack";
+
 export enum LightTanks {
   H5Hatchet = 'H-5 "Hatchet"',
   H8Kranesca = 'H-8 "Kranesca"',
@@ -22,14 +30,179 @@ export const lightTanksIcons: ReadonlyArray<readonly [string, string]> = [
   [LightTanks.HC2Scorpion, "LightTank2InfantryCVehicleIcon"],
 ];
 
-/** Stuff list entries for lightTanks vehicles. */
-export const lightTanksMaterials: { name: string }[] = [
-  { name: LightTanks.H5Hatchet },
-  { name: LightTanks.H8Kranesca },
-  { name: LightTanks.H10Pelekys },
-  { name: LightTanks.H19Vulcan },
-  { name: LightTanks.DevittMkIII },
-  { name: LightTanks.DevittIronhideMkIV },
-  { name: LightTanks.DevittCaineMkIVMMR },
-  { name: LightTanks.HC2Scorpion },
+// ===== LIGHT TANKS =====
+
+// H-5 "Hatchet" Light Tank recipes
+const h5HatchetRecipes: IRecipe[] = [
+  // Garage production: 115 x Refined Materials → 1 x H-5 "Hatchet"
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 115 }],
+    [{ stuff: LightTanks.H5Hatchet, count: 1 }]
+  ),
+  // Mass Production Factory: 827 x Refined Materials → 3 crates of 3 x H-5 "Hatchet" (9 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 827 }],
+    [{ stuff: LightTanks.H5Hatchet, count: 9 }]
+  ),
+  // Mass Production Factory: 1034 x Refined Materials → 4 crates of 3 x H-5 "Hatchet" (12 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1034 }],
+    [{ stuff: LightTanks.H5Hatchet, count: 12 }]
+  ),
+  // Mass Production Factory: 1206 x Refined Materials → 5 crates of 3 x H-5 "Hatchet" (15 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1206 }],
+    [{ stuff: LightTanks.H5Hatchet, count: 15 }]
+  ),
 ];
+
+// H-8 "Kranesca" Light Tank recipes
+const h8KranescaRecipes: IRecipe[] = [
+  // Small Assembly Station: 1 x H-5 "Hatchet" + 5 x Processed Construction Materials + 20 x Assembly Materials I + 5 x Assembly Materials IV → 1 x H-8 "Kranesca"
+  createRecipe(
+    [
+      { stuff: LightTanks.H5Hatchet, count: 1 },
+      { stuff: Materials.ProcessedConstructionMaterials, count: 5 },
+      { stuff: Materials.AssemblyMaterialsI, count: 20 },
+      { stuff: Materials.AssemblyMaterialsIV, count: 5 },
+    ],
+    [{ stuff: LightTanks.H8Kranesca, count: 1 }]
+  ),
+];
+
+// H-10 "Pelekys" Light Tank recipes
+const h10PelekysRecipes: IRecipe[] = [
+  // Small Assembly Station: 1 x H-5 "Hatchet" + 8 x Processed Construction Materials + 20 x Assembly Materials II + 5 x Assembly Materials III → 1 x H-10 "Pelekys"
+  createRecipe(
+    [
+      { stuff: LightTanks.H5Hatchet, count: 1 },
+      { stuff: Materials.ProcessedConstructionMaterials, count: 8 },
+      { stuff: Materials.AssemblyMaterialsII, count: 20 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 5 },
+    ],
+    [{ stuff: LightTanks.H10Pelekys, count: 1 }]
+  ),
+];
+
+// H-19 "Vulcan" Light Tank recipes
+const h19VulcanRecipes: IRecipe[] = [
+  // Small Assembly Station: 1 x H-5 "Hatchet" + 8 x Processed Construction Materials + 20 x Assembly Materials II + 5 x Assembly Materials III → 1 x H-19 "Vulcan"
+  createRecipe(
+    [
+      { stuff: LightTanks.H5Hatchet, count: 1 },
+      { stuff: Materials.ProcessedConstructionMaterials, count: 8 },
+      { stuff: Materials.AssemblyMaterialsII, count: 20 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 5 },
+    ],
+    [{ stuff: LightTanks.H19Vulcan, count: 1 }]
+  ),
+];
+
+// Devitt Mk. III Light Tank recipes
+const devittMkIIIRecipes: IRecipe[] = [
+  // Garage production: 120 x Refined Materials → 1 x Devitt Mk. III
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 120 }],
+    [{ stuff: LightTanks.DevittMkIII, count: 1 }]
+  ),
+  // Mass Production Factory: 864 x Refined Materials → 3 crates of 3 x Devitt Mk. III (9 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 864 }],
+    [{ stuff: LightTanks.DevittMkIII, count: 9 }]
+  ),
+  // Mass Production Factory: 1080 x Refined Materials → 4 crates of 3 x Devitt Mk. III (12 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1080 }],
+    [{ stuff: LightTanks.DevittMkIII, count: 12 }]
+  ),
+  // Mass Production Factory: 1260 x Refined Materials → 5 crates of 3 x Devitt Mk. III (15 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1260 }],
+    [{ stuff: LightTanks.DevittMkIII, count: 15 }]
+  ),
+];
+
+// Devitt Ironhide Mk. IV Light Tank recipes
+const devittIronhideMkIVRecipes: IRecipe[] = [
+  // Small Assembly Station: 1 x Devitt Mk. III + 8 x Processed Construction Materials + 20 x Assembly Materials II + 5 x Assembly Materials III → 1 x Devitt Ironhide Mk. IV
+  createRecipe(
+    [
+      { stuff: LightTanks.DevittMkIII, count: 1 },
+      { stuff: Materials.ProcessedConstructionMaterials, count: 8 },
+      { stuff: Materials.AssemblyMaterialsII, count: 20 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 5 },
+    ],
+    [{ stuff: LightTanks.DevittIronhideMkIV, count: 1 }]
+  ),
+];
+
+// Devitt-Caine Mk. IV MMR Light Tank recipes
+const devittCaineMkIVMMRRecipes: IRecipe[] = [
+  // Small Assembly Station: 1 x Devitt Mk. III + 3 x Processed Construction Materials + 20 x Assembly Materials I + 3 x Assembly Materials IV → 1 x Devitt-Caine Mk. IV MMR
+  createRecipe(
+    [
+      { stuff: LightTanks.DevittMkIII, count: 1 },
+      { stuff: Materials.ProcessedConstructionMaterials, count: 3 },
+      { stuff: Materials.AssemblyMaterialsI, count: 20 },
+      { stuff: Materials.AssemblyMaterialsIV, count: 3 },
+    ],
+    [{ stuff: LightTanks.DevittCaineMkIVMMR, count: 1 }]
+  ),
+];
+
+// HC-2 "Scorpion" Light Infantry Tank recipes
+const hc2ScorpionRecipes: IRecipe[] = [
+  // Garage production: 100 x Refined Materials → 1 x HC-2 "Scorpion"
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 100 }],
+    [{ stuff: LightTanks.HC2Scorpion, count: 1 }]
+  ),
+  // Mass Production Factory: 720 x Refined Materials → 3 crates of 3 x HC-2 "Scorpion" (9 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 720 }],
+    [{ stuff: LightTanks.HC2Scorpion, count: 9 }]
+  ),
+  // Mass Production Factory: 900 x Refined Materials → 4 crates of 3 x HC-2 "Scorpion" (12 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 900 }],
+    [{ stuff: LightTanks.HC2Scorpion, count: 12 }]
+  ),
+  // Mass Production Factory: 1050 x Refined Materials → 5 crates of 3 x HC-2 "Scorpion" (15 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1050 }],
+    [{ stuff: LightTanks.HC2Scorpion, count: 15 }]
+  ),
+];
+
+export const lightTankRecipes = new Map<string, IRecipe[]>([
+  // Light Tanks
+  [LightTanks.H5Hatchet, h5HatchetRecipes],
+  [LightTanks.H8Kranesca, h8KranescaRecipes],
+  [LightTanks.H10Pelekys, h10PelekysRecipes],
+  [LightTanks.H19Vulcan, h19VulcanRecipes],
+  [LightTanks.DevittMkIII, devittMkIIIRecipes],
+  [LightTanks.DevittIronhideMkIV, devittIronhideMkIVRecipes],
+  [LightTanks.DevittCaineMkIVMMR, devittCaineMkIVMMRRecipes],
+  [LightTanks.HC2Scorpion, hc2ScorpionRecipes],
+]);
+
+/** Wiki types owned by this category pack. */
+export const lightTanksWikiTypes = [
+  "Light Tank",
+  "Relic Light Tank",
+  "Light Infantry Tank",
+] as const;
+
+export const lightTanksPack: VehicleCategoryPack = {
+  id: "lightTanks",
+  names: LightTanks,
+  icons: lightTanksIcons,
+  recipes: lightTankRecipes,
+  wikiTypes: lightTanksWikiTypes,
+};
+
+/** Stuff list entries derived from names (compat for #587 callers). */
+export const lightTanksMaterials = materialsFromNames(LightTanks);
+
+/** Wiki chapter map derived from pack wiki types (compat re-export). */
+export const lightTanksChapterMap = chapterMapFromPack(lightTanksPack);

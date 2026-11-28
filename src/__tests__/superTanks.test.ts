@@ -2,7 +2,7 @@
  * Tests for Super Tank recipes
  */
 import { Materials, Vehicles } from "../lib/models";
-import { superTankRecipes } from "../lib/recipes/superTanks";
+import { superTankRecipes } from "../lib/vehicles/superTanks";
 
 describe("Super Tank Recipes", () => {
   describe("Cullen Predator Mk. III", () => {

@@ -1,4 +1,12 @@
 /** Vehicle registry entries for `cruiserTanks` recipes. */
+import { IRecipe, Materials } from "../domain";
+import { createRecipe } from "../recipes/base";
+import {
+  VehicleCategoryPack,
+  materialsFromNames,
+  chapterMapFromPack,
+} from "./pack";
+
 export enum CruiserTanks {
   GallagherBrigandMkI = "Gallagher Brigand Mk. I",
   GallagherHighwaymanMkIII = "Gallagher Highwayman Mk. III",
@@ -14,10 +22,98 @@ export const cruiserTanksIcons: ReadonlyArray<readonly [string, string]> = [
   [CruiserTanks.GallagherOutlawMkII, "MediumTank2RangeWIcon"],
 ];
 
-/** Stuff list entries for cruiserTanks vehicles. */
-export const cruiserTanksMaterials: { name: string }[] = [
-  { name: CruiserTanks.GallagherBrigandMkI },
-  { name: CruiserTanks.GallagherHighwaymanMkIII },
-  { name: CruiserTanks.GallagherThornfallMkVI },
-  { name: CruiserTanks.GallagherOutlawMkII },
+// ===== CRUISER TANKS =====
+
+// Gallagher Brigand Mk. I Cruiser Tank recipes
+const gallagherBrigandMkIRecipes: IRecipe[] = [
+  // Garage production: 150 x Refined Materials → 1 x Gallagher Brigand Mk. I
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 150 }],
+    [{ stuff: CruiserTanks.GallagherBrigandMkI, count: 1 }]
+  ),
+  // Mass Production Factory: 1080 x Refined Materials → 3 crates of 3 x Gallagher Brigand Mk. I (9 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1080 }],
+    [{ stuff: CruiserTanks.GallagherBrigandMkI, count: 9 }]
+  ),
+  // Mass Production Factory: 1350 x Refined Materials → 4 crates of 3 x Gallagher Brigand Mk. I (12 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1350 }],
+    [{ stuff: CruiserTanks.GallagherBrigandMkI, count: 12 }]
+  ),
+  // Mass Production Factory: 1575 x Refined Materials → 5 crates of 3 x Gallagher Brigand Mk. I (15 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1575 }],
+    [{ stuff: CruiserTanks.GallagherBrigandMkI, count: 15 }]
+  ),
 ];
+
+// Gallagher Highwayman Mk. III Cruiser Tank recipes
+const gallagherHighwaymanMkIIIRecipes: IRecipe[] = [
+  // Small Assembly Station: 1 x Gallagher Brigand Mk. I + 5 x PCM + 10 x AM II + 5 x AM III → 1 x Gallagher Highwayman Mk. III
+  createRecipe(
+    [
+      { stuff: CruiserTanks.GallagherBrigandMkI, count: 1 },
+      { stuff: Materials.ProcessedConstructionMaterials, count: 5 },
+      { stuff: Materials.AssemblyMaterialsII, count: 10 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 5 },
+    ],
+    [{ stuff: CruiserTanks.GallagherHighwaymanMkIII, count: 1 }]
+  ),
+];
+
+// Gallagher Thornfall Mk. VI Cruiser Tank recipes
+const gallagherThornfallMkVIRecipes: IRecipe[] = [
+  // Small Assembly Station: 1 x Gallagher Brigand Mk. I + 60 x Processed Construction Materials + 10 x Assembly Materials I + 15 x Assembly Materials III + 15 x Assembly Materials IV → 1 x Gallagher Thornfall Mk. VI
+  createRecipe(
+    [
+      { stuff: CruiserTanks.GallagherBrigandMkI, count: 1 },
+      { stuff: Materials.ProcessedConstructionMaterials, count: 60 },
+      { stuff: Materials.AssemblyMaterialsI, count: 10 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 15 },
+      { stuff: Materials.AssemblyMaterialsIV, count: 15 },
+    ],
+    [{ stuff: CruiserTanks.GallagherThornfallMkVI, count: 1 }]
+  ),
+];
+
+// Gallagher Outlaw Mk. II Cruiser Tank recipes
+const gallagherOutlawMkIIRecipes: IRecipe[] = [
+  // Small Assembly Station: 1 x Gallagher Brigand Mk. I + 10 x Processed Construction Materials + 10 x Assembly Materials I + 10 x Assembly Materials IV → 1 x Gallagher Outlaw Mk. II
+  createRecipe(
+    [
+      { stuff: CruiserTanks.GallagherBrigandMkI, count: 1 },
+      { stuff: Materials.ProcessedConstructionMaterials, count: 10 },
+      { stuff: Materials.AssemblyMaterialsI, count: 10 },
+      { stuff: Materials.AssemblyMaterialsIV, count: 10 },
+    ],
+    [{ stuff: CruiserTanks.GallagherOutlawMkII, count: 1 }]
+  ),
+];
+
+export const cruiserTankRecipes = new Map<string, IRecipe[]>([
+  // Cruiser Tanks
+  [CruiserTanks.GallagherBrigandMkI, gallagherBrigandMkIRecipes],
+  [CruiserTanks.GallagherHighwaymanMkIII, gallagherHighwaymanMkIIIRecipes],
+  [CruiserTanks.GallagherThornfallMkVI, gallagherThornfallMkVIRecipes],
+  [CruiserTanks.GallagherOutlawMkII, gallagherOutlawMkIIRecipes],
+]);
+
+/** Wiki types owned by this category pack. */
+export const cruiserTanksWikiTypes = [
+  "Cruiser Tank",
+] as const;
+
+export const cruiserTanksPack: VehicleCategoryPack = {
+  id: "cruiserTanks",
+  names: CruiserTanks,
+  icons: cruiserTanksIcons,
+  recipes: cruiserTankRecipes,
+  wikiTypes: cruiserTanksWikiTypes,
+};
+
+/** Stuff list entries derived from names (compat for #587 callers). */
+export const cruiserTanksMaterials = materialsFromNames(CruiserTanks);
+
+/** Wiki chapter map derived from pack wiki types (compat re-export). */
+export const cruiserTanksChapterMap = chapterMapFromPack(cruiserTanksPack);

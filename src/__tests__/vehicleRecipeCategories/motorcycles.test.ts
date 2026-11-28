@@ -1,5 +1,5 @@
 import { Vehicles } from "../../lib/models";
-import { motorcycleRecipes } from "../../lib/recipes/motorcycles";
+import { motorcycleRecipes } from "../../lib/vehicles/motorcycles";
 
 describe("motorcycleRecipes category", () => {
   test("contains motorcycles", () => {

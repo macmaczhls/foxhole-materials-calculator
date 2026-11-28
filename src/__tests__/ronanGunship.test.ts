@@ -4,7 +4,7 @@
 import { Materials, RecipeTree, IRecipe, Vehicles } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
-import { navalVehicleRecipes } from "../lib/recipes/navalVehicles";
+import { navalVehicleRecipes } from "../lib/vehicles/navalVehicles";
 
 describe("74b-1 Ronan Gunship", () => {
   describe("Recipe availability", () => {

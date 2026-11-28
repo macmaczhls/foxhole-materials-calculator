@@ -1,4 +1,4 @@
-import { scoutVehicleRecipes } from "../../lib/recipes/scoutVehicles";
+import { scoutVehicleRecipes } from "../../lib/vehicles/scoutVehicles";
 
 describe("scoutVehicleRecipes category", () => {
   test("is empty (placeholder)", () => {

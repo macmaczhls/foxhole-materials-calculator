@@ -1,5 +1,5 @@
 import { Vehicles } from "../../lib/models";
-import { fieldWeaponRecipes } from "../../lib/recipes/fieldWeapons";
+import { fieldWeaponRecipes } from "../../lib/vehicles/fieldWeapons";
 
 describe("fieldWeaponRecipes category", () => {
   test("contains field AT rifles and machine guns", () => {

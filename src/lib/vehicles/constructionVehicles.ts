@@ -1,4 +1,12 @@
 /** Vehicle registry entries for `constructionVehicles` recipes. */
+import { IRecipe, Materials } from "../domain";
+import { createRecipe } from "../recipes/base";
+import {
+  VehicleCategoryPack,
+  materialsFromNames,
+  chapterMapFromPack,
+} from "./pack";
+
 export enum ConstructionVehicles {
   BMSUniversalAssemblyRig = "BMS - Universal Assembly Rig",
   BMSFabricator = "BMS - Fabricator",
@@ -12,8 +20,65 @@ export const constructionVehiclesIcons: ReadonlyArray<
   [ConstructionVehicles.BMSFabricator, "AdvancedConstructionVehicleIcon"],
 ];
 
-/** Stuff list entries for constructionVehicles vehicles. */
-export const constructionVehiclesMaterials: { name: string }[] = [
-  { name: ConstructionVehicles.BMSUniversalAssemblyRig },
-  { name: ConstructionVehicles.BMSFabricator },
+// ===== CONSTRUCTION VEHICLES =====
+
+// BMS - Universal Assembly Rig (Construction Vehicle) recipes
+const bmsUniversalAssemblyRigRecipes: IRecipe[] = [
+  // Home Base/Garage production: 100 x Basic Materials → 1 x BMS - Universal Assembly Rig
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 100 }],
+    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 1 }]
+  ),
+  // Mass Production Factory: 720 x Basic Materials → 3 crates (9 total vehicles, 3 per crate)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 720 }],
+    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 9 }]
+  ),
+  // Mass Production Factory: 900 x Basic Materials → 4 crates (12 total vehicles, 3 per crate)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 900 }],
+    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 12 }]
+  ),
+  // Mass Production Factory: 1050 x Basic Materials → 5 crates (15 total vehicles, 3 per crate)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 1050 }],
+    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 15 }]
+  ),
 ];
+
+// BMS - Fabricator (Advanced Construction Vehicle) recipes
+const bmsFabricatorRecipes: IRecipe[] = [
+  // Small Assembly Station: 10 x Processed Construction Materials + 1 x BMS - Universal Assembly Rig → 1 x BMS - Fabricator
+  createRecipe(
+    [
+      { stuff: Materials.ProcessedConstructionMaterials, count: 10 },
+      { stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 1 },
+    ],
+    [{ stuff: ConstructionVehicles.BMSFabricator, count: 1 }]
+  ),
+];
+
+export const constructionVehicleRecipes = new Map<string, IRecipe[]>([
+  [ConstructionVehicles.BMSUniversalAssemblyRig, bmsUniversalAssemblyRigRecipes],
+  [ConstructionVehicles.BMSFabricator, bmsFabricatorRecipes],
+]);
+
+/** Wiki types owned by this category pack. */
+export const constructionVehiclesWikiTypes = [
+  "Construction Vehicle",
+  "Advanced Construction Vehicle",
+] as const;
+
+export const constructionVehiclesPack: VehicleCategoryPack = {
+  id: "constructionVehicles",
+  names: ConstructionVehicles,
+  icons: constructionVehiclesIcons,
+  recipes: constructionVehicleRecipes,
+  wikiTypes: constructionVehiclesWikiTypes,
+};
+
+/** Stuff list entries derived from names (compat for #587 callers). */
+export const constructionVehiclesMaterials = materialsFromNames(ConstructionVehicles);
+
+/** Wiki chapter map derived from pack wiki types (compat re-export). */
+export const constructionVehiclesChapterMap = chapterMapFromPack(constructionVehiclesPack);

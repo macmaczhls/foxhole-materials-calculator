@@ -34,3 +34,7 @@ By-products produced while crafting required inputs that are not the targeted **
 
 **Excess result**:
 Extra units of the desired **Stuff** produced when recipe batch size overshoots the requested count.
+
+**Vehicle category pack**:
+One deep module that owns a vehicle category's names, icons, recipes, and wiki types; collectors merge packs into Vehicles, recipe maps, and wiki chapter maps without re-centralizing edits into models.ts.
+_Avoid_: Vehicle registry file (ambiguous with pre-pack split), category barrel
