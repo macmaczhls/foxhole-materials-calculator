@@ -34,6 +34,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Conqueror,
         Vehicles.ACbTrident,
         Vehicles.Mercy,
+        Vehicles.Poseidon,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -70,6 +71,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Conqueror,
         Vehicles.ACbTrident,
         Vehicles.Mercy,
+        Vehicles.Poseidon,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -111,6 +113,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.Conqueror)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.ACbTrident)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.Mercy)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.Poseidon)).toBe(true);
     });
   });
 
@@ -238,6 +241,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Conqueror,
         Vehicles.ACbTrident,
         Vehicles.Mercy,
+        Vehicles.Poseidon,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -1429,6 +1433,54 @@ describe("Naval Vehicles", () => {
 
     test("calculates components correctly for multiple units", () => {
       const result = calculateComponents(mercyRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 48 },
+        { stuff: Materials.NavalShellPlating, count: 60 },
+      ]);
+    });
+  });
+
+  describe("Poseidon (Aircraft Carrier)", () => {
+    let poseidonRecipes: IRecipe[];
+    let poseidonRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      poseidonRecipes = RecipiesByStuff.get(Vehicles.Poseidon)!;
+      poseidonRecipeTree = {
+        stuff: Vehicles.Poseidon,
+        selectedRecipe: poseidonRecipes[0],
+        recipes: poseidonRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct dry dock recipe requirements", () => {
+      const recipe = poseidonRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 16 },
+        { stuff: Materials.NavalShellPlating, count: 20 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.Poseidon, count: 1 },
+      ]);
+    });
+
+    test("has only dry dock recipe (no mass production)", () => {
+      expect(poseidonRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(poseidonRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 16 },
+        { stuff: Materials.NavalShellPlating, count: 20 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(poseidonRecipeTree, 3);
 
       expect(result.initial).toEqual([
         { stuff: Materials.NavalHullSegments, count: 48 },

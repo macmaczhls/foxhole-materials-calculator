@@ -29,6 +29,7 @@ describe("split vehicle registries", () => {
     expect(Vehicles.Conqueror).toBe(NavalVehicles.Conqueror);
     expect(Vehicles.ACbTrident).toBe(NavalVehicles.ACbTrident);
     expect(Vehicles.Mercy).toBe(NavalVehicles.Mercy);
+    expect(Vehicles.Poseidon).toBe(NavalVehicles.Poseidon);
     expect(Vehicles.AegisSteelbreakerK5a).toBe(
       InfantryCars.AegisSteelbreakerK5a
     );
