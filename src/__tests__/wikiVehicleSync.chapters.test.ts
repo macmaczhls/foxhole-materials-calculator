@@ -11,6 +11,7 @@ import {
   amphibiousScoutAircraftsChapterMap,
   fighterAircraftsChapterMap,
   flatbedCarsChapterMap,
+  diveBomberAircraftsChapterMap,
   heavyBomberAircraftsChapterMap,
   infantryCarsChapterMap,
   lightTanksChapterMap,
@@ -107,6 +108,16 @@ describe("wikiVehicleSync chapter maps by category", () => {
     expect(isUnmappedWikiType("Torpedo Bomber Aircraft")).toBe(false);
   });
 
+  test("dive bomber aircraft chapter map", () => {
+    expect(diveBomberAircraftsChapterMap["Dive Bomber Aircraft"]).toBe(
+      "aircrafts/diveBomberAircrafts.ts"
+    );
+    expect(mapWikiTypeToChapter("Dive Bomber Aircraft")).toBe(
+      "aircrafts/diveBomberAircrafts.ts"
+    );
+    expect(isUnmappedWikiType("Dive Bomber Aircraft")).toBe(false);
+  });
+
   test("amphibious scout aircraft chapter map", () => {
     expect(
       amphibiousScoutAircraftsChapterMap["Amphibious Scout Aircraft"]
@@ -114,6 +125,7 @@ describe("wikiVehicleSync chapter maps by category", () => {
   });
 
   test("unmapped chapter map covers carrier and mech", () => {
+    expect(unmappedChapterMap["Dive Bomber Aircraft"]).toBeUndefined();
     expect(unmappedChapterMap["Aircraft Carrier"]).toBe("unmapped");
     expect(unmappedChapterMap.Mech).toBe("unmapped");
     expect(unmappedChapterMap["Torpedo Bomber Aircraft"]).toBeUndefined();

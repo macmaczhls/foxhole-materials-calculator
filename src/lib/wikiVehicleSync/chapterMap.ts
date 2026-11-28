@@ -33,6 +33,7 @@ export {
   amphibiousFighterAircraftsChapterMap,
   heavyBomberAircraftsChapterMap,
   torpedoBomberAircraftsChapterMap,
+  diveBomberAircraftsChapterMap,
   unmappedChapterMap,
 } from "./chapters";
 
