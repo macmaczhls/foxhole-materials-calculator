@@ -33,6 +33,7 @@ export enum NavalVehicles {
   Conqueror = "Conqueror",
   ACbTrident = 'AC-b "Trident"',
   Mercy = "Mercy",
+  Poseidon = "Poseidon",
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -63,6 +64,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.Conqueror, "LargeShipDestroyerCIcon"],
   [NavalVehicles.ACbTrident, "LargeShipSubmarineCIcon"],
   [NavalVehicles.Mercy, "LargeShipBattleshipAircraftWIcon"],
+  [NavalVehicles.Poseidon, "LargeshipAircraftCIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -545,6 +547,18 @@ const mercyRecipes: IRecipe[] = [
   ),
 ];
 
+// Poseidon (Aircraft Carrier) recipes
+const poseidonRecipes: IRecipe[] = [
+  // Dry Dock production: 16 x Naval Hull Segments + 20 x Naval Shell Plating → 1 x Poseidon
+  createRecipe(
+    [
+      { stuff: Materials.NavalHullSegments, count: 16 },
+      { stuff: Materials.NavalShellPlating, count: 20 },
+    ],
+    [{ stuff: NavalVehicles.Poseidon, count: 1 }]
+  ),
+];
+
 export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [Materials.NavalHullSegments, navalHullSegmentsRecipes],
   [Materials.NavalShellPlating, navalShellPlatingRecipes],
@@ -575,6 +589,7 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.Conqueror, conquerorRecipes],
   [NavalVehicles.ACbTrident, acbTridentRecipes],
   [NavalVehicles.Mercy, mercyRecipes],
+  [NavalVehicles.Poseidon, poseidonRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
