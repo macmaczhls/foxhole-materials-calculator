@@ -2,8 +2,7 @@ import { createSlice, PayloadAction, nanoid } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
 import { stuffList } from "@/lib/models";
 import { RecipiesByStuff } from "../recipes";
-import { IRecipe, RecipeEntity, RecipeTree } from "../models";
-import { calculateComponents } from "../services/calculateComponents";
+import { IRecipe, RecipeTree } from "../models";
 
 export interface DesiredRow {
   id: string;
@@ -14,10 +13,6 @@ export interface DesiredRow {
 
 interface DesiredState {
   rows: DesiredRow[];
-  initialComponents: RecipeEntity[];
-  rawComponents: RecipeEntity[];
-  excessComponents: RecipeEntity[];
-  excessResult: RecipeEntity[];
 }
 
 // Helper function for validation as suggested in review
@@ -52,39 +47,6 @@ const createRecipeTree = (targetStuff: string): RecipeTree => {
 
 const initialState: DesiredState = {
   rows: [{ id: nanoid(), count: 0, stuffName: "" }],
-  initialComponents: [],
-  rawComponents: [],
-  excessComponents: [],
-  excessResult: [],
-};
-
-const addToMap = (map: Map<string, number>, key: string, value: number) => {
-  const old = map.get(key) ?? 0;
-  map.set(key, old + value);
-};
-
-const mapToEntities = (map: Map<string, number>): RecipeEntity[] =>
-  Array.from(map.entries()).map(([stuff, count]) => ({ stuff, count }));
-
-const recalcAll = (state: DesiredState) => {
-  const initial = new Map<string, number>();
-  const raw = new Map<string, number>();
-  const excess = new Map<string, number>();
-  const excessResult = new Map<string, number>();
-
-  for (const row of state.rows) {
-    if (!row.recipeTree || row.count < 1) continue;
-    const comp = calculateComponents(row.recipeTree, row.count);
-    for (const e of comp.initial) addToMap(initial, e.stuff, e.count);
-    for (const e of comp.raw) addToMap(raw, e.stuff, e.count);
-    for (const e of comp.excess) addToMap(excess, e.stuff, e.count);
-    for (const e of comp.excessResult) addToMap(excessResult, e.stuff, e.count);
-  }
-
-  state.initialComponents = mapToEntities(initial);
-  state.rawComponents = mapToEntities(raw);
-  state.excessComponents = mapToEntities(excess);
-  state.excessResult = mapToEntities(excessResult);
 };
 
 interface ChangeCountPayload {
@@ -107,19 +69,16 @@ export const desiredSlice = createSlice({
   reducers: {
     addRow: (state) => {
       state.rows.push({ id: nanoid(), count: 0, stuffName: "" });
-      recalcAll(state);
     },
     deleteRow: (state, action: PayloadAction<string>) => {
       if (state.rows.length <= 1) return;
       state.rows = state.rows.filter((r) => r.id !== action.payload);
-      recalcAll(state);
     },
     changeCount: (state, action: PayloadAction<ChangeCountPayload>) => {
       const row = state.rows.find((r) => r.id === action.payload.rowId);
       if (!row) return;
       const n = +action.payload.value;
       row.count = isValidPositiveNumber(n) ? Math.floor(n) : 0;
-      recalcAll(state);
     },
     changeStuff: (state, action: PayloadAction<ChangeStuffPayload>) => {
       const row = state.rows.find((r) => r.id === action.payload.rowId);
@@ -131,7 +90,6 @@ export const desiredSlice = createSlice({
       } else {
         row.recipeTree = undefined;
       }
-      recalcAll(state);
     },
     selectTreeRecipe: (state, action: PayloadAction<SelectRecipePayload>) => {
       const row = state.rows.find((r) => r.id === action.payload.rowId);
@@ -145,7 +103,6 @@ export const desiredSlice = createSlice({
 
       currentTree.selectedRecipe = action.payload.recipe;
       updateRequiredComponents(currentTree);
-      recalcAll(state);
     },
   },
 });
@@ -154,11 +111,5 @@ export const { addRow, deleteRow, changeCount, changeStuff, selectTreeRecipe } =
   desiredSlice.actions;
 
 export const selectRows = (state: RootState) => state.desired.rows;
-export const selectReport = (state: RootState) => ({
-  initial: state.desired.initialComponents,
-  raw: state.desired.rawComponents,
-  excess: state.desired.excessComponents,
-  excessResult: state.desired.excessResult,
-});
 
 export default desiredSlice.reducer;
