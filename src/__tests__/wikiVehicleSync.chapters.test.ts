@@ -33,6 +33,12 @@ describe("wikiVehicleSync chapter maps by category", () => {
   test("naval chapter map", () => {
     expect(navalVehiclesChapterMap.Submarine).toBe("navalVehicles.ts");
     expect(mapWikiTypeToChapter("Submarine")).toBe("navalVehicles.ts");
+    expect(navalVehiclesChapterMap["Liquid Transport Ship"]).toBe(
+      "navalVehicles.ts"
+    );
+    expect(mapWikiTypeToChapter("Liquid Transport Ship")).toBe(
+      "navalVehicles.ts"
+    );
   });
 
   test("fighter aircraft chapter map", () => {
