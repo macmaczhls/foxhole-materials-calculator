@@ -73,6 +73,15 @@ describe("wikiVehicleSync chapter maps by category", () => {
     );
   });
 
+  test("flatbed cars chapter map includes long-range artillery car", () => {
+    expect(flatbedCarsChapterMap["Long-Range Artillery Car"]).toBe(
+      "trains/flatbedCars.ts"
+    );
+    expect(mapWikiTypeToChapter("Long-Range Artillery Car")).toBe(
+      "trains/flatbedCars.ts"
+    );
+  });
+
   test("infantry cars chapter map includes combat car", () => {
     expect(infantryCarsChapterMap["Combat Car"]).toBe("trains/infantryCars.ts");
     expect(mapWikiTypeToChapter("Combat Car")).toBe("trains/infantryCars.ts");

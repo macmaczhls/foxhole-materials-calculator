@@ -22,6 +22,7 @@ const allTrainVehicles = [
   Vehicles.BMSRoadhouse,
   Vehicles.BMSBlackBolt,
   Vehicles.BMSBloodtender,
+  Vehicles.TempestCannonRA2,
 ];
 
 describe("Train Vehicles", () => {
@@ -56,7 +57,8 @@ describe("Train Vehicles", () => {
       expect(flatbedCarRecipes.has(Vehicles.BMSRoadhouse)).toBe(true);
       expect(flatbedCarRecipes.has(Vehicles.BMSBlackBolt)).toBe(true);
       expect(flatbedCarRecipes.has(Vehicles.BMSBloodtender)).toBe(true);
-      expect(flatbedCarRecipes.size).toBe(5);
+      expect(flatbedCarRecipes.has(Vehicles.TempestCannonRA2)).toBe(true);
+      expect(flatbedCarRecipes.size).toBe(6);
     });
   });
 
@@ -474,6 +476,66 @@ describe("Train Vehicles", () => {
         { stuff: Materials.AssemblyMaterialsIV, count: 165 },
         { stuff: Materials.AssemblyMaterialsV, count: 120 },
         { stuff: Materials.RareAlloys, count: 6 },
+      ]);
+    });
+  });
+
+  describe("Tempest Cannon RA-2 (Long-Range Artillery Car)", () => {
+    let tempestCannonRA2Recipes: IRecipe[];
+    let tempestCannonRA2RecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      tempestCannonRA2Recipes = RecipiesByStuff.get(Vehicles.TempestCannonRA2)!;
+      tempestCannonRA2RecipeTree = {
+        stuff: Vehicles.TempestCannonRA2,
+        selectedRecipe: tempestCannonRA2Recipes[0],
+        recipes: tempestCannonRA2Recipes,
+        required: [],
+      };
+    });
+
+    test("has correct large assembly station recipe requirements", () => {
+      const recipe = tempestCannonRA2Recipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 285 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 95 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 105 },
+        { stuff: Materials.AssemblyMaterialsV, count: 105 },
+        { stuff: Materials.RareAlloys, count: 35 },
+        { stuff: Materials.ThermalShielding, count: 45 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.TempestCannonRA2, count: 1 },
+      ]);
+    });
+
+    test("has only large assembly station recipe (no mass production)", () => {
+      expect(tempestCannonRA2Recipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(tempestCannonRA2RecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 285 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 95 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 105 },
+        { stuff: Materials.AssemblyMaterialsV, count: 105 },
+        { stuff: Materials.RareAlloys, count: 35 },
+        { stuff: Materials.ThermalShielding, count: 45 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(tempestCannonRA2RecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 855 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 285 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 315 },
+        { stuff: Materials.AssemblyMaterialsV, count: 315 },
+        { stuff: Materials.RareAlloys, count: 105 },
+        { stuff: Materials.ThermalShielding, count: 135 },
       ]);
     });
   });
