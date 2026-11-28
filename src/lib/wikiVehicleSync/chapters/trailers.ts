@@ -1,4 +1,2 @@
-/** Wiki type → recipe module mappings for trailers. */
-export const trailersChapterMap: Record<string, string> = {
-  Trailer: "trailers.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { trailersChapterMap } from "../../vehicles/trailers";

@@ -2,89 +2,21 @@ import { availableVehicleMaterials, Vehicles } from "./vehicles";
 
 export { availableVehicleMaterials, Vehicles };
 
-export interface Stuff {
-  name: string;
-}
+export type { Stuff, RecipeEntity, IRecipe, RecipeTree } from "./domain";
+export {
+  Materials,
+  Liquids,
+  LIQUID_CAN_CAPACITIES,
+  calculateCanCount,
+  RawResources,
+} from "./domain";
 
-export interface RecipeEntity {
-  stuff: string;
-  count: number;
-}
-
-export interface IRecipe {
-  id: number;
-  required: RecipeEntity[];
-  produced: RecipeEntity[];
-}
-
-export interface RecipeTree {
-  stuff: string;
-  selectedRecipe: IRecipe;
-  recipes: IRecipe[];
-  required: RecipeTree[];
-}
-
-export enum Materials {
-  BasicMaterials = "Basic Materials",
-  ConstructionMaterials = "Construction Materials",
-  ProcessedConstructionMaterials = "Processed Construction Materials",
-  RefinedMaterials = "Refined Materials",
-  BarbedWire = "Barbed Wire",
-  MetalBeam = "Metal Beam Wire",
-  Sandbag = "Sandbag",
-  SteelConstructionMaterials = "Steel Construction Materials",
-  ConcreteMaterials = "Concrete Materials",
-  Pipe = "Pipe",
-  RareAlloys = "Rare Alloys",
-  ThermalShielding = "Thermal Shielding",
-  UnstableSubstances = "Unstable Substances",
-  FlameAmmo = "Flame Ammo",
-  AssemblyMaterialsI = "Assembly Materials I",
-  AssemblyMaterialsII = "Assembly Materials II",
-  AssemblyMaterialsIII = "Assembly Materials III",
-  AssemblyMaterialsIV = "Assembly Materials IV",
-  AssemblyMaterialsV = "Assembly Materials V",
-  NavalHullSegments = "Naval Hull Segments",
-  NavalShellPlating = "Naval Shell Plating",
-  NavalTurbineComponents = "Naval Turbine Components",
-}
-
-export enum Liquids {
-  Petrol = "Petrol",
-  HeavyOil = "Heavy Oil",
-  Water = "Water",
-  EnrichedOil = "Enriched Oil",
-  Oil = "Oil",
-}
-
-// Liquid can capacities in liters
-export const LIQUID_CAN_CAPACITIES: Record<string, number> = {
-  [Liquids.Petrol]: 50,
-  [Liquids.HeavyOil]: 30,
-  [Liquids.Water]: 50,
-  [Liquids.EnrichedOil]: 30,
-  [Liquids.Oil]: 50,
-};
-
-// Helper function to calculate number of cans needed for a liquid
-export function calculateCanCount(liquidName: string, liters: number): number {
-  const capacity = LIQUID_CAN_CAPACITIES[liquidName];
-  if (!capacity) {
-    return 0; // Not a recognized liquid with can capacity
-  }
-  return Math.ceil(liters / capacity);
-}
-
-export enum RawResources {
-  Salvage = "Salvage",
-  Components = "Components",
-  Coke = "Coke",
-  DamagedComponents = "Damaged Components",
-  Coal = "Coal",
-  Sulfur = "Sulfur",
-  RareMetal = "Rare Metal",
-  HeavyExplosivePowder = "Heavy Explosive Powder",
-}
+import {
+  Stuff,
+  Materials,
+  Liquids,
+  RawResources,
+} from "./domain";
 
 export const availableMaterials: Stuff[] = [
   { name: RawResources.Salvage },
@@ -133,38 +65,32 @@ export interface GroupedStuff {
   items: Stuff[];
 }
 
-// Categorize an item into its appropriate group
+/** Categorize an item into its appropriate group. */
 export function getItemGroup(itemName: string): ItemGroup {
-  // Check if it's a vehicle
   if (Object.values(Vehicles).includes(itemName as Vehicles)) {
     return ItemGroup.Vehicle;
   }
 
-  // Check if it's a basic raw resource that can be crafted (Components, Coke)
   if (itemName === RawResources.Components || itemName === RawResources.Coke) {
     return ItemGroup.RawResources;
   }
 
-  // Everything else (Materials.*, Liquids.*) is considered Components (processed/manufactured materials)
   return ItemGroup.Components;
 }
 
-// Create grouped and ordered list of items
+/** Create grouped and ordered list of items. */
 export function createGroupedStuffList(): GroupedStuff[] {
   const groups = new Map<ItemGroup, Stuff[]>();
 
-  // Initialize groups
   groups.set(ItemGroup.Vehicle, []);
   groups.set(ItemGroup.Components, []);
   groups.set(ItemGroup.RawResources, []);
 
-  // Categorize all items
   availableMaterials.forEach((item) => {
     const group = getItemGroup(item.name);
     groups.get(group)!.push(item);
   });
 
-  // Return in the specified order: Vehicle, Components, Raw Resources
   return [
     { group: ItemGroup.Vehicle, items: groups.get(ItemGroup.Vehicle)! },
     { group: ItemGroup.Components, items: groups.get(ItemGroup.Components)! },

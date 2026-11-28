@@ -1,4 +1,2 @@
-/** Wiki type → recipe module mappings for destroyerTanks. */
-export const destroyerTanksChapterMap: Record<string, string> = {
-  "Destroyer Tank": "destroyerTanks.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { destroyerTanksChapterMap } from "../../vehicles/destroyerTanks";

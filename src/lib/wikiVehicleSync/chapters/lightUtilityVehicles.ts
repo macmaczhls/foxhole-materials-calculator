@@ -1,4 +1,2 @@
-/** Wiki type → recipe module mappings for lightUtilityVehicles. */
-export const lightUtilityVehiclesChapterMap: Record<string, string> = {
-  "Light Utility Vehicle": "lightUtilityVehicles.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { lightUtilityVehiclesChapterMap } from "../../vehicles/lightUtilityVehicles";

@@ -1,0 +1,89 @@
+/**
+ * Core Stuff / Recipe domain types and non-vehicle material enums.
+ * Kept free of vehicle category imports so vehicle packs can depend on this
+ * module without cycling through models → vehicles.
+ */
+
+export interface Stuff {
+  name: string;
+}
+
+export interface RecipeEntity {
+  stuff: string;
+  count: number;
+}
+
+export interface IRecipe {
+  id: number;
+  required: RecipeEntity[];
+  produced: RecipeEntity[];
+}
+
+export interface RecipeTree {
+  stuff: string;
+  selectedRecipe: IRecipe;
+  recipes: IRecipe[];
+  required: RecipeTree[];
+}
+
+export enum Materials {
+  BasicMaterials = "Basic Materials",
+  ConstructionMaterials = "Construction Materials",
+  ProcessedConstructionMaterials = "Processed Construction Materials",
+  RefinedMaterials = "Refined Materials",
+  BarbedWire = "Barbed Wire",
+  MetalBeam = "Metal Beam Wire",
+  Sandbag = "Sandbag",
+  SteelConstructionMaterials = "Steel Construction Materials",
+  ConcreteMaterials = "Concrete Materials",
+  Pipe = "Pipe",
+  RareAlloys = "Rare Alloys",
+  ThermalShielding = "Thermal Shielding",
+  UnstableSubstances = "Unstable Substances",
+  FlameAmmo = "Flame Ammo",
+  AssemblyMaterialsI = "Assembly Materials I",
+  AssemblyMaterialsII = "Assembly Materials II",
+  AssemblyMaterialsIII = "Assembly Materials III",
+  AssemblyMaterialsIV = "Assembly Materials IV",
+  AssemblyMaterialsV = "Assembly Materials V",
+  NavalHullSegments = "Naval Hull Segments",
+  NavalShellPlating = "Naval Shell Plating",
+  NavalTurbineComponents = "Naval Turbine Components",
+}
+
+export enum Liquids {
+  Petrol = "Petrol",
+  HeavyOil = "Heavy Oil",
+  Water = "Water",
+  EnrichedOil = "Enriched Oil",
+  Oil = "Oil",
+}
+
+/** Liquid can capacities in liters. */
+export const LIQUID_CAN_CAPACITIES: Record<string, number> = {
+  [Liquids.Petrol]: 50,
+  [Liquids.HeavyOil]: 30,
+  [Liquids.Water]: 50,
+  [Liquids.EnrichedOil]: 30,
+  [Liquids.Oil]: 50,
+};
+
+/** Calculate number of cans needed for a liquid volume. */
+export function calculateCanCount(liquidName: string, liters: number): number {
+  const capacity = LIQUID_CAN_CAPACITIES[liquidName];
+  if (!capacity) {
+    return 0;
+  }
+  return Math.ceil(liters / capacity);
+}
+
+export enum RawResources {
+  Salvage = "Salvage",
+  Components = "Components",
+  Coke = "Coke",
+  DamagedComponents = "Damaged Components",
+  Coal = "Coal",
+  Sulfur = "Sulfur",
+  RareMetal = "Rare Metal",
+  HeavyExplosivePowder = "Heavy Explosive Powder",
+}

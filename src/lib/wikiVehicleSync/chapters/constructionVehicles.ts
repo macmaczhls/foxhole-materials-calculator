@@ -1,5 +1,2 @@
-/** Wiki type → recipe module mappings for constructionVehicles. */
-export const constructionVehiclesChapterMap: Record<string, string> = {
-  "Construction Vehicle": "constructionVehicles.ts",
-  "Advanced Construction Vehicle": "constructionVehicles.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { constructionVehiclesChapterMap } from "../../vehicles/constructionVehicles";

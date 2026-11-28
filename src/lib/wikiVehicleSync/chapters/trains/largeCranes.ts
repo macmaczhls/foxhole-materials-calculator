@@ -1,4 +1,2 @@
-/** Wiki type → recipe module mappings for trains/largeCranes. */
-export const largeCranesChapterMap: Record<string, string> = {
-  "Large Crane": "trains/largeCranes.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { largeCranesChapterMap } from "../../../vehicles/trains/largeCranes";

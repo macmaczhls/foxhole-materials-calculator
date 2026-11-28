@@ -1,4 +1,4 @@
-import { IRecipe, RecipeEntity } from "../models";
+import { IRecipe, RecipeEntity } from "../domain";
 
 let recipeId = 1;
 

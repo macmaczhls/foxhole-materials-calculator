@@ -1,4 +1,2 @@
-/** Wiki type → recipe module mappings for siegeTanks. */
-export const siegeTanksChapterMap: Record<string, string> = {
-  "Siege Tank": "siegeTanks.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { siegeTanksChapterMap } from "../../vehicles/siegeTanks";

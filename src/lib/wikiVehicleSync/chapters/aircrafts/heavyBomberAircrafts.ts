@@ -1,4 +1,2 @@
-/** Wiki type → recipe module mappings for aircrafts/heavyBomberAircrafts. */
-export const heavyBomberAircraftsChapterMap: Record<string, string> = {
-  "Heavy Bomber Aircraft": "aircrafts/heavyBomberAircrafts.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { heavyBomberAircraftsChapterMap } from "../../../vehicles/aircrafts/heavyBomberAircrafts";

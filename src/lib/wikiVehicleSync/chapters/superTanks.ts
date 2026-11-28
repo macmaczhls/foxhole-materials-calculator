@@ -1,4 +1,2 @@
-/** Wiki type → recipe module mappings for superTanks. */
-export const superTanksChapterMap: Record<string, string> = {
-  "Super Tank": "superTanks.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { superTanksChapterMap } from "../../vehicles/superTanks";

@@ -1,4 +1,2 @@
-/** Wiki type → recipe module mappings for tanks. */
-export const tanksChapterMap: Record<string, string> = {
-  "Scout Tank": "tanks.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { tanksChapterMap } from "../../vehicles/tanks";

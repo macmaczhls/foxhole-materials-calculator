@@ -1,51 +1,30 @@
-# Adding New Icons to ICONS_MAP
+# Adding vehicles and icons
 
-This guide explains how to add new icons to the `ICONS_MAP` constant in `src/lib/constants.ts`.
+Vehicle categories are **Vehicle category packs** under `src/lib/vehicles/`.
+Leaf PRs edit one pack module (e.g. `navalVehicles.ts` or `trains/infantryCars.ts`), not `models.ts` / `constants.ts` monoliths.
 
-## Process
+## Pack contents
 
-1. **Navigate to the Foxhole Wiki**
-   - Go to the vehicle or resource page on the Foxhole wiki site
-   - Find the image of the item you want to add
+Each pack owns:
 
-2. **Extract the Icon Name**
-   - Right-click on the image and select "Copy image address" or "Copy image URL"
-   - The URL will look like: `/images/FieldMultiWItemIcon.png?ab32ea`
-   - Extract the icon name by taking the part between `/images/` and `.png`
-   - In the example above, the icon name would be: `FieldMultiWItemIcon`
+- **names** — category enum of display names
+- **icons** — `[name, wikiIconName]` entries
+- **recipes** — `Map` of Stuff → recipe list (use `createRecipe` from `src/lib/recipes/base.ts`)
+- **wikiTypes** — wiki `vehicles.type` values for this chapter
 
-3. **Add to ICONS_MAP**
-   - Open `src/lib/constants.ts`
-   - Find the `ICONS_MAP` constant
-   - Add a new entry in the appropriate section (Materials, Liquids, Raw Resources, or Vehicles)
-   - Format: `[ItemName, "IconName"]`
+Stuff-list entries and wiki chapter paths are derived from the pack (`materialsFromNames`, `chapterMapFromPack`). Register a new category by adding its pack to `vehicleCategoryPacks` in `src/lib/vehicles/index.ts`.
 
-## Example
+## Adding an icon for a new vehicle
 
-```typescript
-// Before
-[Vehicles.WaspNest, "FieldMultiWItemIcon"],
+1. Open the Foxhole wiki page for the vehicle.
+2. Copy the image URL; it looks like `/images/FieldMultiWItemIcon.png?ab32ea`.
+3. Use the segment between `/images/` and `.png` as the icon name (`FieldMultiWItemIcon`).
+4. Add `[CategoryEnum.NewVehicle, "IconName"]` to that category pack's icons array (same file as the name and recipes).
 
-// After adding a new vehicle
-[Vehicles.WaspNest, "FieldMultiWItemIcon"],
-[Vehicles.NewVehicle, "NewVehicleIcon"],
-```
+Do **not** add vehicle icons directly to `src/lib/constants.ts` — that file spreads `vehicleIcons` from the pack collector.
 
-## Important Notes
+## Notes
 
-- Icon names should match exactly what appears in the Foxhole wiki URL
-- Do not include the `.png` extension or query parameters
-- Maintain alphabetical order within each section when possible
-- Ensure the item name matches the corresponding constant from the models file
-- Test that the icon loads correctly after adding
-
-## URL Pattern
-
-The Foxhole wiki uses this URL pattern for icons:
-```
-/images/[IconName].png?[hash]
-```
-
-Where:
-- `[IconName]` is what you need to extract
-- `[hash]` is a cache-busting parameter that should be ignored
+- Icon names must match the wiki URL exactly (no `.png`, no query hash).
+- Display names must match the pack enum / `Vehicles` surface.
+- Compatibility re-exports under `src/lib/recipes/<category>.ts` and `src/lib/wikiVehicleSync/chapters/<category>.ts` stay thin; edit the pack instead.

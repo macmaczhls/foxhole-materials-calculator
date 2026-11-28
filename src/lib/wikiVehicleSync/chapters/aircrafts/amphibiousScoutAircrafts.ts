@@ -1,5 +1,2 @@
-/** Wiki type → recipe module mappings for aircrafts/amphibiousScoutAircrafts. */
-export const amphibiousScoutAircraftsChapterMap: Record<string, string> = {
-  "Amphibious Scout Aircraft": "aircrafts/amphibiousScoutAircrafts.ts",
-  "Scout Aircraft": "aircrafts/amphibiousScoutAircrafts.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { amphibiousScoutAircraftsChapterMap } from "../../../vehicles/aircrafts/amphibiousScoutAircrafts";

@@ -1,4 +1,12 @@
 /** Vehicle registry entries for `trains/flatbedCars` recipes. */
+import { IRecipe, Materials } from "../../domain";
+import { createRecipe } from "../../recipes/base";
+import {
+  VehicleCategoryPack,
+  materialsFromNames,
+  chapterMapFromPack,
+} from "../pack";
+
 export enum FlatbedCars {
   BMSLongrider = "BMS Longrider",
   BMSRockhold = "BMS Rockhold",
@@ -14,10 +22,85 @@ export const flatbedCarsIcons: ReadonlyArray<readonly [string, string]> = [
   [FlatbedCars.BMSBlackBolt, "TrainEngineVehicleIcon"],
 ];
 
-/** Stuff list entries for trains/flatbedCars vehicles. */
-export const flatbedCarsMaterials: { name: string }[] = [
-  { name: FlatbedCars.BMSLongrider },
-  { name: FlatbedCars.BMSRockhold },
-  { name: FlatbedCars.BMSRoadhouse },
-  { name: FlatbedCars.BMSBlackBolt },
+// BMS Longrider (Flatbed Car) recipes
+const bmsLongriderRecipes: IRecipe[] = [
+  // Large Assembly Station: 20 x Processed Construction Materials + 15 x Assembly Materials II + 10 x Assembly Materials III → 1 x BMS Longrider
+  createRecipe(
+    [
+      { stuff: Materials.ProcessedConstructionMaterials, count: 20 },
+      { stuff: Materials.AssemblyMaterialsII, count: 15 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 10 },
+    ],
+    [{ stuff: FlatbedCars.BMSLongrider, count: 1 }]
+  ),
 ];
+
+// BMS Rockhold (Container Car) recipes
+const bmsRockholdRecipes: IRecipe[] = [
+  // Large Assembly Station: 20 x Processed Construction Materials + 15 x Assembly Materials II + 5 x Assembly Materials III → 1 x BMS Rockhold
+  createRecipe(
+    [
+      { stuff: Materials.ProcessedConstructionMaterials, count: 20 },
+      { stuff: Materials.AssemblyMaterialsII, count: 15 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 5 },
+    ],
+    [{ stuff: FlatbedCars.BMSRockhold, count: 1 }]
+  ),
+];
+
+// BMS Roadhouse (Caboose) recipes
+const bmsRoadhouseRecipes: IRecipe[] = [
+  // Large Assembly Station: 20 x Processed Construction Materials + 15 x Assembly Materials II + 5 x Assembly Materials III → 1 x BMS Roadhouse
+  createRecipe(
+    [
+      { stuff: Materials.ProcessedConstructionMaterials, count: 20 },
+      { stuff: Materials.AssemblyMaterialsII, count: 15 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 5 },
+    ],
+    [{ stuff: FlatbedCars.BMSRoadhouse, count: 1 }]
+  ),
+];
+
+// BMS Black Bolt (Locomotive) recipes
+const bmsBlackBoltRecipes: IRecipe[] = [
+  // Large Assembly Station: 200 x Processed Construction Materials + 60 x Assembly Materials I + 50 x Assembly Materials IV → 1 x BMS Black Bolt
+  createRecipe(
+    [
+      { stuff: Materials.ProcessedConstructionMaterials, count: 200 },
+      { stuff: Materials.AssemblyMaterialsI, count: 60 },
+      { stuff: Materials.AssemblyMaterialsIV, count: 50 },
+    ],
+    [{ stuff: FlatbedCars.BMSBlackBolt, count: 1 }]
+  ),
+];
+
+export const flatbedCarRecipes = new Map<string, IRecipe[]>([
+  [FlatbedCars.BMSLongrider, bmsLongriderRecipes],
+  [FlatbedCars.BMSRockhold, bmsRockholdRecipes],
+  [FlatbedCars.BMSRoadhouse, bmsRoadhouseRecipes],
+  [FlatbedCars.BMSBlackBolt, bmsBlackBoltRecipes],
+]);
+
+/** Wiki types owned by this category pack. */
+export const flatbedCarsWikiTypes = [
+  "Locomotive",
+  "Flatbed Car",
+  "Container Car",
+  "Caboose",
+  "First Aid Car",
+  "Long-Range Artillery Car",
+] as const;
+
+export const flatbedCarsPack: VehicleCategoryPack = {
+  id: "trains/flatbedCars",
+  names: FlatbedCars,
+  icons: flatbedCarsIcons,
+  recipes: flatbedCarRecipes,
+  wikiTypes: flatbedCarsWikiTypes,
+};
+
+/** Stuff list entries derived from names (compat for #587 callers). */
+export const flatbedCarsMaterials = materialsFromNames(FlatbedCars);
+
+/** Wiki chapter map derived from pack wiki types (compat re-export). */
+export const flatbedCarsChapterMap = chapterMapFromPack(flatbedCarsPack);

@@ -1,6 +1,2 @@
-/** Wiki type → recipe module mappings for lightTanks. */
-export const lightTanksChapterMap: Record<string, string> = {
-  "Light Tank": "lightTanks.ts",
-  "Relic Light Tank": "lightTanks.ts",
-  "Light Infantry Tank": "lightTanks.ts",
-};
+/** Compatibility re-export — edit the vehicle category pack instead. */
+export { lightTanksChapterMap } from "../../vehicles/lightTanks";
