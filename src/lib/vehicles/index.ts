@@ -2,10 +2,7 @@
  * Vehicle category packs collected into stable Vehicles / icons / materials surfaces.
  * Leaf PRs should edit the matching category pack module, not this barrel.
  */
-import {
-  collectVehicleCategories,
-  type VehicleCategoryPack,
-} from "./pack";
+import { collectVehicleCategories, type VehicleCategoryPack } from "./pack";
 import { unmappedChapterMap } from "../wikiVehicleSync/chapters/unmapped";
 
 import {
@@ -184,6 +181,13 @@ import {
   heavyBomberAircraftsPack,
 } from "./aircrafts/heavyBomberAircrafts";
 import {
+  TorpedoBomberAircrafts,
+  torpedoBomberAircraftsIcons,
+  torpedoBomberAircraftsChapterMap,
+  torpedoBomberAircraftRecipes,
+  torpedoBomberAircraftsPack,
+} from "./aircrafts/torpedoBomberAircrafts";
+import {
   ScoutVehicles,
   scoutVehiclesIcons,
   scoutVehicleRecipes,
@@ -217,6 +221,7 @@ export const vehicleCategoryPacks: readonly VehicleCategoryPack[] = [
   fighterAircraftsPack,
   amphibiousFighterAircraftsPack,
   heavyBomberAircraftsPack,
+  torpedoBomberAircraftsPack,
   scoutVehiclesPack,
 ];
 
@@ -254,6 +259,7 @@ export const Vehicles = {
   ...FighterAircrafts,
   ...AmphibiousFighterAircrafts,
   ...HeavyBomberAircrafts,
+  ...TorpedoBomberAircrafts,
 } as const;
 
 export type Vehicles = (typeof Vehicles)[keyof typeof Vehicles];
@@ -396,6 +402,11 @@ export {
   heavyBomberAircraftsChapterMap,
   heavyBomberAircraftRecipes,
   heavyBomberAircraftsPack,
+  TorpedoBomberAircrafts,
+  torpedoBomberAircraftsIcons,
+  torpedoBomberAircraftsChapterMap,
+  torpedoBomberAircraftRecipes,
+  torpedoBomberAircraftsPack,
   ScoutVehicles,
   scoutVehiclesIcons,
   scoutVehicleRecipes,
