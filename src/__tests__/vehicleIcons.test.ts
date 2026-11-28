@@ -30,10 +30,10 @@ describe("Vehicle Icons Coverage", () => {
       }
 
       // Verify icon name follows consistent naming convention
-      // Icon names should not contain spaces or special characters that would break URLs
-      if (!/^[a-zA-Z0-9]+$/.test(iconName)) {
+      // Wiki filenames are alphanumeric, optionally with underscores (e.g. HeavyTruckWItemIcon_copy)
+      if (!/^[a-zA-Z0-9_]+$/.test(iconName)) {
         throw new Error(
-          `Icon name "${iconName}" for vehicle "${vehicleName}" contains invalid characters (should only contain alphanumeric characters)`
+          `Icon name "${iconName}" for vehicle "${vehicleName}" contains invalid characters (should only contain alphanumeric characters and underscores)`
         );
       }
     });

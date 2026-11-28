@@ -19,6 +19,12 @@ describe("IconService", () => {
       expect(IconService.getIconName(Liquids.Petrol)).toBe(
         "RefinedFuelIcon.png"
       );
+      expect(IconService.getIconName(Liquids.HeavyOil)).toBe(
+        "HeavyOilIcon.png"
+      );
+      expect(IconService.getIconName(Liquids.EnrichedOil)).toBe(
+        "EnrichedOilIcon.png"
+      );
       expect(IconService.getIconName(Liquids.Water)).toBe("WaterIcon.png");
       expect(IconService.getIconName(Liquids.Oil)).toBe("OilIcon.png");
     });
@@ -39,6 +45,15 @@ describe("IconService", () => {
       );
       expect(IconService.getIconName(Vehicles.Actaeon)).toBe(
         "TanketteCVehicleIcon.png"
+      );
+      expect(IconService.getIconName(Vehicles.CnuteCliffwrest)).toBe(
+        "HeavyTruckWItemIcon_copy.png"
+      );
+      expect(IconService.getIconName(Vehicles.DunneDousingEngine3r)).toBe(
+        "AmbulanceFlameW.png"
+      );
+      expect(IconService.getIconName(Vehicles.R12bSalvaFlameTruck)).toBe(
+        "AmbulanceFlameC.png"
       );
     });
 
