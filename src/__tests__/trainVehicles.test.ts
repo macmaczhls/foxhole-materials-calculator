@@ -4,8 +4,8 @@
 import { Materials, RecipeTree, IRecipe, Vehicles } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
-import { infantryCarRecipes } from "../lib/recipes/trains/infantryCars";
-import { flatbedCarRecipes } from "../lib/recipes/trains/flatbedCars";
+import { infantryCarRecipes } from "../lib/vehicles/trains/infantryCars";
+import { flatbedCarRecipes } from "../lib/vehicles/trains/flatbedCars";
 
 const allTrainVehicles = [
   Vehicles.BMSLinerunner,

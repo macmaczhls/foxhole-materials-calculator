@@ -1,5 +1,5 @@
 import { Vehicles } from "../../lib/models";
-import { destroyerTankRecipes } from "../../lib/recipes/destroyerTanks";
+import { destroyerTankRecipes } from "../../lib/vehicles/destroyerTanks";
 
 describe("destroyerTankRecipes category", () => {
   test("contains destroyer tanks", () => {

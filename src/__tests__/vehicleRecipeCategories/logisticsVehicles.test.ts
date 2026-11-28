@@ -1,5 +1,5 @@
 import { Vehicles } from "../../lib/models";
-import { logisticsVehicleRecipes } from "../../lib/recipes/logisticsVehicles";
+import { logisticsVehicleRecipes } from "../../lib/vehicles/logisticsVehicles";
 
 describe("logisticsVehicleRecipes category", () => {
   test("contains fuel tankers", () => {

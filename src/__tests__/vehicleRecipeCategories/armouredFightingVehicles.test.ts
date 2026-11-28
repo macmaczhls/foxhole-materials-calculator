@@ -1,5 +1,5 @@
 import { Vehicles } from "../../lib/models";
-import { armouredFightingVehicleRecipes } from "../../lib/recipes/armouredFightingVehicles";
+import { armouredFightingVehicleRecipes } from "../../lib/vehicles/armouredFightingVehicles";
 
 describe("armouredFightingVehicleRecipes category", () => {
   test("contains armored cars", () => {

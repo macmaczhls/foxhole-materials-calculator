@@ -1,9 +1,9 @@
 /**
- * Wiki `vehicles.type` → local recipe module path (relative to src/lib/recipes/).
+ * Wiki `vehicles.type` → local chapter path (e.g. `navalVehicles.ts`).
  * Unmapped types resolve to null and appear as `unmapped` in reports.
  *
- * Mappings live in per-category modules under `./chapters/`; this file re-exports
- * the merged map so existing imports stay stable.
+ * Mappings are owned by vehicle category packs and collected into
+ * `./chapters`; this file re-exports the merged map so existing imports stay stable.
  */
 export {
   WIKI_TYPE_CHAPTER_MAP,

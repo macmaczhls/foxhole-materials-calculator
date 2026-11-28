@@ -27,4 +27,4 @@ Do **not** add vehicle icons directly to `src/lib/constants.ts` — that file sp
 
 - Icon names must match the wiki URL exactly (no `.png`, no query hash).
 - Display names must match the pack enum / `Vehicles` surface.
-- Compatibility re-exports under `src/lib/recipes/<category>.ts` and `src/lib/wikiVehicleSync/chapters/<category>.ts` stay thin; edit the pack instead.
+- Import recipes and chapter maps from the pack (or from `src/lib/vehicles` / `src/lib/wikiVehicleSync/chapters` barrels), not from deleted per-category recipe/chapter files.

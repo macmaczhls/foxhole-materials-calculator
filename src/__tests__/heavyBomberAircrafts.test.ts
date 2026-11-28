@@ -4,7 +4,7 @@
 import { Materials, RecipeTree, IRecipe, Vehicles } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
-import { heavyBomberAircraftRecipes } from "../lib/recipes/aircrafts";
+import { heavyBomberAircraftRecipes } from "../lib/vehicles/aircrafts/heavyBomberAircrafts";
 
 describe("Heavy Bomber Aircraft", () => {
   describe("Recipe availability", () => {

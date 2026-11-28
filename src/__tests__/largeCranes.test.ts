@@ -4,7 +4,7 @@
 import { Materials, RecipeTree, IRecipe, Vehicles } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
-import { largeCraneRecipes } from "../lib/recipes/trains/largeCranes";
+import { largeCraneRecipes } from "../lib/vehicles/trains/largeCranes";
 
 describe("Large Crane Vehicles", () => {
   describe("Recipe availability", () => {

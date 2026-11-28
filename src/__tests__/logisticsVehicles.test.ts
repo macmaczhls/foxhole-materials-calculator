@@ -4,7 +4,7 @@
 import { Materials, RecipeTree, IRecipe, Vehicles } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
-import { logisticsVehicleRecipes } from "../lib/recipes/logisticsVehicles";
+import { logisticsVehicleRecipes } from "../lib/vehicles/logisticsVehicles";
 
 describe("Logistics Vehicles - Trucks", () => {
   describe("Recipe availability", () => {

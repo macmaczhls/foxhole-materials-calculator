@@ -4,21 +4,21 @@
  */
 import { Vehicles, availableMaterials } from "../lib/models";
 import { vehicleRecipes } from "../lib/recipes/vehicles";
-import { armouredFightingVehicleRecipes } from "../lib/recipes/armouredFightingVehicles";
-import { fieldWeaponRecipes } from "../lib/recipes/fieldWeapons";
-import { tankRecipes } from "../lib/recipes/tanks";
-import { logisticsVehicleRecipes } from "../lib/recipes/logisticsVehicles";
-import { scoutVehicleRecipes } from "../lib/recipes/scoutVehicles";
-import { lightTankRecipes } from "../lib/recipes/lightTanks";
-import { assaultTankRecipes } from "../lib/recipes/assaultTanks";
-import { siegeTankRecipes } from "../lib/recipes/siegeTanks";
-import { destroyerTankRecipes } from "../lib/recipes/destroyerTanks";
-import { battleTankRecipes } from "../lib/recipes/battleTanks";
-import { cruiserTankRecipes } from "../lib/recipes/cruiserTanks";
-import { superTankRecipes } from "../lib/recipes/superTanks";
-import { constructionVehicleRecipes } from "../lib/recipes/constructionVehicles";
-import { lightUtilityVehicleRecipes } from "../lib/recipes/lightUtilityVehicles";
-import { motorcycleRecipes } from "../lib/recipes/motorcycles";
+import { armouredFightingVehicleRecipes } from "../lib/vehicles/armouredFightingVehicles";
+import { fieldWeaponRecipes } from "../lib/vehicles/fieldWeapons";
+import { tankRecipes } from "../lib/vehicles/tanks";
+import { logisticsVehicleRecipes } from "../lib/vehicles/logisticsVehicles";
+import { scoutVehicleRecipes } from "../lib/vehicles/scoutVehicles";
+import { lightTankRecipes } from "../lib/vehicles/lightTanks";
+import { assaultTankRecipes } from "../lib/vehicles/assaultTanks";
+import { siegeTankRecipes } from "../lib/vehicles/siegeTanks";
+import { destroyerTankRecipes } from "../lib/vehicles/destroyerTanks";
+import { battleTankRecipes } from "../lib/vehicles/battleTanks";
+import { cruiserTankRecipes } from "../lib/vehicles/cruiserTanks";
+import { superTankRecipes } from "../lib/vehicles/superTanks";
+import { constructionVehicleRecipes } from "../lib/vehicles/constructionVehicles";
+import { lightUtilityVehicleRecipes } from "../lib/vehicles/lightUtilityVehicles";
+import { motorcycleRecipes } from "../lib/vehicles/motorcycles";
 
 describe("Vehicle Recipe Organization", () => {
   describe("Central Registry", () => {

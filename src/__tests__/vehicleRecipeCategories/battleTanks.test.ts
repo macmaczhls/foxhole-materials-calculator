@@ -1,5 +1,5 @@
 import { Vehicles } from "../../lib/models";
-import { battleTankRecipes } from "../../lib/recipes/battleTanks";
+import { battleTankRecipes } from "../../lib/vehicles/battleTanks";
 
 describe("battleTankRecipes category", () => {
   test("contains battle tanks", () => {
