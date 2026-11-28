@@ -21,6 +21,7 @@ const allTrainVehicles = [
   Vehicles.BMSRockhold,
   Vehicles.BMSRoadhouse,
   Vehicles.BMSBlackBolt,
+  Vehicles.BMSBloodtender,
 ];
 
 describe("Train Vehicles", () => {
@@ -54,7 +55,8 @@ describe("Train Vehicles", () => {
       expect(flatbedCarRecipes.has(Vehicles.BMSRockhold)).toBe(true);
       expect(flatbedCarRecipes.has(Vehicles.BMSRoadhouse)).toBe(true);
       expect(flatbedCarRecipes.has(Vehicles.BMSBlackBolt)).toBe(true);
-      expect(flatbedCarRecipes.size).toBe(4);
+      expect(flatbedCarRecipes.has(Vehicles.BMSBloodtender)).toBe(true);
+      expect(flatbedCarRecipes.size).toBe(5);
     });
   });
 
@@ -415,6 +417,63 @@ describe("Train Vehicles", () => {
         { stuff: Materials.ProcessedConstructionMaterials, count: 600 },
         { stuff: Materials.AssemblyMaterialsI, count: 180 },
         { stuff: Materials.AssemblyMaterialsIV, count: 150 },
+      ]);
+    });
+  });
+
+  describe("BMS Bloodtender (First Aid Car)", () => {
+    let bmsBloodtenderRecipes: IRecipe[];
+    let bmsBloodtenderRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      bmsBloodtenderRecipes = RecipiesByStuff.get(Vehicles.BMSBloodtender)!;
+      bmsBloodtenderRecipeTree = {
+        stuff: Vehicles.BMSBloodtender,
+        selectedRecipe: bmsBloodtenderRecipes[0],
+        recipes: bmsBloodtenderRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct large assembly station recipe requirements", () => {
+      const recipe = bmsBloodtenderRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 60 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 45 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 55 },
+        { stuff: Materials.AssemblyMaterialsV, count: 40 },
+        { stuff: Materials.RareAlloys, count: 2 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.BMSBloodtender, count: 1 },
+      ]);
+    });
+
+    test("has only large assembly station recipe (no mass production)", () => {
+      expect(bmsBloodtenderRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(bmsBloodtenderRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 60 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 45 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 55 },
+        { stuff: Materials.AssemblyMaterialsV, count: 40 },
+        { stuff: Materials.RareAlloys, count: 2 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(bmsBloodtenderRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 180 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 135 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 165 },
+        { stuff: Materials.AssemblyMaterialsV, count: 120 },
+        { stuff: Materials.RareAlloys, count: 6 },
       ]);
     });
   });
