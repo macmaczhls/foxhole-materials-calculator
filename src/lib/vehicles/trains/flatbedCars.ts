@@ -11,6 +11,7 @@ export enum FlatbedCars {
   BMSRockhold = "BMS Rockhold",
   BMSRoadhouse = "BMS Roadhouse",
   BMSBlackBolt = "BMS Black Bolt",
+  BMSBloodtender = "BMS Bloodtender",
 }
 
 /** Icon map entries for trains/flatbedCars vehicles. */
@@ -19,6 +20,7 @@ export const flatbedCarsIcons: ReadonlyArray<readonly [string, string]> = [
   [FlatbedCars.BMSRockhold, "TrainCoalCarVehicleIcon"],
   [FlatbedCars.BMSRoadhouse, "TrainCabooseItemIcon"],
   [FlatbedCars.BMSBlackBolt, "TrainEngineVehicleIcon"],
+  [FlatbedCars.BMSBloodtender, "TrainHospitalItemIcon"],
 ];
 
 // BMS Longrider (Flatbed Car) recipes
@@ -73,11 +75,27 @@ const bmsBlackBoltRecipes: IRecipe[] = [
   ),
 ];
 
+// BMS Bloodtender (First Aid Car) recipes
+const bmsBloodtenderRecipes: IRecipe[] = [
+  // Large Assembly Station: 60 x Steel Construction Materials + 45 x Assembly Materials III + 55 x Assembly Materials IV + 40 x Assembly Materials V + 2 x Rare Alloys → 1 x BMS Bloodtender
+  createRecipe(
+    [
+      { stuff: Materials.SteelConstructionMaterials, count: 60 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 45 },
+      { stuff: Materials.AssemblyMaterialsIV, count: 55 },
+      { stuff: Materials.AssemblyMaterialsV, count: 40 },
+      { stuff: Materials.RareAlloys, count: 2 },
+    ],
+    [{ stuff: FlatbedCars.BMSBloodtender, count: 1 }]
+  ),
+];
+
 export const flatbedCarRecipes = new Map<string, IRecipe[]>([
   [FlatbedCars.BMSLongrider, bmsLongriderRecipes],
   [FlatbedCars.BMSRockhold, bmsRockholdRecipes],
   [FlatbedCars.BMSRoadhouse, bmsRoadhouseRecipes],
   [FlatbedCars.BMSBlackBolt, bmsBlackBoltRecipes],
+  [FlatbedCars.BMSBloodtender, bmsBloodtenderRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
