@@ -11,10 +11,11 @@ import {
   vehicleIcons,
   vehicleRecipes,
   wikiTypeChapterMapFromPacks,
-  ambulancesPack,
-  navalVehiclesPack,
-  infantryCarsPack,
 } from "../lib/vehicles";
+import { ambulancesPack } from "../lib/vehicles/ambulances";
+import { navalVehiclesPack } from "../lib/vehicles/navalVehicles";
+import { infantryCarsPack } from "../lib/vehicles/trains/infantryCars";
+import * as chaptersBarrel from "../lib/wikiVehicleSync/chapters";
 import { WIKI_TYPE_CHAPTER_MAP } from "../lib/wikiVehicleSync/chapters";
 import { vehicleRecipes as recipesBarrel } from "../lib/recipes/vehicles";
 
@@ -91,6 +92,33 @@ describe("VehicleCategoryPack collector", () => {
     expect(WIKI_TYPE_CHAPTER_MAP).toEqual(wikiTypeChapterMapFromPacks);
     expect(WIKI_TYPE_CHAPTER_MAP.Submarine).toBe("navalVehicles.ts");
     expect(WIKI_TYPE_CHAPTER_MAP["Combat Car"]).toBe("trains/infantryCars.ts");
+  });
+
+  test("registration seam: Vehicles and wiki map come only from packs list", () => {
+    const collected = collectVehicleCategories(vehicleCategoryPacks);
+    expect(Object.values(Vehicles).sort()).toEqual(
+      Object.values(collected.Vehicles).sort()
+    );
+    expect(vehicleCategoryPacks.map((pack) => pack.id)).toEqual(
+      expect.arrayContaining([
+        "navalVehicles",
+        "ambulances",
+        "trains/infantryCars",
+        "aircrafts/diveBomberAircrafts",
+        "aircrafts/transportAircrafts",
+      ])
+    );
+    // Empty placeholder packs stay registered without Vehicles entries.
+    expect(vehicleCategoryPacks.some((pack) => pack.id === "scoutVehicles")).toBe(
+      true
+    );
+  });
+
+  test("chapters barrel exposes only the merged map and unmapped extras", () => {
+    expect(Object.keys(chaptersBarrel).sort()).toEqual([
+      "WIKI_TYPE_CHAPTER_MAP",
+      "unmappedChapterMap",
+    ]);
   });
 
   test("pack recipes match category recipe maps for spot-check vehicles", () => {

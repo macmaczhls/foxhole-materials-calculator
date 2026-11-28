@@ -39,6 +39,10 @@ Extra units of the desired **Stuff** produced when recipe batch size overshoots 
 One deep module that owns a vehicle category's names, icons, recipes, and wiki types; collectors merge packs into Vehicles, recipe maps, and wiki chapter maps without re-centralizing edits into models.ts.
 _Avoid_: Vehicle registry file (ambiguous with pre-pack split), category barrel
 
+**Category registration seam**:
+The ordered `vehicleCategoryPacks` list in `src/lib/vehicles/packs.ts`. New categories append one pack entry there; recipes/wiki barrels consume collector outputs and are not taught the new module.
+_Avoid_: Teaching vehicles, recipes, and chapters barrels the same category
+
 **Available vehicle materials**:
 Stuff-list entries for vehicles, derived from pack name registries at collect time (`materialsFromNames` → `availableVehicleMaterials`). Not a hand-maintained parallel table next to recipes.
 _Avoid_: Per-category `*Materials` arrays

@@ -1,26 +1,24 @@
 /**
  * Per-category wiki chapter map coverage.
- * Leaf PRs that add a wiki type mapping should update the matching category block.
+ * Leaf PRs that add a wiki type mapping should update the matching pack module.
  */
 import {
   isUnmappedWikiType,
   mapWikiTypeToChapter,
 } from "../lib/wikiVehicleSync";
-import {
-  amphibiousFighterAircraftsChapterMap,
-  amphibiousScoutAircraftsChapterMap,
-  fighterAircraftsChapterMap,
-  flatbedCarsChapterMap,
-  diveBomberAircraftsChapterMap,
-  heavyBomberAircraftsChapterMap,
-  infantryCarsChapterMap,
-  lightTanksChapterMap,
-  motorcyclesChapterMap,
-  navalVehiclesChapterMap,
-  torpedoBomberAircraftsChapterMap,
-  transportAircraftsChapterMap,
-  unmappedChapterMap,
-} from "../lib/wikiVehicleSync/chapters";
+import { unmappedChapterMap } from "../lib/wikiVehicleSync/chapters";
+import { amphibiousFighterAircraftsChapterMap } from "../lib/vehicles/aircrafts/amphibiousFighterAircrafts";
+import { amphibiousScoutAircraftsChapterMap } from "../lib/vehicles/aircrafts/amphibiousScoutAircrafts";
+import { diveBomberAircraftsChapterMap } from "../lib/vehicles/aircrafts/diveBomberAircrafts";
+import { fighterAircraftsChapterMap } from "../lib/vehicles/aircrafts/fighterAircrafts";
+import { heavyBomberAircraftsChapterMap } from "../lib/vehicles/aircrafts/heavyBomberAircrafts";
+import { torpedoBomberAircraftsChapterMap } from "../lib/vehicles/aircrafts/torpedoBomberAircrafts";
+import { transportAircraftsChapterMap } from "../lib/vehicles/aircrafts/transportAircrafts";
+import { lightTanksChapterMap } from "../lib/vehicles/lightTanks";
+import { motorcyclesChapterMap } from "../lib/vehicles/motorcycles";
+import { navalVehiclesChapterMap } from "../lib/vehicles/navalVehicles";
+import { flatbedCarsChapterMap } from "../lib/vehicles/trains/flatbedCars";
+import { infantryCarsChapterMap } from "../lib/vehicles/trains/infantryCars";
 
 describe("wikiVehicleSync chapter maps by category", () => {
   test("light tanks chapter map", () => {
@@ -142,8 +140,8 @@ describe("wikiVehicleSync chapter maps by category", () => {
 
   test("unmapped chapter map covers mech and remaining gaps", () => {
     expect(unmappedChapterMap["Dive Bomber Aircraft"]).toBeUndefined();
-    expect(unmappedChapterMap["Transport Aircraft"]).toBeUndefined();
     expect(unmappedChapterMap["Aircraft Carrier"]).toBeUndefined();
+    expect(unmappedChapterMap["Transport Aircraft"]).toBeUndefined();
     expect(unmappedChapterMap.Mech).toBe("unmapped");
     expect(unmappedChapterMap["Torpedo Bomber Aircraft"]).toBeUndefined();
     expect(isUnmappedWikiType("Mech")).toBe(true);
