@@ -50,6 +50,8 @@ jobs:
         run: npm run build
         env:
           CI_BUILD_FOR_E2E: "true"
+          DEPLOY_VERSION: ${{ github.sha }}
+          NEXT_PUBLIC_DEPLOY_VERSION: ${{ github.sha }}
 
       - name: Upload static export
         uses: actions/upload-artifact@v7

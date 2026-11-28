@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { DeployVersionGuard } from "./components/DeployVersionGuard";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,6 +26,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased app-body`}
       >
+        <DeployVersionGuard />
         {children}
       </body>
     </html>

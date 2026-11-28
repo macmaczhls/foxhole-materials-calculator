@@ -240,10 +240,18 @@ The application automatically deploys to GitHub Pages when changes are merged to
 2. **Build process** creates static export in `./out/`
 3. **Deployment** updates live site at https://macmaczhls.github.io/foxhole-materials-calculator/
 
+#### Cache-busting on GitHub Pages
+
+GitHub Pages sets `Cache-Control: max-age=600` on **every** file and does **not** allow custom response headers (`_headers`, `.htaccess`, or Next.js `headers()` are ignored). That means:
+
+- **Hashed JS/CSS** under `/_next/static/…` already change filename per build (Next.js content hashes), so once HTML points at new chunks, browsers fetch them as new URLs.
+- **HTML** can stay cached up to ~10 minutes at the edge/browser. Soft refresh alone may not show a brand-new deploy during that window.
+- Each production build writes `public/deploy-version.json` (git SHA) and embeds the same id via `NEXT_PUBLIC_DEPLOY_VERSION`. A small client guard fetches that file with a cache-busting query and, if the SHA differs, reloads with `?_deploy=<sha>` so Pages/CDN treat the navigation as a fresh HTML URL—no hard refresh required after the new artifact is live.
+
 #### Local Production Testing
 
 ```bash
-npm run build    # Create production build
+npm run build    # Create production build (also writes deploy-version.json)
 npm start        # Serve production build locally
 ```
 

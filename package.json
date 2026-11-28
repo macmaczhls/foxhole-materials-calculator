@@ -5,6 +5,7 @@
   "homepage": "https://macmaczhls.github.io/foxhole-materials-calculator/",
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/write-deploy-version.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

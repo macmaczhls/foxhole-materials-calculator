@@ -79,9 +79,15 @@ jobs:
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Build with Next.js
-        run: ${{ steps.detect-package-manager.outputs.runner }} next build
+        # npm run build runs prebuild → write-deploy-version.mjs, then next build.
+        # NEXT_PUBLIC_DEPLOY_VERSION is baked into the client; deploy-version.json
+        # is fetched at runtime so returning visitors reload past Pages' fixed
+        # Cache-Control: max-age=600 (GitHub Pages cannot set custom headers).
+        run: ${{ steps.detect-package-manager.outputs.manager }} run build
         env:
           NEXT_PUBLIC_BASE_PATH: /foxhole-materials-calculator
+          DEPLOY_VERSION: ${{ github.sha }}
+          NEXT_PUBLIC_DEPLOY_VERSION: ${{ github.sha }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

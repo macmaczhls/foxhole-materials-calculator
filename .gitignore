@@ -22,6 +22,9 @@
 /.next/
 /out/
 
+# generated at build for GitHub Pages cache-busting
+/public/deploy-version.json
+
 # production
 /build
 
