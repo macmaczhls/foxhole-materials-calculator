@@ -95,7 +95,8 @@ describe("wikiVehicleSync chapter map", () => {
   // Detailed per-category coverage: wikiVehicleSync.chapters.test.ts
   test("merged map still resolves a smoke-test sample", () => {
     expect(mapWikiTypeToChapter("Light Tank")).toBe("lightTanks.ts");
-    expect(isUnmappedWikiType("Aircraft Carrier")).toBe(true);
+    expect(mapWikiTypeToChapter("Aircraft Carrier")).toBe("navalVehicles.ts");
+    expect(isUnmappedWikiType("Mech")).toBe(true);
   });
 });
 

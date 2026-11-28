@@ -33,6 +33,7 @@ describe("Naval Vehicles", () => {
         Vehicles.TummlerByVAC,
         Vehicles.Conqueror,
         Vehicles.ACbTrident,
+        Vehicles.Mercy,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -68,6 +69,7 @@ describe("Naval Vehicles", () => {
         Vehicles.TummlerByVAC,
         Vehicles.Conqueror,
         Vehicles.ACbTrident,
+        Vehicles.Mercy,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -108,6 +110,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.TummlerByVAC)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.Conqueror)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.ACbTrident)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.Mercy)).toBe(true);
     });
   });
 
@@ -234,6 +237,7 @@ describe("Naval Vehicles", () => {
         Vehicles.TummlerByVAC,
         Vehicles.Conqueror,
         Vehicles.ACbTrident,
+        Vehicles.Mercy,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -1381,6 +1385,54 @@ describe("Naval Vehicles", () => {
       expect(result.initial).toEqual([
         { stuff: Materials.NavalHullSegments, count: 45 },
         { stuff: Materials.NavalShellPlating, count: 45 },
+      ]);
+    });
+  });
+
+  describe("Mercy (Aircraft Carrier)", () => {
+    let mercyRecipes: IRecipe[];
+    let mercyRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      mercyRecipes = RecipiesByStuff.get(Vehicles.Mercy)!;
+      mercyRecipeTree = {
+        stuff: Vehicles.Mercy,
+        selectedRecipe: mercyRecipes[0],
+        recipes: mercyRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct dry dock recipe requirements", () => {
+      const recipe = mercyRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 16 },
+        { stuff: Materials.NavalShellPlating, count: 20 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.Mercy, count: 1 },
+      ]);
+    });
+
+    test("has only dry dock recipe (no mass production)", () => {
+      expect(mercyRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(mercyRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 16 },
+        { stuff: Materials.NavalShellPlating, count: 20 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(mercyRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 48 },
+        { stuff: Materials.NavalShellPlating, count: 60 },
       ]);
     });
   });

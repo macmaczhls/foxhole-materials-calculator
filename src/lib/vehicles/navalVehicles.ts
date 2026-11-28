@@ -32,6 +32,7 @@ export enum NavalVehicles {
   TummlerByVAC = "Tümmler by VAC",
   Conqueror = "Conqueror",
   ACbTrident = 'AC-b "Trident"',
+  Mercy = "Mercy",
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -61,6 +62,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.TummlerByVAC, "LargeShipLiquidShipIcon"],
   [NavalVehicles.Conqueror, "LargeShipDestroyerCIcon"],
   [NavalVehicles.ACbTrident, "LargeShipSubmarineCIcon"],
+  [NavalVehicles.Mercy, "LargeShipBattleshipAircraftWIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -531,6 +533,18 @@ const acbTridentRecipes: IRecipe[] = [
   ),
 ];
 
+// Mercy (Aircraft Carrier) recipes
+const mercyRecipes: IRecipe[] = [
+  // Dry Dock production: 16 x Naval Hull Segments + 20 x Naval Shell Plating → 1 x Mercy
+  createRecipe(
+    [
+      { stuff: Materials.NavalHullSegments, count: 16 },
+      { stuff: Materials.NavalShellPlating, count: 20 },
+    ],
+    [{ stuff: NavalVehicles.Mercy, count: 1 }]
+  ),
+];
+
 export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [Materials.NavalHullSegments, navalHullSegmentsRecipes],
   [Materials.NavalShellPlating, navalShellPlatingRecipes],
@@ -560,6 +574,7 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.TummlerByVAC, tummlerByVACRecipes],
   [NavalVehicles.Conqueror, conquerorRecipes],
   [NavalVehicles.ACbTrident, acbTridentRecipes],
+  [NavalVehicles.Mercy, mercyRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
@@ -583,6 +598,7 @@ export const navalVehiclesWikiTypes = [
   "Resource Ship",
   "Storage Ship",
   "Gunship",
+  "Aircraft Carrier",
 ] as const;
 
 export const navalVehiclesPack: VehicleCategoryPack = {
