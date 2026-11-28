@@ -17,7 +17,11 @@ export type VehicleCategoryPack = {
   wikiTypes: readonly string[];
 };
 
-/** Derive stuff-list entries from a pack's name registry. */
+/**
+ * Derive stuff-list entries from a pack's name registry.
+ * Callers (collector) use this once so category packs never maintain a
+ * parallel `*Materials` array that only mirrors names/recipe outputs.
+ */
 export function materialsFromNames(
   names: Record<string, string>
 ): { name: string }[] {
@@ -43,6 +47,11 @@ export type CollectedVehicleCategories = {
 /**
  * Merge category packs into the stable Vehicles / icons / materials / recipes /
  * wiki chapter surfaces. Order of `packs` is preserved for registry locality.
+ *
+ * Vehicle stuff-list entries are derived here from pack names — packs do not
+ * export materials arrays. Recipe maps may also hold co-located non-vehicle
+ * materials (e.g. naval hull segments); those stay in recipes only and are
+ * listed in the non-vehicle catalog, not as vehicle materials.
  */
 export function collectVehicleCategories(
   packs: readonly VehicleCategoryPack[],

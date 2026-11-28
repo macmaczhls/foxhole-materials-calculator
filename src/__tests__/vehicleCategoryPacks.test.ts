@@ -35,6 +35,18 @@ describe("VehicleCategoryPack collector", () => {
     ]);
   });
 
+  test("collector derives vehicle materials from pack names only", () => {
+    const collected = collectVehicleCategories([ambulancesPack, navalVehiclesPack]);
+    expect(collected.availableVehicleMaterials).toEqual([
+      ...materialsFromNames(ambulancesPack.names),
+      ...materialsFromNames(navalVehiclesPack.names),
+    ]);
+    // Co-located non-vehicle recipe keys stay out of the vehicle materials list.
+    const materialNames = collected.availableVehicleMaterials.map((s) => s.name);
+    expect(materialNames).not.toContain("Naval Hull Segments");
+    expect(collected.vehicleRecipes.has("Naval Hull Segments")).toBe(true);
+  });
+
   test("chapterMapFromPack maps wiki types to `{id}.ts`", () => {
     expect(chapterMapFromPack(ambulancesPack)).toEqual({
       Ambulance: "ambulances.ts",
