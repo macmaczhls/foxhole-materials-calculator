@@ -1,26 +1,9 @@
-import { Materials, RecipeTree, Vehicles } from "../lib/models";
+import { Materials, Vehicles } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
+import { buildRecipeTree } from "../lib/recipeTree";
 
 describe("Half-Truck Recipes", () => {
-  // Helper function to create a recipe tree for testing
-  const createRecipeTree = (
-    vehicleName: Vehicles,
-    recipeIndex: number = 0
-  ): RecipeTree => {
-    const recipes = RecipiesByStuff.get(vehicleName);
-    if (!recipes || recipes.length === 0) {
-      throw new Error(`No recipes found for ${vehicleName}`);
-    }
-
-    return {
-      stuff: vehicleName,
-      selectedRecipe: recipes[recipeIndex],
-      recipes: recipes,
-      required: [],
-    };
-  };
-
   describe("Javelin", () => {
     test("has garage production recipe with correct cost", () => {
       const recipes = RecipiesByStuff.get(Vehicles.Javelin);
@@ -35,7 +18,7 @@ describe("Half-Truck Recipes", () => {
     });
 
     test("calculates materials correctly for single vehicle", () => {
-      const recipeTree = createRecipeTree(Vehicles.Javelin);
+      const recipeTree = buildRecipeTree(Vehicles.Javelin)!;
       const result = calculateComponents(recipeTree, 1);
 
       expect(result.initial).toHaveLength(1);
@@ -55,19 +38,21 @@ describe("Half-Truck Recipes", () => {
       expect(recipe.produced[0].stuff).toBe(Vehicles.Hoplite);
 
       // Check required materials
-      const requiredMaterials = recipe.required.map(r => r.stuff);
-      expect(requiredMaterials).toContain(Materials.ProcessedConstructionMaterials);
+      const requiredMaterials = recipe.required.map((r) => r.stuff);
+      expect(requiredMaterials).toContain(
+        Materials.ProcessedConstructionMaterials
+      );
       expect(requiredMaterials).toContain(Materials.AssemblyMaterialsIV);
       expect(requiredMaterials).toContain(Vehicles.Javelin);
     });
 
     test("calculates materials correctly for single vehicle", () => {
-      const recipeTree = createRecipeTree(Vehicles.Hoplite);
+      const recipeTree = buildRecipeTree(Vehicles.Hoplite)!;
       const result = calculateComponents(recipeTree, 1);
 
       expect(result.initial).toHaveLength(3); // PCM + AM4 + Javelin
       // Check that Javelin is one of the requirements
-      const initialMaterials = result.initial.map(r => r.stuff);
+      const initialMaterials = result.initial.map((r) => r.stuff);
       expect(initialMaterials).toContain(Vehicles.Javelin);
     });
   });
@@ -83,20 +68,22 @@ describe("Half-Truck Recipes", () => {
       expect(recipe.produced[0].stuff).toBe(Vehicles.Peltast);
 
       // Check required materials
-      const requiredMaterials = recipe.required.map(r => r.stuff);
-      expect(requiredMaterials).toContain(Materials.ProcessedConstructionMaterials);
+      const requiredMaterials = recipe.required.map((r) => r.stuff);
+      expect(requiredMaterials).toContain(
+        Materials.ProcessedConstructionMaterials
+      );
       expect(requiredMaterials).toContain(Materials.AssemblyMaterialsII);
       expect(requiredMaterials).toContain(Materials.AssemblyMaterialsIV);
       expect(requiredMaterials).toContain(Vehicles.Javelin);
     });
 
     test("calculates materials correctly for single vehicle", () => {
-      const recipeTree = createRecipeTree(Vehicles.Peltast);
+      const recipeTree = buildRecipeTree(Vehicles.Peltast)!;
       const result = calculateComponents(recipeTree, 1);
 
       expect(result.initial).toHaveLength(4); // PCM + AM2 + AM4 + Javelin
       // Check that Javelin is one of the requirements
-      const initialMaterials = result.initial.map(r => r.stuff);
+      const initialMaterials = result.initial.map((r) => r.stuff);
       expect(initialMaterials).toContain(Vehicles.Javelin);
     });
   });
@@ -115,39 +102,39 @@ describe("Half-Truck Recipes", () => {
     });
 
     test("Niska Mk. II requires Niska Mk. I + materials", () => {
-      const recipeTree = createRecipeTree(Vehicles.NiskaMkII);
+      const recipeTree = buildRecipeTree(Vehicles.NiskaMkII)!;
       const result = calculateComponents(recipeTree, 1);
 
       expect(result.initial).toHaveLength(4); // PCM + AM2 + AM4 + Niska Mk. I
       // Check that Niska Mk. I is one of the requirements
-      const initialMaterials = result.initial.map(r => r.stuff);
+      const initialMaterials = result.initial.map((r) => r.stuff);
       expect(initialMaterials).toContain(Vehicles.NiskaMkI);
     });
 
     test("Niska Mk. III requires Niska Mk. I + materials", () => {
-      const recipeTree = createRecipeTree(Vehicles.NiskaMkIII);
+      const recipeTree = buildRecipeTree(Vehicles.NiskaMkIII)!;
       const result = calculateComponents(recipeTree, 1);
 
       expect(result.initial).toHaveLength(3); // PCM + AM4 + Niska Mk. I
       // Check that Niska Mk. I is one of the requirements
-      const initialMaterials = result.initial.map(r => r.stuff);
+      const initialMaterials = result.initial.map((r) => r.stuff);
       expect(initialMaterials).toContain(Vehicles.NiskaMkI);
     });
 
     test("Niska-Rycker Mk. IX requires Niska Mk. I + materials", () => {
-      const recipeTree = createRecipeTree(Vehicles.NiskaRyckerMkIX);
+      const recipeTree = buildRecipeTree(Vehicles.NiskaRyckerMkIX)!;
       const result = calculateComponents(recipeTree, 1);
 
       expect(result.initial).toHaveLength(4); // PCM + AM1 + AM3 + Niska Mk. I
       // Check that Niska Mk. I is one of the requirements
-      const initialMaterials = result.initial.map(r => r.stuff);
+      const initialMaterials = result.initial.map((r) => r.stuff);
       expect(initialMaterials).toContain(Vehicles.NiskaMkI);
     });
   });
 
   describe("Mass production recipes", () => {
     test("Javelin mass production with excess calculation", () => {
-      const recipeTree = createRecipeTree(Vehicles.Javelin, 1); // Second recipe (mass production)
+      const recipeTree = buildRecipeTree(Vehicles.Javelin, 1)!; // Second recipe (mass production)
       const result = calculateComponents(recipeTree, 1);
 
       // When requesting 1 vehicle but mass production makes 9, should show 8 excess
@@ -157,7 +144,7 @@ describe("Half-Truck Recipes", () => {
     });
 
     test("Niska Mk. I mass production without excess", () => {
-      const recipeTree = createRecipeTree(Vehicles.NiskaMkI, 1); // Second recipe (mass production)
+      const recipeTree = buildRecipeTree(Vehicles.NiskaMkI, 1)!; // Second recipe (mass production)
       const result = calculateComponents(recipeTree, 9);
 
       // When requesting exactly 9 vehicles, no excess should be shown

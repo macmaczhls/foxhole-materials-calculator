@@ -1,5 +1,5 @@
-import { IRecipe, RecipeEntity, RecipeTree } from "../models";
-import { RecipiesByStuff } from "../recipes";
+import { RecipeEntity, RecipeTree } from "../models";
+import { buildRecipeTree, findSubtree } from "../recipeTree";
 import { calculateComponents } from "./calculateComponents";
 
 export type ComponentsReport = {
@@ -43,42 +43,6 @@ const subtractFromMap = (
 const mapToEntities = (map: Map<string, number>): RecipeEntity[] =>
   Array.from(map.entries()).map(([stuff, count]) => ({ stuff, count }));
 
-const findRecipes = (stuffName: string): IRecipe[] =>
-  RecipiesByStuff.get(stuffName) ?? [];
-
-/**
- * Build a default RecipeTree for Stuff using the first recipe at each level.
- * Used when owned inventory is not already present in a desired row's tree.
- */
-const buildDefaultRecipeTree = (
-  targetStuff: string
-): RecipeTree | undefined => {
-  const recipes = findRecipes(targetStuff);
-  const selectedRecipe = recipes[0];
-  if (!selectedRecipe) return undefined;
-
-  return {
-    stuff: targetStuff,
-    recipes,
-    selectedRecipe,
-    required: selectedRecipe.required
-      .map((e) => buildDefaultRecipeTree(e.stuff))
-      .filter((tree): tree is RecipeTree => tree !== undefined),
-  };
-};
-
-const findSubtree = (
-  tree: RecipeTree,
-  stuffName: string
-): RecipeTree | undefined => {
-  if (tree.stuff === stuffName) return tree;
-  for (const required of tree.required) {
-    const found = findSubtree(required, stuffName);
-    if (found) return found;
-  }
-  return undefined;
-};
-
 /**
  * Prefer the RecipeTree already selected on a desired row (so inventory credit
  * matches the player's chosen recipes). Fall back to default first recipes.
@@ -92,7 +56,7 @@ const resolveCreditTree = (
     const found = findSubtree(row.recipeTree, stuffName);
     if (found) return found;
   }
-  return buildDefaultRecipeTree(stuffName);
+  return buildRecipeTree(stuffName);
 };
 
 const aggregateRequirements = (
