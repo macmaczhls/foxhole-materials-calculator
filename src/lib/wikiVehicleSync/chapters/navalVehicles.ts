@@ -1,0 +1,22 @@
+/** Wiki type → recipe module mappings for navalVehicles. */
+export const navalVehiclesChapterMap: Record<string, string> = {
+  Barge: "navalVehicles.ts",
+  Freighter: "navalVehicles.ts",
+  Gunboat: "navalVehicles.ts",
+  Destroyer: "navalVehicles.ts",
+  Battleship: "navalVehicles.ts",
+  Submarine: "navalVehicles.ts",
+  "Landing Ship": "navalVehicles.ts",
+  "Base Ship": "navalVehicles.ts",
+  "Infantry Boat": "navalVehicles.ts",
+  "Siege Boat": "navalVehicles.ts",
+  "Light Boat": "navalVehicles.ts",
+  Motorboat: "navalVehicles.ts",
+  "Mine Boat": "navalVehicles.ts",
+  "Light Freighter": "navalVehicles.ts",
+  "Light Frigate": "navalVehicles.ts",
+  "Liquid Transport Ship": "navalVehicles.ts",
+  "Resource Ship": "navalVehicles.ts",
+  "Storage Ship": "navalVehicles.ts",
+  Gunship: "navalVehicles.ts",
+};

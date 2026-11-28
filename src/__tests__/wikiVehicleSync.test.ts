@@ -92,28 +92,10 @@ describe("wikiVehicleSync cargo parsers", () => {
 });
 
 describe("wikiVehicleSync chapter map", () => {
-  test("maps known types to recipe files", () => {
+  // Detailed per-category coverage: wikiVehicleSync.chapters.test.ts
+  test("merged map still resolves a smoke-test sample", () => {
     expect(mapWikiTypeToChapter("Light Tank")).toBe("lightTanks.ts");
-    expect(mapWikiTypeToChapter("Motorcycle")).toBe("motorcycles.ts");
-    expect(mapWikiTypeToChapter("Submarine")).toBe("navalVehicles.ts");
-    expect(mapWikiTypeToChapter("Fighter Aircraft")).toBe(
-      "aircrafts/fighterAircrafts.ts"
-    );
-    expect(mapWikiTypeToChapter("Amphibious Fighter Aircraft")).toBe(
-      "aircrafts/amphibiousFighterAircrafts.ts"
-    );
-    expect(mapWikiTypeToChapter("Locomotive")).toBe("trains/flatbedCars.ts");
-    expect(mapWikiTypeToChapter("Combat Car")).toBe("trains/infantryCars.ts");
-    expect(mapWikiTypeToChapter("Heavy Bomber Aircraft")).toBe(
-      "aircrafts/heavyBomberAircrafts.ts"
-    );
-  });
-
-  test("treats aircraft carrier / mech as unmapped", () => {
-    expect(mapWikiTypeToChapter("Aircraft Carrier")).toBeNull();
     expect(isUnmappedWikiType("Aircraft Carrier")).toBe(true);
-    expect(isUnmappedWikiType("Mech")).toBe(true);
-    expect(isUnmappedWikiType("Light Tank")).toBe(false);
   });
 });
 

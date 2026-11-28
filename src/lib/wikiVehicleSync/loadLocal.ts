@@ -1,9 +1,9 @@
 import { Vehicles } from "../models";
 import { vehicleRecipes } from "../recipes/vehicles";
 
-/** Display names from the Vehicles enum (calculator inventory). */
+/** Display names from the Vehicles registry (calculator inventory). */
 export function loadLocalVehicleNames(): string[] {
-  // String enum: Object.values is already Vehicles[] (assignable to string[]).
+  // Merged category registry: Object.values yields display-name strings.
   return Object.values(Vehicles);
 }
 
