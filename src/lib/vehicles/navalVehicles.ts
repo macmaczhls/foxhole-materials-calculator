@@ -31,6 +31,7 @@ export enum NavalVehicles {
   Nakki = "Nakki",
   TummlerByVAC = "Tümmler by VAC",
   Conqueror = "Conqueror",
+  ACbTrident = 'AC-b "Trident"',
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -59,6 +60,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.Nakki, "LargeShipSubmarineWIcon"],
   [NavalVehicles.TummlerByVAC, "LargeShipLiquidShipIcon"],
   [NavalVehicles.Conqueror, "LargeShipDestroyerCIcon"],
+  [NavalVehicles.ACbTrident, "LargeShipSubmarineCIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -517,6 +519,18 @@ const conquerorRecipes: IRecipe[] = [
   ),
 ];
 
+// AC-b "Trident" (Submarine) recipes
+const acbTridentRecipes: IRecipe[] = [
+  // Dry Dock production: 15 x Naval Hull Segments + 15 x Naval Shell Plating → 1 x AC-b "Trident"
+  createRecipe(
+    [
+      { stuff: Materials.NavalHullSegments, count: 15 },
+      { stuff: Materials.NavalShellPlating, count: 15 },
+    ],
+    [{ stuff: NavalVehicles.ACbTrident, count: 1 }]
+  ),
+];
+
 export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [Materials.NavalHullSegments, navalHullSegmentsRecipes],
   [Materials.NavalShellPlating, navalShellPlatingRecipes],
@@ -545,6 +559,7 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.Nakki, nakkiRecipes],
   [NavalVehicles.TummlerByVAC, tummlerByVACRecipes],
   [NavalVehicles.Conqueror, conquerorRecipes],
+  [NavalVehicles.ACbTrident, acbTridentRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */

@@ -32,6 +32,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Nakki,
         Vehicles.TummlerByVAC,
         Vehicles.Conqueror,
+        Vehicles.ACbTrident,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -66,6 +67,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Nakki,
         Vehicles.TummlerByVAC,
         Vehicles.Conqueror,
+        Vehicles.ACbTrident,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -105,6 +107,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.Nakki)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.TummlerByVAC)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.Conqueror)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.ACbTrident)).toBe(true);
     });
   });
 
@@ -230,6 +233,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Nakki,
         Vehicles.TummlerByVAC,
         Vehicles.Conqueror,
+        Vehicles.ACbTrident,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -1329,6 +1333,54 @@ describe("Naval Vehicles", () => {
       expect(result.initial).toEqual([
         { stuff: Materials.NavalHullSegments, count: 36 },
         { stuff: Materials.NavalShellPlating, count: 36 },
+      ]);
+    });
+  });
+
+  describe('AC-b "Trident" (Submarine)', () => {
+    let acbTridentRecipes: IRecipe[];
+    let acbTridentRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      acbTridentRecipes = RecipiesByStuff.get(Vehicles.ACbTrident)!;
+      acbTridentRecipeTree = {
+        stuff: Vehicles.ACbTrident,
+        selectedRecipe: acbTridentRecipes[0],
+        recipes: acbTridentRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct dry dock recipe requirements", () => {
+      const recipe = acbTridentRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 15 },
+        { stuff: Materials.NavalShellPlating, count: 15 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.ACbTrident, count: 1 },
+      ]);
+    });
+
+    test("has only dry dock recipe (no mass production)", () => {
+      expect(acbTridentRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(acbTridentRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 15 },
+        { stuff: Materials.NavalShellPlating, count: 15 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(acbTridentRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.NavalHullSegments, count: 45 },
+        { stuff: Materials.NavalShellPlating, count: 45 },
       ]);
     });
   });
