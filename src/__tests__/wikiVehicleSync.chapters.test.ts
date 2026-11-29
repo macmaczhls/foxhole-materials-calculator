@@ -1,141 +1,99 @@
 /**
- * Per-category wiki chapter map coverage.
- * Leaf PRs that add a wiki type mapping should update the matching pack module.
+ * Wiki chapter coverage via pack wikiTypes + collector (no per-pack ChapterMap exports).
  */
 import {
   isUnmappedWikiType,
   mapWikiTypeToChapter,
 } from "../lib/wikiVehicleSync";
 import { unmappedChapterMap } from "../lib/wikiVehicleSync/chapters";
-import { amphibiousFighterAircraftsChapterMap } from "../lib/vehicles/aircrafts/amphibiousFighterAircrafts";
-import { amphibiousScoutAircraftsChapterMap } from "../lib/vehicles/aircrafts/amphibiousScoutAircrafts";
-import { diveBomberAircraftsChapterMap } from "../lib/vehicles/aircrafts/diveBomberAircrafts";
-import { fighterAircraftsChapterMap } from "../lib/vehicles/aircrafts/fighterAircrafts";
-import { heavyBomberAircraftsChapterMap } from "../lib/vehicles/aircrafts/heavyBomberAircrafts";
-import { torpedoBomberAircraftsChapterMap } from "../lib/vehicles/aircrafts/torpedoBomberAircrafts";
-import { transportAircraftsChapterMap } from "../lib/vehicles/aircrafts/transportAircrafts";
-import { lightTanksChapterMap } from "../lib/vehicles/lightTanks";
-import { motorcyclesChapterMap } from "../lib/vehicles/motorcycles";
-import { navalVehiclesChapterMap } from "../lib/vehicles/navalVehicles";
-import { flatbedCarsChapterMap } from "../lib/vehicles/trains/flatbedCars";
-import { infantryCarsChapterMap } from "../lib/vehicles/trains/infantryCars";
+import {
+  chapterMapFromPack,
+  vehicleCategoryPacks,
+  wikiTypeChapterMapFromPacks,
+} from "../lib/vehicles";
+import { amphibiousFighterAircraftsPack } from "../lib/vehicles/aircrafts/amphibiousFighterAircrafts";
+import { amphibiousScoutAircraftsPack } from "../lib/vehicles/aircrafts/amphibiousScoutAircrafts";
+import { diveBomberAircraftsPack } from "../lib/vehicles/aircrafts/diveBomberAircrafts";
+import { fighterAircraftsPack } from "../lib/vehicles/aircrafts/fighterAircrafts";
+import { heavyBomberAircraftsPack } from "../lib/vehicles/aircrafts/heavyBomberAircrafts";
+import { torpedoBomberAircraftsPack } from "../lib/vehicles/aircrafts/torpedoBomberAircrafts";
+import { transportAircraftsPack } from "../lib/vehicles/aircrafts/transportAircrafts";
+import { lightTanksPack } from "../lib/vehicles/lightTanks";
+import { motorcyclesPack } from "../lib/vehicles/motorcycles";
+import * as navalVehiclesModule from "../lib/vehicles/navalVehicles";
+import { navalVehiclesPack } from "../lib/vehicles/navalVehicles";
+import * as transportAircraftsModule from "../lib/vehicles/aircrafts/transportAircrafts";
+import { flatbedCarsPack } from "../lib/vehicles/trains/flatbedCars";
+import { infantryCarsPack } from "../lib/vehicles/trains/infantryCars";
 
 describe("wikiVehicleSync chapter maps by category", () => {
-  test("light tanks chapter map", () => {
-    expect(lightTanksChapterMap["Light Tank"]).toBe("lightTanks.ts");
+  test("packs own wikiTypes; chapter paths derive via chapterMapFromPack", () => {
+    expect(chapterMapFromPack(lightTanksPack)["Light Tank"]).toBe(
+      "lightTanks.ts"
+    );
     expect(mapWikiTypeToChapter("Light Tank")).toBe("lightTanks.ts");
-  });
 
-  test("motorcycles chapter map", () => {
-    expect(motorcyclesChapterMap.Motorcycle).toBe("motorcycles.ts");
+    expect(chapterMapFromPack(motorcyclesPack).Motorcycle).toBe(
+      "motorcycles.ts"
+    );
     expect(mapWikiTypeToChapter("Motorcycle")).toBe("motorcycles.ts");
-  });
 
-  test("naval chapter map", () => {
-    expect(navalVehiclesChapterMap.Submarine).toBe("navalVehicles.ts");
-    expect(mapWikiTypeToChapter("Submarine")).toBe("navalVehicles.ts");
-    expect(navalVehiclesChapterMap["Liquid Transport Ship"]).toBe(
-      "navalVehicles.ts"
-    );
-    expect(mapWikiTypeToChapter("Liquid Transport Ship")).toBe(
-      "navalVehicles.ts"
-    );
-    expect(navalVehiclesChapterMap["Aircraft Carrier"]).toBe(
-      "navalVehicles.ts"
-    );
+    const naval = chapterMapFromPack(navalVehiclesPack);
+    expect(naval.Submarine).toBe("navalVehicles.ts");
+    expect(naval["Liquid Transport Ship"]).toBe("navalVehicles.ts");
+    expect(naval["Aircraft Carrier"]).toBe("navalVehicles.ts");
     expect(mapWikiTypeToChapter("Aircraft Carrier")).toBe("navalVehicles.ts");
     expect(isUnmappedWikiType("Aircraft Carrier")).toBe(false);
-  });
 
-  test("fighter aircraft chapter map", () => {
-    expect(fighterAircraftsChapterMap["Fighter Aircraft"]).toBe(
+    expect(chapterMapFromPack(fighterAircraftsPack)["Fighter Aircraft"]).toBe(
       "aircrafts/fighterAircrafts.ts"
     );
-    expect(mapWikiTypeToChapter("Fighter Aircraft")).toBe(
-      "aircrafts/fighterAircrafts.ts"
-    );
-  });
-
-  test("amphibious fighter aircraft chapter map", () => {
     expect(
-      amphibiousFighterAircraftsChapterMap["Amphibious Fighter Aircraft"]
+      chapterMapFromPack(amphibiousFighterAircraftsPack)[
+        "Amphibious Fighter Aircraft"
+      ]
     ).toBe("aircrafts/amphibiousFighterAircrafts.ts");
-    expect(mapWikiTypeToChapter("Amphibious Fighter Aircraft")).toBe(
-      "aircrafts/amphibiousFighterAircrafts.ts"
-    );
-  });
 
-  test("flatbed cars chapter map includes locomotive", () => {
-    expect(flatbedCarsChapterMap.Locomotive).toBe("trains/flatbedCars.ts");
-    expect(mapWikiTypeToChapter("Locomotive")).toBe("trains/flatbedCars.ts");
-  });
+    const flatbed = chapterMapFromPack(flatbedCarsPack);
+    expect(flatbed.Locomotive).toBe("trains/flatbedCars.ts");
+    expect(flatbed["First Aid Car"]).toBe("trains/flatbedCars.ts");
+    expect(flatbed["Long-Range Artillery Car"]).toBe("trains/flatbedCars.ts");
 
-  test("flatbed cars chapter map includes first aid car", () => {
-    expect(flatbedCarsChapterMap["First Aid Car"]).toBe(
-      "trains/flatbedCars.ts"
+    expect(chapterMapFromPack(infantryCarsPack)["Combat Car"]).toBe(
+      "trains/infantryCars.ts"
     );
-    expect(mapWikiTypeToChapter("First Aid Car")).toBe(
-      "trains/flatbedCars.ts"
-    );
-  });
-
-  test("flatbed cars chapter map includes long-range artillery car", () => {
-    expect(flatbedCarsChapterMap["Long-Range Artillery Car"]).toBe(
-      "trains/flatbedCars.ts"
-    );
-    expect(mapWikiTypeToChapter("Long-Range Artillery Car")).toBe(
-      "trains/flatbedCars.ts"
-    );
-  });
-
-  test("infantry cars chapter map includes combat car", () => {
-    expect(infantryCarsChapterMap["Combat Car"]).toBe("trains/infantryCars.ts");
-    expect(mapWikiTypeToChapter("Combat Car")).toBe("trains/infantryCars.ts");
-  });
-
-  test("heavy bomber aircraft chapter map", () => {
-    expect(heavyBomberAircraftsChapterMap["Heavy Bomber Aircraft"]).toBe(
-      "aircrafts/heavyBomberAircrafts.ts"
-    );
-    expect(mapWikiTypeToChapter("Heavy Bomber Aircraft")).toBe(
-      "aircrafts/heavyBomberAircrafts.ts"
-    );
-  });
-
-  test("torpedo bomber aircraft chapter map", () => {
-    expect(torpedoBomberAircraftsChapterMap["Torpedo Bomber Aircraft"]).toBe(
-      "aircrafts/torpedoBomberAircrafts.ts"
-    );
-    expect(mapWikiTypeToChapter("Torpedo Bomber Aircraft")).toBe(
-      "aircrafts/torpedoBomberAircrafts.ts"
-    );
+    expect(
+      chapterMapFromPack(heavyBomberAircraftsPack)["Heavy Bomber Aircraft"]
+    ).toBe("aircrafts/heavyBomberAircrafts.ts");
+    expect(
+      chapterMapFromPack(torpedoBomberAircraftsPack)["Torpedo Bomber Aircraft"]
+    ).toBe("aircrafts/torpedoBomberAircrafts.ts");
     expect(isUnmappedWikiType("Torpedo Bomber Aircraft")).toBe(false);
-  });
-
-  test("dive bomber aircraft chapter map", () => {
-    expect(diveBomberAircraftsChapterMap["Dive Bomber Aircraft"]).toBe(
-      "aircrafts/diveBomberAircrafts.ts"
-    );
-    expect(mapWikiTypeToChapter("Dive Bomber Aircraft")).toBe(
-      "aircrafts/diveBomberAircrafts.ts"
-    );
+    expect(
+      chapterMapFromPack(diveBomberAircraftsPack)["Dive Bomber Aircraft"]
+    ).toBe("aircrafts/diveBomberAircrafts.ts");
     expect(isUnmappedWikiType("Dive Bomber Aircraft")).toBe(false);
-  });
-
-  test("transport aircraft chapter map", () => {
-    expect(transportAircraftsChapterMap["Transport Aircraft"]).toBe(
-      "aircrafts/transportAircrafts.ts"
-    );
+    expect(
+      chapterMapFromPack(transportAircraftsPack)["Transport Aircraft"]
+    ).toBe("aircrafts/transportAircrafts.ts");
     expect(mapWikiTypeToChapter("Transport Aircraft")).toBe(
       "aircrafts/transportAircrafts.ts"
     );
     expect(isUnmappedWikiType("Transport Aircraft")).toBe(false);
+    expect(
+      chapterMapFromPack(amphibiousScoutAircraftsPack)[
+        "Amphibious Scout Aircraft"
+      ]
+    ).toBe("aircrafts/amphibiousScoutAircrafts.ts");
   });
 
-  test("amphibious scout aircraft chapter map", () => {
-    expect(
-      amphibiousScoutAircraftsChapterMap["Amphibious Scout Aircraft"]
-    ).toBe("aircrafts/amphibiousScoutAircrafts.ts");
+  test("collector merges every pack wikiType into wikiTypeChapterMapFromPacks", () => {
+    for (const pack of vehicleCategoryPacks) {
+      for (const wikiType of pack.wikiTypes) {
+        expect(wikiTypeChapterMapFromPacks[wikiType]).toBe(`${pack.id}.ts`);
+        expect(mapWikiTypeToChapter(wikiType)).toBe(`${pack.id}.ts`);
+      }
+    }
   });
 
   test("unmapped chapter map covers mech and remaining gaps", () => {
@@ -146,5 +104,16 @@ describe("wikiVehicleSync chapter maps by category", () => {
     expect(unmappedChapterMap["Torpedo Bomber Aircraft"]).toBeUndefined();
     expect(isUnmappedWikiType("Mech")).toBe(true);
     expect(isUnmappedWikiType("Light Tank")).toBe(false);
+  });
+
+  test("packs do not export *ChapterMap compat constants", () => {
+    expect(
+      Object.keys(navalVehiclesModule).some((key) => key.endsWith("ChapterMap"))
+    ).toBe(false);
+    expect(
+      Object.keys(transportAircraftsModule).some((key) =>
+        key.endsWith("ChapterMap")
+      )
+    ).toBe(false);
   });
 });

@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `lightUtilityVehicles` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum LightUtilityVehicles {
   UV05aArgonaut = 'UV-05a "Argonaut"',
@@ -156,5 +153,3 @@ export const lightUtilityVehiclesPack: VehicleCategoryPack = {
   wikiTypes: lightUtilityVehiclesWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const lightUtilityVehiclesChapterMap = chapterMapFromPack(lightUtilityVehiclesPack);

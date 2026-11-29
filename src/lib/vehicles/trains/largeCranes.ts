@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `trains/largeCranes` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum LargeCranes {
   BMSOverseerSkyHauler = "BMS - Overseer Sky-Hauler",
@@ -41,5 +38,3 @@ export const largeCranesPack: VehicleCategoryPack = {
   wikiTypes: largeCranesWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const largeCranesChapterMap = chapterMapFromPack(largeCranesPack);

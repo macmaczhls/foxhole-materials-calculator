@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `tanks` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum Tanks {
   KingSpireMkI = "King Spire Mk. I",
@@ -93,5 +90,3 @@ export const tanksPack: VehicleCategoryPack = {
   wikiTypes: tanksWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const tanksChapterMap = chapterMapFromPack(tanksPack);

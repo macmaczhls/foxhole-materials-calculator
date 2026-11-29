@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `ambulances` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum Ambulances {
   DunneResponder3e = "Dunne Responder 3e",
@@ -58,5 +55,3 @@ export const ambulancesPack: VehicleCategoryPack = {
   wikiTypes: ambulancesWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const ambulancesChapterMap = chapterMapFromPack(ambulancesPack);

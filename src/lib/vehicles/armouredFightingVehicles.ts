@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `armouredFightingVehicles` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum ArmouredFightingVehicles {
   Xiphos = 'T3 "Xiphos"',
@@ -538,5 +535,3 @@ export const armouredFightingVehiclesPack: VehicleCategoryPack = {
   wikiTypes: armouredFightingVehiclesWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const armouredFightingVehiclesChapterMap = chapterMapFromPack(armouredFightingVehiclesPack);

@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `aircrafts/heavyBomberAircrafts` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum HeavyBomberAircrafts {
   TulkaP4Welkinrive = "Tulka P4 Welkinrive",
@@ -85,5 +82,3 @@ export const heavyBomberAircraftsPack: VehicleCategoryPack = {
   wikiTypes: heavyBomberAircraftsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const heavyBomberAircraftsChapterMap = chapterMapFromPack(heavyBomberAircraftsPack);

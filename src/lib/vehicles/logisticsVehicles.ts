@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `logisticsVehicles` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum LogisticsVehicles {
   R1Hauler = "R-1 Hauler",
@@ -509,5 +506,3 @@ export const logisticsVehiclesPack: VehicleCategoryPack = {
   wikiTypes: logisticsVehiclesWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const logisticsVehiclesChapterMap = chapterMapFromPack(logisticsVehiclesPack);

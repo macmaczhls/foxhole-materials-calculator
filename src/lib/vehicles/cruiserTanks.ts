@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `cruiserTanks` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum CruiserTanks {
   GallagherBrigandMkI = "Gallagher Brigand Mk. I",
@@ -111,5 +108,3 @@ export const cruiserTanksPack: VehicleCategoryPack = {
   wikiTypes: cruiserTanksWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const cruiserTanksChapterMap = chapterMapFromPack(cruiserTanksPack);

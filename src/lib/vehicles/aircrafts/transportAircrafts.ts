@@ -1,7 +1,7 @@
 /** Vehicle registry entries for `aircrafts/transportAircrafts` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import { VehicleCategoryPack, chapterMapFromPack } from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum TransportAircrafts {
   RinnspeirMkIZealot = "Rinnspeir Mk. I Zealot",
@@ -76,7 +76,3 @@ export const transportAircraftsPack: VehicleCategoryPack = {
   wikiTypes: transportAircraftsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const transportAircraftsChapterMap = chapterMapFromPack(
-  transportAircraftsPack
-);

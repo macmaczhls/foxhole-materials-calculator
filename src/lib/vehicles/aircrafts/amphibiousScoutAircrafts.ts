@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `aircrafts/amphibiousScoutAircrafts` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum AmphibiousScoutAircrafts {
   LuminaryMkIVHerald = "Luminary Mk. IV Herald",
@@ -58,5 +55,3 @@ export const amphibiousScoutAircraftsPack: VehicleCategoryPack = {
   wikiTypes: amphibiousScoutAircraftsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const amphibiousScoutAircraftsChapterMap = chapterMapFromPack(amphibiousScoutAircraftsPack);

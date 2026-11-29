@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `aircrafts/fighterAircrafts` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum FighterAircrafts {
   LuminaryMkIIHarbinger = "Luminary Mk. II Harbinger",
@@ -97,5 +94,3 @@ export const fighterAircraftsPack: VehicleCategoryPack = {
   wikiTypes: fighterAircraftsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const fighterAircraftsChapterMap = chapterMapFromPack(fighterAircraftsPack);

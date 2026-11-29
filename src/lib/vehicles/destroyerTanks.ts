@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `destroyerTanks` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum DestroyerTanks {
   NobleWidowMkXIV = "Noble Widow MK. XIV",
@@ -76,5 +73,3 @@ export const destroyerTanksPack: VehicleCategoryPack = {
   wikiTypes: destroyerTanksWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const destroyerTanksChapterMap = chapterMapFromPack(destroyerTanksPack);

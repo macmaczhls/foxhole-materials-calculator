@@ -13,11 +13,8 @@ import {
 } from "../lib/vehicles";
 import * as ambulancesModule from "../lib/vehicles/ambulances";
 import * as navalVehiclesModule from "../lib/vehicles/navalVehicles";
-import { NavalVehicles, navalVehiclesChapterMap } from "../lib/vehicles/navalVehicles";
-import {
-  InfantryCars,
-  infantryCarsChapterMap,
-} from "../lib/vehicles/trains/infantryCars";
+import { NavalVehicles } from "../lib/vehicles/navalVehicles";
+import { InfantryCars } from "../lib/vehicles/trains/infantryCars";
 import { WIKI_TYPE_CHAPTER_MAP } from "../lib/wikiVehicleSync/chapters";
 
 describe("split vehicle registries", () => {
@@ -70,13 +67,12 @@ describe("split vehicle registries", () => {
     }
   });
 
-  test("category chapter maps contribute to merged WIKI_TYPE_CHAPTER_MAP", () => {
-    expect(WIKI_TYPE_CHAPTER_MAP.Submarine).toBe(
-      navalVehiclesChapterMap.Submarine
-    );
-    expect(WIKI_TYPE_CHAPTER_MAP["Combat Car"]).toBe(
-      infantryCarsChapterMap["Combat Car"]
-    );
+  test("pack wikiTypes contribute to merged WIKI_TYPE_CHAPTER_MAP", () => {
+    expect(WIKI_TYPE_CHAPTER_MAP.Submarine).toBe("navalVehicles.ts");
+    expect(WIKI_TYPE_CHAPTER_MAP["Combat Car"]).toBe("trains/infantryCars.ts");
     expect(WIKI_TYPE_CHAPTER_MAP["Storage Ship"]).toBe("navalVehicles.ts");
+    expect(WIKI_TYPE_CHAPTER_MAP["Transport Aircraft"]).toBe(
+      "aircrafts/transportAircrafts.ts"
+    );
   });
 });

@@ -43,6 +43,10 @@ _Avoid_: Vehicle registry file (ambiguous with pre-pack split), category barrel
 The ordered `vehicleCategoryPacks` list in `src/lib/vehicles/packs.ts`. New categories append one pack entry there; recipes/wiki barrels consume collector outputs and are not taught the new module.
 _Avoid_: Teaching vehicles, recipes, and chapters barrels the same category
 
+**Pack wiki types**:
+Wiki `vehicles.type` strings owned by a vehicle category pack (`wikiTypes`). The collector derives chapter paths (`{pack.id}.ts`) into `WIKI_TYPE_CHAPTER_MAP`; packs do not export parallel `*ChapterMap` objects.
+_Avoid_: Per-pack `*ChapterMap` compat exports, third chapters filesystem tree
+
 **Available vehicle materials**:
 Stuff-list entries for vehicles, derived from pack name registries at collect time (`materialsFromNames` → `availableVehicleMaterials`). Not a hand-maintained parallel table next to recipes.
 _Avoid_: Per-category `*Materials` arrays

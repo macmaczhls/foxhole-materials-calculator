@@ -1,7 +1,7 @@
 /** Vehicle registry entries for `aircrafts/diveBomberAircrafts` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import { VehicleCategoryPack, chapterMapFromPack } from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum DiveBomberAircrafts {
   Mergo4Myrmidon = 'Mergo-4 "Myrmidon"',
@@ -50,7 +50,3 @@ export const diveBomberAircraftsPack: VehicleCategoryPack = {
   wikiTypes: diveBomberAircraftsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const diveBomberAircraftsChapterMap = chapterMapFromPack(
-  diveBomberAircraftsPack
-);
