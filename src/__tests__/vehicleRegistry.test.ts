@@ -6,8 +6,6 @@
 import { ICONS_MAP } from "../lib/constants";
 import { Vehicles, availableMaterials } from "../lib/models";
 import {
-  InfantryCars,
-  NavalVehicles,
   availableVehicleMaterials,
   materialsFromNames,
   vehicleCategoryPacks,
@@ -15,11 +13,12 @@ import {
 } from "../lib/vehicles";
 import * as ambulancesModule from "../lib/vehicles/ambulances";
 import * as navalVehiclesModule from "../lib/vehicles/navalVehicles";
+import { NavalVehicles, navalVehiclesChapterMap } from "../lib/vehicles/navalVehicles";
 import {
-  WIKI_TYPE_CHAPTER_MAP,
+  InfantryCars,
   infantryCarsChapterMap,
-  navalVehiclesChapterMap,
-} from "../lib/wikiVehicleSync/chapters";
+} from "../lib/vehicles/trains/infantryCars";
+import { WIKI_TYPE_CHAPTER_MAP } from "../lib/wikiVehicleSync/chapters";
 
 describe("split vehicle registries", () => {
   test("Vehicles re-export includes category enum members", () => {

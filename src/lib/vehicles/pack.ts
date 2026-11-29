@@ -2,7 +2,8 @@ import { IRecipe } from "../domain";
 
 /**
  * Deep vehicle category pack: one module owns names, icons, recipes, and wiki types.
- * Leaf PRs edit a single pack; the collector merges packs into stable surfaces.
+ * Leaf PRs edit a single pack; register it in `./packs` (the registration seam);
+ * the collector merges packs into stable surfaces.
  */
 export type VehicleCategoryPack = {
   /** Recipe/chapter path id, e.g. `navalVehicles` or `trains/infantryCars`. */

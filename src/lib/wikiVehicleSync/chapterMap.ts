@@ -2,40 +2,10 @@
  * Wiki `vehicles.type` → local chapter path (e.g. `navalVehicles.ts`).
  * Unmapped types resolve to null and appear as `unmapped` in reports.
  *
- * Mappings are owned by vehicle category packs and collected into
- * `./chapters`; this file re-exports the merged map so existing imports stay stable.
+ * Mappings are owned by vehicle category packs (registered in
+ * `src/lib/vehicles/packs.ts`) and collected into `./chapters`.
  */
-export {
-  WIKI_TYPE_CHAPTER_MAP,
-  armouredFightingVehiclesChapterMap,
-  fieldWeaponsChapterMap,
-  tanksChapterMap,
-  lightTanksChapterMap,
-  assaultTanksChapterMap,
-  siegeTanksChapterMap,
-  destroyerTanksChapterMap,
-  battleTanksChapterMap,
-  cruiserTanksChapterMap,
-  superTanksChapterMap,
-  logisticsVehiclesChapterMap,
-  trailersChapterMap,
-  ambulancesChapterMap,
-  constructionVehiclesChapterMap,
-  lightUtilityVehiclesChapterMap,
-  motorcyclesChapterMap,
-  navalVehiclesChapterMap,
-  smallTrainsChapterMap,
-  largeCranesChapterMap,
-  infantryCarsChapterMap,
-  flatbedCarsChapterMap,
-  amphibiousScoutAircraftsChapterMap,
-  fighterAircraftsChapterMap,
-  amphibiousFighterAircraftsChapterMap,
-  heavyBomberAircraftsChapterMap,
-  torpedoBomberAircraftsChapterMap,
-  diveBomberAircraftsChapterMap,
-  unmappedChapterMap,
-} from "./chapters";
+export { WIKI_TYPE_CHAPTER_MAP, unmappedChapterMap } from "./chapters";
 
 import { WIKI_TYPE_CHAPTER_MAP } from "./chapters";
 
