@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `trailers` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum Trailers {
   RoosterJunkwagon = "Rooster - Junkwagon",
@@ -91,5 +88,3 @@ export const trailersPack: VehicleCategoryPack = {
   wikiTypes: trailersWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const trailersChapterMap = chapterMapFromPack(trailersPack);

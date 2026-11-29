@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `lightTanks` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum LightTanks {
   H5Hatchet = 'H-5 "Hatchet"',
@@ -200,5 +197,3 @@ export const lightTanksPack: VehicleCategoryPack = {
   wikiTypes: lightTanksWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const lightTanksChapterMap = chapterMapFromPack(lightTanksPack);

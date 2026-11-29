@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `trains/flatbedCars` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum FlatbedCars {
   BMSLongrider = "BMS Longrider",
@@ -135,5 +132,3 @@ export const flatbedCarsPack: VehicleCategoryPack = {
   wikiTypes: flatbedCarsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const flatbedCarsChapterMap = chapterMapFromPack(flatbedCarsPack);

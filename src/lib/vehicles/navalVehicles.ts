@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `navalVehicles` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum NavalVehicles {
   BMSLonghook = "BMS - Longhook",
@@ -651,5 +648,3 @@ export const navalVehiclesPack: VehicleCategoryPack = {
   wikiTypes: navalVehiclesWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const navalVehiclesChapterMap = chapterMapFromPack(navalVehiclesPack);

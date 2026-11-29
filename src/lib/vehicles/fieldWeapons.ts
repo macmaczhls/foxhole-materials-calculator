@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `fieldWeapons` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum FieldWeapons {
   DuncansCoin20mm = "Duncan's Coin 20mm",
@@ -383,5 +380,3 @@ export const fieldWeaponsPack: VehicleCategoryPack = {
   wikiTypes: fieldWeaponsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const fieldWeaponsChapterMap = chapterMapFromPack(fieldWeaponsPack);

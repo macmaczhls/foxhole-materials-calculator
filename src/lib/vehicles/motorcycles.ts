@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `motorcycles` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum Motorcycles {
   O3MMCaster = '03MM "Caster"',
@@ -102,5 +99,3 @@ export const motorcyclesPack: VehicleCategoryPack = {
   wikiTypes: motorcyclesWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const motorcyclesChapterMap = chapterMapFromPack(motorcyclesPack);

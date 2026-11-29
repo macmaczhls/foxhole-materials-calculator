@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `siegeTanks` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 import { LightTanks } from "./lightTanks";
 
 export enum SiegeTanks {
@@ -49,5 +46,3 @@ export const siegeTanksPack: VehicleCategoryPack = {
   wikiTypes: siegeTanksWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const siegeTanksChapterMap = chapterMapFromPack(siegeTanksPack);

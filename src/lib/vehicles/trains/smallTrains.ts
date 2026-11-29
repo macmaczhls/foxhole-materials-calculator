@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `trains/smallTrains` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum SmallTrains {
   BMSLinerunner = "BMS Linerunner",
@@ -113,5 +110,3 @@ export const smallTrainsPack: VehicleCategoryPack = {
   wikiTypes: smallTrainsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const smallTrainsChapterMap = chapterMapFromPack(smallTrainsPack);

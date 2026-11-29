@@ -3,8 +3,8 @@
  * Edit pack `wikiTypes` in `src/lib/vehicles/<category>.ts` and register the
  * pack in `src/lib/vehicles/packs.ts`; do not add maps here.
  *
- * Per-category chapter maps live on pack modules (e.g.
- * `src/lib/vehicles/navalVehicles.ts`); import those paths directly.
+ * Packs own wikiTypes only (no `*ChapterMap` exports). Use
+ * `WIKI_TYPE_CHAPTER_MAP` / `mapWikiTypeToChapter`, or `chapterMapFromPack(pack)`.
  */
 import { wikiTypeChapterMapFromPacks } from "../../vehicles";
 

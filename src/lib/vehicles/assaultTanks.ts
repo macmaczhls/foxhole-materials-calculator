@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `assaultTanks` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum AssaultTanks {
   Falchion = '85K-b "Falchion"',
@@ -227,5 +224,3 @@ export const assaultTanksPack: VehicleCategoryPack = {
   wikiTypes: assaultTanksWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const assaultTanksChapterMap = chapterMapFromPack(assaultTanksPack);

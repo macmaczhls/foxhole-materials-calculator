@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `superTanks` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum SuperTanks {
   CullenPredatorMkIII = "Cullen Predator Mk. III",
@@ -68,5 +65,3 @@ export const superTanksPack: VehicleCategoryPack = {
   wikiTypes: superTanksWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const superTanksChapterMap = chapterMapFromPack(superTanksPack);

@@ -12,7 +12,7 @@ Each pack owns:
 - **recipes** — `Map` of Stuff → recipe list (use `createRecipe` from `src/lib/recipes/base.ts`)
 - **wikiTypes** — wiki `vehicles.type` values for this chapter
 
-Stuff-list entries are derived once by the pack collector (`materialsFromNames` over pack names → `availableVehicleMaterials`). Do **not** add a per-category `*Materials` array. Wiki chapter paths use `chapterMapFromPack` / pack `wikiTypes`.
+Stuff-list entries are derived once by the pack collector (`materialsFromNames` over pack names → `availableVehicleMaterials`). Do **not** add a per-category `*Materials` array. Wiki chapter paths come from pack `wikiTypes` (collector builds `WIKI_TYPE_CHAPTER_MAP` via `chapterMapFromPack`). Do **not** export a per-pack `*ChapterMap` constant.
 
 ## Registering a new category
 
@@ -35,4 +35,4 @@ Do **not** add vehicle icons directly to `src/lib/constants.ts` — that file sp
 
 - Icon names must match the wiki URL exactly (no `.png`, no query hash).
 - Display names must match the pack enum / `Vehicles` surface.
-- Import recipes and chapter maps from the pack (or from `src/lib/vehicles` / `src/lib/wikiVehicleSync/chapters` barrels), not from deleted per-category recipe/chapter files.
+- Import recipes from the pack module; use `WIKI_TYPE_CHAPTER_MAP` / `mapWikiTypeToChapter` for wiki chapter paths (or `chapterMapFromPack(pack)` in tests). Do not revive per-category chapter files or `*ChapterMap` exports.

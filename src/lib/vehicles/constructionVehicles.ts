@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `constructionVehicles` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum ConstructionVehicles {
   BMSUniversalAssemblyRig = "BMS - Universal Assembly Rig",
@@ -76,5 +73,3 @@ export const constructionVehiclesPack: VehicleCategoryPack = {
   wikiTypes: constructionVehiclesWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const constructionVehiclesChapterMap = chapterMapFromPack(constructionVehiclesPack);

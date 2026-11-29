@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `trains/infantryCars` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum InfantryCars {
   BMSHoldout = "BMS Holdout",
@@ -78,5 +75,3 @@ export const infantryCarsPack: VehicleCategoryPack = {
   wikiTypes: infantryCarsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const infantryCarsChapterMap = chapterMapFromPack(infantryCarsPack);

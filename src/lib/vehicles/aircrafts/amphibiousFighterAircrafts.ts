@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `aircrafts/amphibiousFighterAircrafts` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum AmphibiousFighterAircrafts {
   TulkaI19WhiteRaven = "Tulka I1.9 White Raven",
@@ -53,5 +50,3 @@ export const amphibiousFighterAircraftsPack: VehicleCategoryPack = {
   wikiTypes: amphibiousFighterAircraftsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const amphibiousFighterAircraftsChapterMap = chapterMapFromPack(amphibiousFighterAircraftsPack);

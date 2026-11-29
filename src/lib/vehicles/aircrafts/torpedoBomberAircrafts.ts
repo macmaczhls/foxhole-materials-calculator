@@ -1,7 +1,7 @@
 /** Vehicle registry entries for `aircrafts/torpedoBomberAircrafts` recipes. */
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
-import { VehicleCategoryPack, chapterMapFromPack } from "../pack";
+import { VehicleCategoryPack } from "../pack";
 
 export enum TorpedoBomberAircrafts {
   M925AustringerManOWar = "M925 Austringer Man-O-War",
@@ -52,7 +52,3 @@ export const torpedoBomberAircraftsPack: VehicleCategoryPack = {
   wikiTypes: torpedoBomberAircraftsWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const torpedoBomberAircraftsChapterMap = chapterMapFromPack(
-  torpedoBomberAircraftsPack
-);

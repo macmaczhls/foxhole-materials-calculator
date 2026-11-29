@@ -1,10 +1,7 @@
 /** Vehicle registry entries for `battleTanks` recipes. */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
-import {
-  VehicleCategoryPack,
-  chapterMapFromPack,
-} from "./pack";
+import { VehicleCategoryPack } from "./pack";
 
 export enum BattleTanks {
   FloodMkI = "Flood Mk. I",
@@ -134,5 +131,3 @@ export const battleTanksPack: VehicleCategoryPack = {
   wikiTypes: battleTanksWikiTypes,
 };
 
-/** Wiki chapter map derived from pack wiki types (compat re-export). */
-export const battleTanksChapterMap = chapterMapFromPack(battleTanksPack);

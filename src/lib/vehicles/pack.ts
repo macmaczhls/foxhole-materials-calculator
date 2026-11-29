@@ -29,7 +29,10 @@ export function materialsFromNames(
   return Object.values(names).map((name) => ({ name }));
 }
 
-/** Wiki type → `{id}.ts` chapter path for a pack. */
+/**
+ * Wiki type → `{id}.ts` chapter path for a pack.
+ * Used by the collector (and tests); packs do not re-export this as `*ChapterMap`.
+ */
 export function chapterMapFromPack(
   pack: VehicleCategoryPack
 ): Record<string, string> {
