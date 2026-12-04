@@ -13,6 +13,7 @@ export enum LightTanks {
   DevittCaineMkIVMMR = "Devitt-Caine Mk. IV MMR",
   HC2Scorpion = 'HC-2 "Scorpion"',
   HA1Sagaris = 'HA-1 "Sagaris"',
+  SharkeyDevittBirdeaterMkI = "Sharkey-Devitt Birdeater Mk. I",
 }
 
 /** Icon map entries for lightTanks vehicles. */
@@ -26,6 +27,7 @@ export const lightTanksIcons: ReadonlyArray<readonly [string, string]> = [
   [LightTanks.DevittCaineMkIVMMR, "LightTankArtilleryWar"],
   [LightTanks.HC2Scorpion, "LightTank2InfantryCVehicleIcon"],
   [LightTanks.HA1Sagaris, "LightTank3CVehicleIcon"],
+  [LightTanks.SharkeyDevittBirdeaterMkI, "LightTank3WVehicleIcon"],
 ];
 
 // ===== LIGHT TANKS =====
@@ -196,6 +198,30 @@ const ha1SagarisRecipes: IRecipe[] = [
   ),
 ];
 
+// Sharkey-Devitt Birdeater Mk. I Light Tank recipes (Warden Anti-Air)
+const sharkeyDevittBirdeaterMkIRecipes: IRecipe[] = [
+  // Garage production: 125 x Refined Materials → 1 x Sharkey-Devitt Birdeater Mk. I
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 125 }],
+    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 1 }]
+  ),
+  // Mass Production Factory: 899 x Refined Materials → 3 crates of 3 x Sharkey-Devitt Birdeater Mk. I (9 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 899 }],
+    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 9 }]
+  ),
+  // Mass Production Factory: 1124 x Refined Materials → 4 crates of 3 x Sharkey-Devitt Birdeater Mk. I (12 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1124 }],
+    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 12 }]
+  ),
+  // Mass Production Factory: 1311 x Refined Materials → 5 crates of 3 x Sharkey-Devitt Birdeater Mk. I (15 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1311 }],
+    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 15 }]
+  ),
+];
+
 export const lightTankRecipes = new Map<string, IRecipe[]>([
   // Light Tanks
   [LightTanks.H5Hatchet, h5HatchetRecipes],
@@ -207,6 +233,7 @@ export const lightTankRecipes = new Map<string, IRecipe[]>([
   [LightTanks.DevittCaineMkIVMMR, devittCaineMkIVMMRRecipes],
   [LightTanks.HC2Scorpion, hc2ScorpionRecipes],
   [LightTanks.HA1Sagaris, ha1SagarisRecipes],
+  [LightTanks.SharkeyDevittBirdeaterMkI, sharkeyDevittBirdeaterMkIRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
