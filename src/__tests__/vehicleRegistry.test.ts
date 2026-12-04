@@ -13,6 +13,7 @@ import {
 } from "../lib/vehicles";
 import * as ambulancesModule from "../lib/vehicles/ambulances";
 import * as navalVehiclesModule from "../lib/vehicles/navalVehicles";
+import { LightTanks } from "../lib/vehicles/lightTanks";
 import { NavalVehicles } from "../lib/vehicles/navalVehicles";
 import { InfantryCars } from "../lib/vehicles/trains/infantryCars";
 import { WIKI_TYPE_CHAPTER_MAP } from "../lib/wikiVehicleSync/chapters";
@@ -27,6 +28,7 @@ describe("split vehicle registries", () => {
     expect(Vehicles.Mercy).toBe(NavalVehicles.Mercy);
     expect(Vehicles.Poseidon).toBe(NavalVehicles.Poseidon);
     expect(Vehicles.RonanFathomer68A4).toBe(NavalVehicles.RonanFathomer68A4);
+    expect(Vehicles.HA1Sagaris).toBe(LightTanks.HA1Sagaris);
     expect(Vehicles.AegisSteelbreakerK5a).toBe(
       InfantryCars.AegisSteelbreakerK5a
     );

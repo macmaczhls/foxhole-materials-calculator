@@ -52,6 +52,13 @@ describe("Light Tanks", () => {
       expect(recipes).toBeDefined();
       expect(recipes!.length).toBe(4); // 1 garage + 3 mass production
     });
+
+    test('HA-1 "Sagaris" has recipes defined', () => {
+      expect(RecipiesByStuff.has(Vehicles.HA1Sagaris)).toBe(true);
+      const recipes = RecipiesByStuff.get(Vehicles.HA1Sagaris);
+      expect(recipes).toBeDefined();
+      expect(recipes!.length).toBe(4); // 1 garage + 3 mass production
+    });
   });
 
   describe('H-5 "Hatchet"', () => {
@@ -906,6 +913,112 @@ describe("Light Tanks", () => {
         massRecipe9.required[0].count / massRecipe9.produced[0].count;
 
       // Mass production should be cheaper per unit
+      expect(massCostPerUnit).toBeLessThan(garageCostPerUnit);
+    });
+  });
+
+  describe('HA-1 "Sagaris"', () => {
+    let recipes: IRecipe[];
+
+    beforeEach(() => {
+      recipes = RecipiesByStuff.get(Vehicles.HA1Sagaris)!;
+    });
+
+    test("garage recipe requires 125 refined materials", () => {
+      const garageRecipe = recipes.find((r) => r.produced[0].count === 1);
+      expect(garageRecipe).toBeDefined();
+      expect(garageRecipe!.required).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 125 },
+      ]);
+      expect(garageRecipe!.produced).toEqual([
+        { stuff: Vehicles.HA1Sagaris, count: 1 },
+      ]);
+    });
+
+    test("mass production recipes exist with correct quantities", () => {
+      // 899 → 9
+      const recipe9 = recipes.find((r) => r.produced[0].count === 9);
+      expect(recipe9).toBeDefined();
+      expect(recipe9!.required[0].stuff).toBe(Materials.RefinedMaterials);
+      expect(recipe9!.required[0].count).toBe(899);
+
+      // 1124 → 12
+      const recipe12 = recipes.find((r) => r.produced[0].count === 12);
+      expect(recipe12).toBeDefined();
+      expect(recipe12!.required[0].stuff).toBe(Materials.RefinedMaterials);
+      expect(recipe12!.required[0].count).toBe(1124);
+
+      // 1311 → 15
+      const recipe15 = recipes.find((r) => r.produced[0].count === 15);
+      expect(recipe15).toBeDefined();
+      expect(recipe15!.required[0].stuff).toBe(Materials.RefinedMaterials);
+      expect(recipe15!.required[0].count).toBe(1311);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const garageRecipe = recipes.find((r) => r.produced[0].count === 1)!;
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.HA1Sagaris,
+        selectedRecipe: garageRecipe,
+        recipes: recipes,
+        required: [],
+      };
+
+      const result = calculateComponents(recipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 125 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const garageRecipe = recipes.find((r) => r.produced[0].count === 1)!;
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.HA1Sagaris,
+        selectedRecipe: garageRecipe,
+        recipes: recipes,
+        required: [],
+      };
+
+      const result = calculateComponents(recipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 375 },
+      ]);
+    });
+
+    test("all recipes produce HA-1 Sagaris", () => {
+      recipes.forEach((recipe) => {
+        expect(recipe.produced.length).toBe(1);
+        expect(recipe.produced[0].stuff).toBe(Vehicles.HA1Sagaris);
+      });
+    });
+
+    test("all recipes require only refined materials", () => {
+      recipes.forEach((recipe) => {
+        expect(recipe.required.length).toBe(1);
+        expect(recipe.required[0].stuff).toBe(Materials.RefinedMaterials);
+      });
+    });
+
+    test("does not require another vehicle as prerequisite", () => {
+      recipes.forEach((recipe) => {
+        const hasVehicleRequirement = recipe.required.some((req) =>
+          Object.values(Vehicles).includes(req.stuff as Vehicles)
+        );
+        expect(hasVehicleRequirement).toBe(false);
+      });
+    });
+
+    test("mass production is more efficient than garage production", () => {
+      const garageRecipe = recipes.find((r) => r.produced[0].count === 1)!;
+      const massRecipe9 = recipes.find((r) => r.produced[0].count === 9)!;
+
+      const garageCostPerUnit =
+        garageRecipe.required[0].count / garageRecipe.produced[0].count;
+      const massCostPerUnit =
+        massRecipe9.required[0].count / massRecipe9.produced[0].count;
+
       expect(massCostPerUnit).toBeLessThan(garageCostPerUnit);
     });
   });
