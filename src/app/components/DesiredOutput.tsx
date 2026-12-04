@@ -29,57 +29,59 @@ export function DesiredOutput() {
         </button>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full ui-table">
-          <thead>
-            <tr>
-              <th className="w-20 md:w-28 text-left">Count</th>
-              <th className="text-left">Desired stuff</th>
-              <th className="w-12 md:w-20 text-center">Delete</th>
+      {/*
+        Avoid overflow clipping so StuffCombobox can use CSS-positioned
+        options (no Headless UI `anchor` / Floating UI wheel listener).
+      */}
+      <table className="w-full ui-table">
+        <thead>
+          <tr>
+            <th className="w-20 md:w-28 text-left">Count</th>
+            <th className="text-left">Desired stuff</th>
+            <th className="w-12 md:w-20 text-center">Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.id}>
+              <td>
+                <input
+                  type="number"
+                  min={0}
+                  value={row.count}
+                  onChange={(e) =>
+                    dispatch(
+                      changeCount({ rowId: row.id, value: e.target.value })
+                    )
+                  }
+                  className="ui-input w-16 md:w-24"
+                />
+              </td>
+              <td>
+                <StuffCombobox
+                  value={row.stuffName}
+                  onChange={(v) =>
+                    dispatch(changeStuff({ rowId: row.id, value: v }))
+                  }
+                  placeholder="Search..."
+                />
+              </td>
+              <td className="text-center">
+                <button
+                  title={
+                    canDelete ? "Delete row" : "Cannot delete the only row"
+                  }
+                  className={`btn-danger inline-flex items-center justify-center ${!canDelete ? "btn-disabled" : ""}`}
+                  onClick={() => canDelete && dispatch(deleteRow(row.id))}
+                  disabled={!canDelete}
+                >
+                  <XMarkIcon className="size-5" />
+                </button>
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.id}>
-                <td>
-                  <input
-                    type="number"
-                    min={0}
-                    value={row.count}
-                    onChange={(e) =>
-                      dispatch(
-                        changeCount({ rowId: row.id, value: e.target.value })
-                      )
-                    }
-                    className="ui-input w-16 md:w-24"
-                  />
-                </td>
-                <td>
-                  <StuffCombobox
-                    value={row.stuffName}
-                    onChange={(v) =>
-                      dispatch(changeStuff({ rowId: row.id, value: v }))
-                    }
-                    placeholder="Search..."
-                  />
-                </td>
-                <td className="text-center">
-                  <button
-                    title={
-                      canDelete ? "Delete row" : "Cannot delete the only row"
-                    }
-                    className={`btn-danger inline-flex items-center justify-center ${!canDelete ? "btn-disabled" : ""}`}
-                    onClick={() => canDelete && dispatch(deleteRow(row.id))}
-                    disabled={!canDelete}
-                  >
-                    <XMarkIcon className="size-5" />
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
