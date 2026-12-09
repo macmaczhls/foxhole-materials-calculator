@@ -25,7 +25,20 @@ describe("split building registries", () => {
     expect(Buildings.DieselPowerPlant).toBe(
       ProductionBuildings.DieselPowerPlant
     );
+    expect(Buildings.MetalworksFactory).toBe(
+      ProductionBuildings.MetalworksFactory
+    );
+    expect(Buildings.DryDock).toBe(ProductionBuildings.DryDock);
+    expect(Buildings.A0E9RocketPlatform).toBe(
+      ProductionBuildings.A0E9RocketPlatform
+    );
     expect(Buildings.WatchTower).toBe(DefenceBuildings.WatchTower);
+  });
+
+  test("production pack covers all fourteen player facilities", () => {
+    expect(Object.values(ProductionBuildings)).toHaveLength(14);
+    expect(productionModule.productionBuildingsIcons).toHaveLength(14);
+    expect(productionModule.productionBuildingRecipes.size).toBe(14);
   });
 
   test("availableBuildingMaterials is derived from pack names", () => {
