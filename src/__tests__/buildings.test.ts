@@ -9,13 +9,15 @@ import {
   productionBuildingRecipes,
   defenceBuildingRecipes,
   ProductionBuildings,
+  DefenceBuildings,
 } from "../lib/buildings";
 
 const PLAYER_PRODUCTION_BUILDINGS = Object.values(ProductionBuildings);
+const DEFENCE_BUILDINGS = Object.values(DefenceBuildings);
 
 const PRODUCTION_COSTS: Record<
   string,
-  { material: Materials; count: number }
+  { material: string; count: number }
 > = {
   [Buildings.MaterialsFactory]: {
     material: Materials.BasicMaterials,
@@ -72,6 +74,34 @@ const PRODUCTION_COSTS: Record<
   },
 };
 
+const DEFENCE_COSTS: Record<string, { material: string; count: number }> = {
+  [Buildings.WatchTower]: { material: Materials.BasicMaterials, count: 60 },
+  [Buildings.WallTier1]: { material: Materials.BasicMaterials, count: 15 },
+  [Buildings.WallTier2]: { material: Materials.BasicMaterials, count: 30 },
+  [Buildings.WallTier3]: { material: Materials.ConcreteMaterials, count: 15 },
+  [Buildings.GateTier1]: { material: Materials.BasicMaterials, count: 25 },
+  [Buildings.GateTier2]: { material: Materials.BasicMaterials, count: 50 },
+  [Buildings.GateTier3]: { material: Materials.ConcreteMaterials, count: 25 },
+  [Buildings.SandbagCover]: { material: Materials.Sandbag, count: 3 },
+  [Buildings.SandbagWall]: { material: Materials.Sandbag, count: 3 },
+  [Buildings.BarbedWireFence]: { material: Materials.BarbedWire, count: 3 },
+  [Buildings.TankTrap]: { material: Materials.MetalBeam, count: 3 },
+  [Buildings.DragonsTeeth]: { material: Materials.ConcreteMaterials, count: 10 },
+  [Buildings.RiflePillbox]: { material: Materials.BasicMaterials, count: 60 },
+  [Buildings.MachineGunPillbox]: {
+    material: Materials.BasicMaterials,
+    count: 75,
+  },
+  [Buildings.AntiTankRiflePillbox]: {
+    material: Materials.BasicMaterials,
+    count: 75,
+  },
+  [Buildings.InfantrySupportGunPillbox]: {
+    material: Materials.BasicMaterials,
+    count: 85,
+  },
+};
+
 describe("Buildings", () => {
   describe("Recipe availability", () => {
     test("all player production buildings have recipes defined", () => {
@@ -87,10 +117,22 @@ describe("Buildings", () => {
       });
     });
 
-    test("defence buildings remain registered", () => {
-      expect(RecipiesByStuff.has(Buildings.WatchTower)).toBe(true);
-      expect(defenceBuildingRecipes.has(Buildings.WatchTower)).toBe(true);
-      expect(buildingRecipes.has(Buildings.WatchTower)).toBe(true);
+    test("all defence buildings have recipes defined", () => {
+      expect(DEFENCE_BUILDINGS).toHaveLength(16);
+
+      DEFENCE_BUILDINGS.forEach((building) => {
+        expect(RecipiesByStuff.has(building)).toBe(true);
+        const recipes = RecipiesByStuff.get(building);
+        expect(recipes).toBeDefined();
+        expect(recipes!.length).toBe(1);
+        expect(defenceBuildingRecipes.has(building)).toBe(true);
+        expect(buildingRecipes.has(building)).toBe(true);
+      });
+    });
+
+    test("skips Barbed Wire structure to avoid material name collision", () => {
+      expect(Object.values(DefenceBuildings)).not.toContain("Barbed Wire");
+      expect(Materials.BarbedWire).toBe("Barbed Wire");
     });
   });
 
@@ -132,14 +174,15 @@ describe("Buildings", () => {
     }
   );
 
-  describe("Watch Tower (Automated Defense)", () => {
+  describe.each(DEFENCE_BUILDINGS)("%s (Defence)", (buildingName) => {
     let recipes: IRecipe[];
     let recipeTree: RecipeTree;
+    const cost = DEFENCE_COSTS[buildingName];
 
     beforeEach(() => {
-      recipes = RecipiesByStuff.get(Buildings.WatchTower)!;
+      recipes = RecipiesByStuff.get(buildingName)!;
       recipeTree = {
-        stuff: Buildings.WatchTower,
+        stuff: buildingName,
         selectedRecipe: recipes[0],
         recipes,
         required: [],
@@ -147,20 +190,19 @@ describe("Buildings", () => {
     });
 
     test("has correct construction recipe requirements", () => {
+      expect(cost).toBeDefined();
       expect(recipes[0].required).toEqual([
-        { stuff: Materials.BasicMaterials, count: 60 },
+        { stuff: cost.material, count: cost.count },
       ]);
-      expect(recipes[0].produced).toEqual([
-        { stuff: Buildings.WatchTower, count: 1 },
-      ]);
+      expect(recipes[0].produced).toEqual([{ stuff: buildingName, count: 1 }]);
     });
 
-    test("calculates components correctly for single and multiple units", () => {
+    test("calculates components for count 1 and 3", () => {
       expect(calculateComponents(recipeTree, 1).initial).toEqual([
-        { stuff: Materials.BasicMaterials, count: 60 },
+        { stuff: cost.material, count: cost.count },
       ]);
-      expect(calculateComponents(recipeTree, 5).initial).toEqual([
-        { stuff: Materials.BasicMaterials, count: 300 },
+      expect(calculateComponents(recipeTree, 3).initial).toEqual([
+        { stuff: cost.material, count: cost.count * 3 },
       ]);
     });
   });

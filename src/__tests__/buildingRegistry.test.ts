@@ -33,12 +33,21 @@ describe("split building registries", () => {
       ProductionBuildings.A0E9RocketPlatform
     );
     expect(Buildings.WatchTower).toBe(DefenceBuildings.WatchTower);
+    expect(Buildings.WallTier1).toBe(DefenceBuildings.WallTier1);
+    expect(Buildings.RiflePillbox).toBe(DefenceBuildings.RiflePillbox);
+    expect(Buildings.BarbedWireFence).toBe(DefenceBuildings.BarbedWireFence);
   });
 
   test("production pack covers all fourteen player facilities", () => {
     expect(Object.values(ProductionBuildings)).toHaveLength(14);
     expect(productionModule.productionBuildingsIcons).toHaveLength(14);
     expect(productionModule.productionBuildingRecipes.size).toBe(14);
+  });
+
+  test("defence pack covers field fortifications and pillboxes", () => {
+    expect(Object.values(DefenceBuildings)).toHaveLength(16);
+    expect(defenceModule.defenceBuildingsIcons).toHaveLength(16);
+    expect(defenceModule.defenceBuildingRecipes.size).toBe(16);
   });
 
   test("availableBuildingMaterials is derived from pack names", () => {
@@ -78,5 +87,6 @@ describe("split building registries", () => {
   test("pack wikiTypes contribute to building wiki chapter map", () => {
     expect(buildingWikiTypeChapterMap.Production).toBe("production.ts");
     expect(buildingWikiTypeChapterMap["Automated Defense"]).toBe("defence.ts");
+    expect(buildingWikiTypeChapterMap["Passive Defense"]).toBe("defence.ts");
   });
 });
