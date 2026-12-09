@@ -14,6 +14,13 @@ const config: Config = {
   setupFilesAfterEnv: ["<rootDir>/jest.setup.js"],
   // Ignore e2e tests (handled by Playwright)
   testPathIgnorePatterns: ["<rootDir>/node_modules/", "<rootDir>/e2e/"],
+  collectCoverageFrom: [
+    "src/lib/**/*.{ts,tsx}",
+    "src/app/components/**/*.{ts,tsx}",
+    "!src/lib/**/*.d.ts",
+    "!src/lib/agents.md",
+  ],
+  coverageDirectory: "coverage",
 };
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
