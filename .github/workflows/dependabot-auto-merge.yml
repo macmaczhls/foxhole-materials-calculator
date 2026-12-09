@@ -1,7 +1,11 @@
 name: "Dependabot Auto-Merge (non-major)"
 
+# Use pull_request (not pull_request_target): since 2026-12-02, public repos
+# block pull_request_target unless an Actions event policy allows it.
+# Dependabot PRs get a writable GITHUB_TOKEN when permissions: are declared.
+# This workflow only calls the GitHub API — it never checks out or runs PR code.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, labeled, synchronize]
     branches: [main]
 
