@@ -3,6 +3,11 @@
 Vehicle categories are **Vehicle category packs** under `src/lib/vehicles/`.
 Leaf PRs edit one pack module (e.g. `navalVehicles.ts` or `trains/infantryCars.ts`), not `models.ts` / `constants.ts` monoliths.
 
+# Adding buildings and icons
+
+Building categories are **Building category packs** under `src/lib/buildings/`.
+Leaf PRs edit one pack module (e.g. `production.ts` or `defence.ts`) and append it to `buildingCategoryPacks` in `src/lib/buildings/packs.ts`. Do **not** add buildings into vehicle packs. Icons go on the pack's icons array; `constants.ts` spreads `buildingIcons` from the collector. Stuff-list entries are derived via `materialsFromNames` — no per-category `*Materials` arrays.
+
 ## Pack contents
 
 Each pack owns:

@@ -40,7 +40,7 @@ export function AddItemForm({ onClose }: AddItemFormProps) {
           <StuffCombobox
             value={newItemStuff}
             onChange={setNewItemStuff}
-            placeholder="Search materials/vehicles"
+            placeholder="Search materials/vehicles/buildings"
           />
         </div>
         <div>

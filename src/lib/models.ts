@@ -1,6 +1,11 @@
 import { availableVehicleMaterials, Vehicles } from "./vehicles";
+import {
+  availableBuildingMaterials,
+  Buildings,
+} from "./buildings";
 
 export { availableVehicleMaterials, Vehicles };
+export { availableBuildingMaterials, Buildings };
 
 export type { Stuff, RecipeEntity, IRecipe, RecipeTree } from "./domain";
 export {
@@ -20,8 +25,8 @@ import {
 
 /**
  * Full stuff catalog for search / inventory UI.
- * Vehicle entries come from pack name registries via `availableVehicleMaterials`
- * (derived once in the collector — no per-category materials arrays).
+ * Vehicle and building entries come from pack name registries via collectors
+ * (derived once — no per-category materials arrays).
  */
 export const availableMaterials: Stuff[] = [
   { name: RawResources.Salvage },
@@ -54,6 +59,7 @@ export const availableMaterials: Stuff[] = [
   { name: Liquids.EnrichedOil },
   { name: Liquids.Oil },
   ...availableVehicleMaterials,
+  ...availableBuildingMaterials,
 ];
 
 export const stuffList: Stuff[] = availableMaterials;
@@ -61,6 +67,7 @@ export const stuffList: Stuff[] = availableMaterials;
 // Item grouping for search panel
 export enum ItemGroup {
   Vehicle = "Vehicle",
+  Building = "Building",
   Components = "Components",
   RawResources = "Raw Resources",
 }
@@ -76,6 +83,10 @@ export function getItemGroup(itemName: string): ItemGroup {
     return ItemGroup.Vehicle;
   }
 
+  if (Object.values(Buildings).includes(itemName as Buildings)) {
+    return ItemGroup.Building;
+  }
+
   if (itemName === RawResources.Components || itemName === RawResources.Coke) {
     return ItemGroup.RawResources;
   }
@@ -88,6 +99,7 @@ export function createGroupedStuffList(): GroupedStuff[] {
   const groups = new Map<ItemGroup, Stuff[]>();
 
   groups.set(ItemGroup.Vehicle, []);
+  groups.set(ItemGroup.Building, []);
   groups.set(ItemGroup.Components, []);
   groups.set(ItemGroup.RawResources, []);
 
@@ -98,6 +110,7 @@ export function createGroupedStuffList(): GroupedStuff[] {
 
   return [
     { group: ItemGroup.Vehicle, items: groups.get(ItemGroup.Vehicle)! },
+    { group: ItemGroup.Building, items: groups.get(ItemGroup.Building)! },
     { group: ItemGroup.Components, items: groups.get(ItemGroup.Components)! },
     {
       group: ItemGroup.RawResources,
