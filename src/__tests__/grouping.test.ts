@@ -3,6 +3,7 @@ import {
   createGroupedStuffList,
   ItemGroup,
   Vehicles,
+  Buildings,
   RawResources,
   Materials,
   Liquids,
@@ -27,6 +28,12 @@ describe("Item Grouping", () => {
       expect(getItemGroup(Vehicles.NiskaMkII)).toBe(ItemGroup.Vehicle);
       expect(getItemGroup(Vehicles.NiskaMkIII)).toBe(ItemGroup.Vehicle);
       expect(getItemGroup(Vehicles.NiskaRyckerMkIX)).toBe(ItemGroup.Vehicle);
+    });
+
+    test("categorizes buildings correctly", () => {
+      expect(getItemGroup(Buildings.MaterialsFactory)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.DieselPowerPlant)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.WatchTower)).toBe(ItemGroup.Building);
     });
 
     test("categorizes raw resources correctly", () => {
@@ -54,10 +61,22 @@ describe("Item Grouping", () => {
     test("creates groups in correct order", () => {
       const grouped = createGroupedStuffList();
 
-      expect(grouped).toHaveLength(3);
+      expect(grouped).toHaveLength(4);
       expect(grouped[0].group).toBe(ItemGroup.Vehicle);
-      expect(grouped[1].group).toBe(ItemGroup.Components);
-      expect(grouped[2].group).toBe(ItemGroup.RawResources);
+      expect(grouped[1].group).toBe(ItemGroup.Building);
+      expect(grouped[2].group).toBe(ItemGroup.Components);
+      expect(grouped[3].group).toBe(ItemGroup.RawResources);
+    });
+
+    test("building group contains registered buildings", () => {
+      const grouped = createGroupedStuffList();
+      const buildingGroup = grouped.find((g) => g.group === ItemGroup.Building);
+
+      expect(buildingGroup).toBeDefined();
+      const buildingNames = buildingGroup!.items.map((item) => item.name);
+      expect(buildingNames).toContain(Buildings.MaterialsFactory);
+      expect(buildingNames).toContain(Buildings.DieselPowerPlant);
+      expect(buildingNames).toContain(Buildings.WatchTower);
     });
 
     test("vehicle group contains only vehicles", () => {

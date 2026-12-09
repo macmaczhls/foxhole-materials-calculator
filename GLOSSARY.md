@@ -5,8 +5,16 @@ Domain language for the client-side materials calculator: desired output, recipe
 ## Language
 
 **Stuff**:
-A named material, liquid, raw resource, or vehicle the calculator can require, produce, or stock.
+A named material, liquid, raw resource, vehicle, or building the calculator can require, produce, or stock.
 _Avoid_: Item, resource (ambiguous with **Raw resource**)
+
+**Building category pack**:
+One deep module that owns a building category's names, icons, recipes, and wiki structure types; collectors merge packs into Buildings, recipe maps, and catalog entries without re-centralizing edits into models.ts.
+_Avoid_: Structure registry file (ambiguous), per-category materials arrays
+
+**Building registration seam**:
+The ordered `buildingCategoryPacks` list in `src/lib/buildings/packs.ts`. New building categories append one pack entry there; recipes and models consume collector outputs and are not taught the new module.
+_Avoid_: Teaching recipes.ts and models.ts each new building file by hand
 
 **Recipe**:
 A production option for **Stuff**: inputs required and outputs produced in one craft.

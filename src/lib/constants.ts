@@ -1,12 +1,14 @@
 import { Liquids, Materials, RawResources } from "./models";
 import { vehicleIcons } from "./vehicles";
+import { buildingIcons } from "./buildings";
 
-export { vehicleIcons };
+export { vehicleIcons, buildingIcons };
 
 /**
- * Shared mapping of material/vehicle names to their icon names.
+ * Shared mapping of material/vehicle/building names to their icon names.
  * Icon names are used to generate Foxhole wiki URLs for consistent loading.
  * Vehicle icons live in per-category modules under `./vehicles/`.
+ * Building icons live in per-category modules under `./buildings/`.
  */
 export const ICONS_MAP = new Map<string, string>([
   // Materials
@@ -53,4 +55,5 @@ export const ICONS_MAP = new Map<string, string>([
   [RawResources.RareMetal, "RareMaterialsIcon"],
   [RawResources.HeavyExplosivePowder, "HeavyExplosiveMaterialsIcon"],
   ...vehicleIcons,
+  ...buildingIcons,
 ]);

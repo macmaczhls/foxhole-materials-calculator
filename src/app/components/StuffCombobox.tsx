@@ -65,7 +65,7 @@ export default function StuffCombobox({ value, onChange, placeholder }: Props) {
       <div className="relative">
         <ComboboxInput
           className={`ui-input w-full ${showClearButton ? "pr-16" : "pr-9"}`}
-          placeholder={placeholder ?? "Select material or vehicle"}
+          placeholder={placeholder ?? "Select material, vehicle, or building"}
           displayValue={(v: string) => v}
           onChange={(e) => setQuery(e.target.value)}
         />
