@@ -2,7 +2,7 @@
 # Replace with a team like @org/maintainers if desired
 
 # Workflow files
-# Critical: dependabot-auto-merge.yml is a sensitive workflow using `pull_request_target`.
+# Critical: dependabot-auto-merge.yml enables auto-merge with write token scopes.
 # It is covered by the pattern below, but we explicitly list it for clarity and security review.
 .github/workflows/dependabot-auto-merge.yml @macmaczhl
 .github/workflows/ @macmaczhl
