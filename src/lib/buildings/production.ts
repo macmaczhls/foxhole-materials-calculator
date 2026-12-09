@@ -6,6 +6,18 @@ import { BuildingCategoryPack } from "./pack";
 export enum ProductionBuildings {
   MaterialsFactory = "Materials Factory",
   DieselPowerPlant = "Diesel Power Plant",
+  MetalworksFactory = "Metalworks Factory",
+  SmallAssemblyStation = "Small Assembly Station",
+  CoalRefinery = "Coal Refinery",
+  OilRefinery = "Oil Refinery",
+  InfantryKitFactory = "Infantry Kit Factory",
+  AmmunitionFactory = "Ammunition Factory",
+  PowerStation = "Power Station",
+  AircraftMaintenanceFactory = "Aircraft Maintenance Factory",
+  FieldModificationCenter = "Field Modification Center",
+  LargeAssemblyStation = "Large Assembly Station",
+  DryDock = "Dry Dock",
+  A0E9RocketPlatform = "A0E-9 Rocket Platform",
 }
 
 /** Icon map entries for production buildings. */
@@ -14,29 +26,160 @@ export const productionBuildingsIcons: ReadonlyArray<
 > = [
   [ProductionBuildings.MaterialsFactory, "MetalworksFactoryBase"],
   [ProductionBuildings.DieselPowerPlant, "DiesePowerPlanetBaseIcon"],
+  [ProductionBuildings.MetalworksFactory, "FacilityRefinery2Icon"],
+  [ProductionBuildings.SmallAssemblyStation, "AssemblyStationIcon"],
+  [ProductionBuildings.CoalRefinery, "FacilitiesCoolRefineryBaseIcon"],
+  [ProductionBuildings.OilRefinery, "OilRefineryBaseIcon"],
+  [ProductionBuildings.InfantryKitFactory, "FacilitySmallArmsFactoryIcon"],
+  [ProductionBuildings.AmmunitionFactory, "AmmoFactoryBaseIcon"],
+  [ProductionBuildings.PowerStation, "FacilityPowerOilIcon"],
+  [ProductionBuildings.AircraftMaintenanceFactory, "FacilityFactoryAircraftIcon"],
+  [ProductionBuildings.FieldModificationCenter, "FacilityModificationCenterIcon"],
+  [ProductionBuildings.LargeAssemblyStation, "LargeAssemblyStationIcon"],
+  [ProductionBuildings.DryDock, "DryDockItemIcon"],
+  [ProductionBuildings.A0E9RocketPlatform, "RocketSiteIcon"],
 ];
 
-// Materials Factory recipes
-const materialsFactoryRecipes: IRecipe[] = [
-  // Construction Vehicle: 200 x Basic Materials → 1 x Materials Factory
-  createRecipe(
-    [{ stuff: Materials.BasicMaterials, count: 200 }],
-    [{ stuff: ProductionBuildings.MaterialsFactory, count: 1 }]
-  ),
-];
-
-// Diesel Power Plant recipes
-const dieselPowerPlantRecipes: IRecipe[] = [
-  // Construction Vehicle: 150 x Basic Materials → 1 x Diesel Power Plant
-  createRecipe(
-    [{ stuff: Materials.BasicMaterials, count: 150 }],
-    [{ stuff: ProductionBuildings.DieselPowerPlant, count: 1 }]
-  ),
-];
+function constructionRecipe(
+  building: ProductionBuildings,
+  material: Materials,
+  count: number
+): IRecipe[] {
+  return [
+    createRecipe(
+      [{ stuff: material, count }],
+      [{ stuff: building, count: 1 }]
+    ),
+  ];
+}
 
 export const productionBuildingRecipes = new Map<string, IRecipe[]>([
-  [ProductionBuildings.MaterialsFactory, materialsFactoryRecipes],
-  [ProductionBuildings.DieselPowerPlant, dieselPowerPlantRecipes],
+  // Construction Vehicle: 200 x Basic Materials → 1 x Materials Factory
+  [
+    ProductionBuildings.MaterialsFactory,
+    constructionRecipe(
+      ProductionBuildings.MaterialsFactory,
+      Materials.BasicMaterials,
+      200
+    ),
+  ],
+  // Construction Vehicle: 150 x Basic Materials → 1 x Diesel Power Plant
+  [
+    ProductionBuildings.DieselPowerPlant,
+    constructionRecipe(
+      ProductionBuildings.DieselPowerPlant,
+      Materials.BasicMaterials,
+      150
+    ),
+  ],
+  // Construction Vehicle: 125 x Construction Materials → 1 x Metalworks Factory
+  [
+    ProductionBuildings.MetalworksFactory,
+    constructionRecipe(
+      ProductionBuildings.MetalworksFactory,
+      Materials.ConstructionMaterials,
+      125
+    ),
+  ],
+  // Construction Vehicle: 75 x Construction Materials → 1 x Small Assembly Station
+  [
+    ProductionBuildings.SmallAssemblyStation,
+    constructionRecipe(
+      ProductionBuildings.SmallAssemblyStation,
+      Materials.ConstructionMaterials,
+      75
+    ),
+  ],
+  // Construction Vehicle: 50 x Construction Materials → 1 x Coal Refinery
+  [
+    ProductionBuildings.CoalRefinery,
+    constructionRecipe(
+      ProductionBuildings.CoalRefinery,
+      Materials.ConstructionMaterials,
+      50
+    ),
+  ],
+  // Construction Vehicle: 50 x Construction Materials → 1 x Oil Refinery
+  [
+    ProductionBuildings.OilRefinery,
+    constructionRecipe(
+      ProductionBuildings.OilRefinery,
+      Materials.ConstructionMaterials,
+      50
+    ),
+  ],
+  // Construction Vehicle: 250 x Construction Materials → 1 x Infantry Kit Factory
+  [
+    ProductionBuildings.InfantryKitFactory,
+    constructionRecipe(
+      ProductionBuildings.InfantryKitFactory,
+      Materials.ConstructionMaterials,
+      250
+    ),
+  ],
+  // Construction Vehicle: 25 x Processed Construction Materials → 1 x Ammunition Factory
+  [
+    ProductionBuildings.AmmunitionFactory,
+    constructionRecipe(
+      ProductionBuildings.AmmunitionFactory,
+      Materials.ProcessedConstructionMaterials,
+      25
+    ),
+  ],
+  // Construction Vehicle: 25 x Processed Construction Materials → 1 x Power Station
+  [
+    ProductionBuildings.PowerStation,
+    constructionRecipe(
+      ProductionBuildings.PowerStation,
+      Materials.ProcessedConstructionMaterials,
+      25
+    ),
+  ],
+  // Construction Vehicle: 250 x Processed Construction Materials → 1 x Aircraft Maintenance Factory
+  [
+    ProductionBuildings.AircraftMaintenanceFactory,
+    constructionRecipe(
+      ProductionBuildings.AircraftMaintenanceFactory,
+      Materials.ProcessedConstructionMaterials,
+      250
+    ),
+  ],
+  // Construction Vehicle: 150 x Processed Construction Materials → 1 x Field Modification Center
+  [
+    ProductionBuildings.FieldModificationCenter,
+    constructionRecipe(
+      ProductionBuildings.FieldModificationCenter,
+      Materials.ProcessedConstructionMaterials,
+      150
+    ),
+  ],
+  // Construction Vehicle: 250 x Processed Construction Materials → 1 x Large Assembly Station
+  [
+    ProductionBuildings.LargeAssemblyStation,
+    constructionRecipe(
+      ProductionBuildings.LargeAssemblyStation,
+      Materials.ProcessedConstructionMaterials,
+      250
+    ),
+  ],
+  // Construction Vehicle: 35 x Rare Alloys → 1 x Dry Dock
+  [
+    ProductionBuildings.DryDock,
+    constructionRecipe(
+      ProductionBuildings.DryDock,
+      Materials.RareAlloys,
+      35
+    ),
+  ],
+  // Construction Vehicle: 100 x Rare Alloys → 1 x A0E-9 Rocket Platform
+  [
+    ProductionBuildings.A0E9RocketPlatform,
+    constructionRecipe(
+      ProductionBuildings.A0E9RocketPlatform,
+      Materials.RareAlloys,
+      100
+    ),
+  ],
 ]);
 
 /** Wiki types owned by this category pack. */

@@ -33,6 +33,13 @@ describe("Item Grouping", () => {
     test("categorizes buildings correctly", () => {
       expect(getItemGroup(Buildings.MaterialsFactory)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.DieselPowerPlant)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.MetalworksFactory)).toBe(
+        ItemGroup.Building
+      );
+      expect(getItemGroup(Buildings.DryDock)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.A0E9RocketPlatform)).toBe(
+        ItemGroup.Building
+      );
       expect(getItemGroup(Buildings.WatchTower)).toBe(ItemGroup.Building);
     });
 
@@ -76,6 +83,18 @@ describe("Item Grouping", () => {
       const buildingNames = buildingGroup!.items.map((item) => item.name);
       expect(buildingNames).toContain(Buildings.MaterialsFactory);
       expect(buildingNames).toContain(Buildings.DieselPowerPlant);
+      expect(buildingNames).toContain(Buildings.MetalworksFactory);
+      expect(buildingNames).toContain(Buildings.SmallAssemblyStation);
+      expect(buildingNames).toContain(Buildings.CoalRefinery);
+      expect(buildingNames).toContain(Buildings.OilRefinery);
+      expect(buildingNames).toContain(Buildings.InfantryKitFactory);
+      expect(buildingNames).toContain(Buildings.AmmunitionFactory);
+      expect(buildingNames).toContain(Buildings.PowerStation);
+      expect(buildingNames).toContain(Buildings.AircraftMaintenanceFactory);
+      expect(buildingNames).toContain(Buildings.FieldModificationCenter);
+      expect(buildingNames).toContain(Buildings.LargeAssemblyStation);
+      expect(buildingNames).toContain(Buildings.DryDock);
+      expect(buildingNames).toContain(Buildings.A0E9RocketPlatform);
       expect(buildingNames).toContain(Buildings.WatchTower);
     });
 
