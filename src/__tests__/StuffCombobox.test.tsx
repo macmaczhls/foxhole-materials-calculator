@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { act, render, screen, fireEvent } from "@testing-library/react";
 import StuffCombobox from "../app/components/StuffCombobox";
 
 // Mock ResizeObserver for Headless UI
@@ -122,5 +122,21 @@ describe("StuffCombobox", () => {
     expect(clearButton.getAttribute("aria-label")).toBe("Clear search");
     expect(clearButton.getAttribute("type")).toBe("button");
     expect(clearButton.getAttribute("tabIndex")).toBe("0");
+  });
+
+  test("opens options without Floating UI anchor (avoids non-passive wheel warning)", async () => {
+    render(<StuffCombobox {...defaultProps} />);
+
+    const combobox = screen.getByRole("combobox");
+    await act(async () => {
+      fireEvent.focus(combobox);
+      fireEvent.keyDown(combobox, { key: "ArrowDown" });
+    });
+
+    const listbox = screen.getByRole("listbox");
+    // Headless UI sets data-anchor when using the `anchor` prop / Floating UI path.
+    expect(listbox.getAttribute("data-anchor")).toBeNull();
+    expect(listbox.className).toContain("absolute");
+    expect(listbox.className).toContain("dropdown-panel");
   });
 });

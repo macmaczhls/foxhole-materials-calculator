@@ -55,6 +55,13 @@ export default function StuffCombobox({ value, onChange, placeholder }: Props) {
 
   return (
     <Combobox value={value} onChange={handleComboboxChange} immediate>
+      {/*
+        Position with CSS instead of ComboboxOptions `anchor`.
+        Headless UI's anchor path uses Floating UI useInnerOffset, which
+        registers a non-passive `wheel` listener and triggers Chrome's
+        "[Violation] Added non-passive event listener..." when the search
+        opens (GitHub #48). Absolute positioning avoids that dependency.
+      */}
       <div className="relative">
         <ComboboxInput
           className={`ui-input w-full ${showClearButton ? "pr-16" : "pr-9"}`}
@@ -82,22 +89,22 @@ export default function StuffCombobox({ value, onChange, placeholder }: Props) {
         <ComboboxButton className="absolute inset-y-0 right-0 flex items-center pr-2 text-accent-300 hover:text-accent-200">
           <ChevronUpDownIcon className="size-5" />
         </ComboboxButton>
+
+        <Transition
+          as={Fragment}
+          leave="transition ease-in duration-100"
+          leaveFrom="opacity-100"
+          leaveTo="opacity-0"
+        >
+          <ComboboxOptions className="dropdown-panel absolute left-0 right-0 w-full">
+            {allFilteredItems.length === 0 && (
+              <div className="px-3 py-2 text-sm text-muted-400">No results</div>
+            )}
+
+            <GroupedComboboxOptions filteredGroups={filteredGroups} />
+          </ComboboxOptions>
+        </Transition>
       </div>
-
-      <Transition
-        as={Fragment}
-        leave="transition ease-in duration-100"
-        leaveFrom="opacity-100"
-        leaveTo="opacity-0"
-      >
-        <ComboboxOptions anchor="bottom start" className="dropdown-panel">
-          {allFilteredItems.length === 0 && (
-            <div className="px-3 py-2 text-sm text-muted-400">No results</div>
-          )}
-
-          <GroupedComboboxOptions filteredGroups={filteredGroups} />
-        </ComboboxOptions>
-      </Transition>
     </Combobox>
   );
 }
