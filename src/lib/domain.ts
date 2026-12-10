@@ -17,7 +17,18 @@ export interface IRecipe {
   id: number;
   required: RecipeEntity[];
   produced: RecipeEntity[];
+  /**
+   * Building or facility where this craft runs (e.g. Garage, Mass Production
+   * Factory). Optional — unset for gathering / construction / unannotated
+   * recipes.
+   */
+  productionSite?: string;
 }
+
+/** Optional metadata when creating a recipe (kept as a bag for future fields). */
+export type CreateRecipeOptions = {
+  productionSite?: string;
+};
 
 export interface RecipeTree {
   stuff: string;

@@ -4,6 +4,7 @@ import { selectExistingItems } from "./features/existingSlice";
 import { IRecipe } from "./models";
 import { createSelector } from "@reduxjs/toolkit";
 import { adjustReport } from "./services/adjustReport";
+import { collectProductionSites } from "./services/collectProductionSites";
 
 export const useTreeSelectedRecipe = (
   rowId: string,
@@ -23,4 +24,10 @@ export const useTreeSelectedRecipe = (
 export const selectAdjustedReport = createSelector(
   [selectRows, selectExistingItems],
   adjustReport
+);
+
+/** Unique production sites on selected recipe paths for desired rows. */
+export const selectRequiredProductionSites = createSelector(
+  [selectRows],
+  (rows) => collectProductionSites(rows.map((row) => row.recipeTree))
 );

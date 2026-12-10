@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum TorpedoBomberAircrafts {
   M925AustringerManOWar = "M925 Austringer Man-O-War",
@@ -31,7 +32,8 @@ const m925AustringerManOWarRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 20 },
       { stuff: Materials.RareAlloys, count: 4 },
     ],
-    [{ stuff: TorpedoBomberAircrafts.M925AustringerManOWar, count: 1 }]
+    [{ stuff: TorpedoBomberAircrafts.M925AustringerManOWar, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -51,4 +53,3 @@ export const torpedoBomberAircraftsPack: VehicleCategoryPack = {
   recipes: torpedoBomberAircraftRecipes,
   wikiTypes: torpedoBomberAircraftsWikiTypes,
 };
-

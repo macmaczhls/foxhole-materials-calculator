@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum AmphibiousFighterAircrafts {
   TulkaI19WhiteRaven = "Tulka I1.9 White Raven",
@@ -29,7 +30,8 @@ const tulkaI19WhiteRavenRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 50 },
       { stuff: Materials.RareAlloys, count: 2 },
     ],
-    [{ stuff: AmphibiousFighterAircrafts.TulkaI19WhiteRaven, count: 1 }]
+    [{ stuff: AmphibiousFighterAircrafts.TulkaI19WhiteRaven, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -49,4 +51,3 @@ export const amphibiousFighterAircraftsPack: VehicleCategoryPack = {
   recipes: amphibiousFighterAircraftRecipes,
   wikiTypes: amphibiousFighterAircraftsWikiTypes,
 };
-

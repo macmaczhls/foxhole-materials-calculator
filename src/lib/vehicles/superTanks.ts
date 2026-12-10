@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum SuperTanks {
   CullenPredatorMkIII = "Cullen Predator Mk. III",
@@ -27,7 +28,8 @@ const cullenPredatorMkIIIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 105 },
       { stuff: Materials.RareAlloys, count: 3 },
     ],
-    [{ stuff: SuperTanks.CullenPredatorMkIII, count: 1 }]
+    [{ stuff: SuperTanks.CullenPredatorMkIII, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -42,7 +44,8 @@ const o75bAresRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 105 },
       { stuff: Materials.RareAlloys, count: 3 },
     ],
-    [{ stuff: SuperTanks.O75bAres, count: 1 }]
+    [{ stuff: SuperTanks.O75bAres, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -53,9 +56,7 @@ export const superTankRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const superTanksWikiTypes = [
-  "Super Tank",
-] as const;
+export const superTanksWikiTypes = ["Super Tank"] as const;
 
 export const superTanksPack: VehicleCategoryPack = {
   id: "superTanks",
@@ -64,4 +65,3 @@ export const superTanksPack: VehicleCategoryPack = {
   recipes: superTankRecipes,
   wikiTypes: superTanksWikiTypes,
 };
-

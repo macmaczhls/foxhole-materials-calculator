@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { RecipeDisplay } from "../app/components/RecipeDisplay";
 import { Materials, RawResources, type IRecipe } from "../lib/models";
+import { ProductionSites } from "../lib/productionSites";
 
 jest.mock("next/image", () => ({
   __esModule: true,
@@ -37,5 +38,18 @@ describe("RecipeDisplay", () => {
     expect(screen.queryByText("Gathering")).toBeNull();
     expect(screen.getByText("10")).toBeTruthy();
     expect(screen.getByText("1")).toBeTruthy();
+  });
+
+  it("shows production site when present on the recipe", () => {
+    const recipe: IRecipe = {
+      id: 42,
+      required: [{ stuff: Materials.BasicMaterials, count: 100 }],
+      produced: [{ stuff: "R-1 Hauler", count: 1 }],
+      productionSite: ProductionSites.Garage,
+    };
+
+    render(<RecipeDisplay recipe={recipe} />);
+
+    expect(screen.getByText("at Garage")).toBeTruthy();
   });
 });

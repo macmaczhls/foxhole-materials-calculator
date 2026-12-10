@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum Motorcycles {
   O3MMCaster = '03MM "Caster"',
@@ -23,22 +24,26 @@ const o3mmCasterRecipes: IRecipe[] = [
   // Garage production: 85 x Basic Materials → 1 x 03MM "Caster"
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 85 }],
-    [{ stuff: Motorcycles.O3MMCaster, count: 1 }]
+    [{ stuff: Motorcycles.O3MMCaster, count: 1 }],
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 611 x Basic Materials → 3 crates of 3 x 03MM "Caster" (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 611 }],
-    [{ stuff: Motorcycles.O3MMCaster, count: 9 }]
+    [{ stuff: Motorcycles.O3MMCaster, count: 9 }],
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 764 x Basic Materials → 4 crates of 3 x 03MM "Caster" (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 764 }],
-    [{ stuff: Motorcycles.O3MMCaster, count: 12 }]
+    [{ stuff: Motorcycles.O3MMCaster, count: 12 }],
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 891 x Basic Materials → 5 crates of 3 x 03MM "Caster" (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 891 }],
-    [{ stuff: Motorcycles.O3MMCaster, count: 15 }]
+    [{ stuff: Motorcycles.O3MMCaster, count: 15 }],
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -50,7 +55,8 @@ const o0msStingerRecipes: IRecipe[] = [
       { stuff: Materials.ConstructionMaterials, count: 5 },
       { stuff: Motorcycles.O3MMCaster, count: 1 },
     ],
-    [{ stuff: Motorcycles.O0MSStinger, count: 1 }]
+    [{ stuff: Motorcycles.O0MSStinger, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -59,22 +65,26 @@ const kivelaPowerWheel801Recipes: IRecipe[] = [
   // Garage production: 85 x Basic Materials → 1 x Kivela Power Wheel 80-1
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 85 }],
-    [{ stuff: Motorcycles.KivelaPowerWheel801, count: 1 }]
+    [{ stuff: Motorcycles.KivelaPowerWheel801, count: 1 }],
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 611 x Basic Materials → 3 crates of 3 x Kivela Power Wheel 80-1 (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 611 }],
-    [{ stuff: Motorcycles.KivelaPowerWheel801, count: 9 }]
+    [{ stuff: Motorcycles.KivelaPowerWheel801, count: 9 }],
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 764 x Basic Materials → 4 crates of 3 x Kivela Power Wheel 80-1 (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 764 }],
-    [{ stuff: Motorcycles.KivelaPowerWheel801, count: 12 }]
+    [{ stuff: Motorcycles.KivelaPowerWheel801, count: 12 }],
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 891 x Basic Materials → 5 crates of 3 x Kivela Power Wheel 80-1 (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 891 }],
-    [{ stuff: Motorcycles.KivelaPowerWheel801, count: 15 }]
+    [{ stuff: Motorcycles.KivelaPowerWheel801, count: 15 }],
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -86,10 +96,7 @@ export const motorcycleRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const motorcyclesWikiTypes = [
-  "Motorcycle",
-  "Bicycle",
-] as const;
+export const motorcyclesWikiTypes = ["Motorcycle", "Bicycle"] as const;
 
 export const motorcyclesPack: VehicleCategoryPack = {
   id: "motorcycles",
@@ -98,4 +105,3 @@ export const motorcyclesPack: VehicleCategoryPack = {
   recipes: motorcycleRecipes,
   wikiTypes: motorcyclesWikiTypes,
 };
-

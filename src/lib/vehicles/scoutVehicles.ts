@@ -17,4 +17,3 @@ export const scoutVehiclesPack: VehicleCategoryPack = {
   recipes: scoutVehicleRecipes,
   wikiTypes: scoutVehiclesWikiTypes,
 };
-

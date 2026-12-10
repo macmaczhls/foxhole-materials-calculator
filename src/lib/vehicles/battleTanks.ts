@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum BattleTanks {
   FloodMkI = "Flood Mk. I",
@@ -34,7 +35,8 @@ const floodMkIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 60 },
       { stuff: Materials.AssemblyMaterialsV, count: 35 },
     ],
-    [{ stuff: BattleTanks.FloodMkI, count: 1 }]
+    [{ stuff: BattleTanks.FloodMkI, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -48,7 +50,8 @@ const floodJuggernautMkVIIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 30 },
       { stuff: Materials.AssemblyMaterialsV, count: 45 },
     ],
-    [{ stuff: BattleTanks.FloodJuggernautMkVII, count: 1 }]
+    [{ stuff: BattleTanks.FloodJuggernautMkVII, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -62,7 +65,8 @@ const floodMkIXStainRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 40 },
       { stuff: Materials.AssemblyMaterialsV, count: 85 },
     ],
-    [{ stuff: BattleTanks.FloodMkIXStain, count: 1 }]
+    [{ stuff: BattleTanks.FloodMkIXStain, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -76,7 +80,8 @@ const lance25HastaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 45 },
       { stuff: Materials.AssemblyMaterialsV, count: 65 },
     ],
-    [{ stuff: BattleTanks.Lance25Hasta, count: 1 }]
+    [{ stuff: BattleTanks.Lance25Hasta, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -90,7 +95,8 @@ const lance36Recipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 60 },
       { stuff: Materials.AssemblyMaterialsV, count: 35 },
     ],
-    [{ stuff: BattleTanks.Lance36, count: 1 }]
+    [{ stuff: BattleTanks.Lance36, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -104,7 +110,8 @@ const lance46SarissaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 40 },
       { stuff: Materials.AssemblyMaterialsV, count: 85 },
     ],
-    [{ stuff: BattleTanks.Lance46Sarissa, count: 1 }]
+    [{ stuff: BattleTanks.Lance46Sarissa, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -119,9 +126,7 @@ export const battleTankRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const battleTanksWikiTypes = [
-  "Battle Tank",
-] as const;
+export const battleTanksWikiTypes = ["Battle Tank"] as const;
 
 export const battleTanksPack: VehicleCategoryPack = {
   id: "battleTanks",
@@ -130,4 +135,3 @@ export const battleTanksPack: VehicleCategoryPack = {
   recipes: battleTankRecipes,
   wikiTypes: battleTanksWikiTypes,
 };
-

@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum SmallTrains {
   BMSLinerunner = "BMS Linerunner",
@@ -29,7 +30,8 @@ const bmsLinerunnerRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 15 },
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
-    [{ stuff: SmallTrains.BMSLinerunner, count: 1 }]
+    [{ stuff: SmallTrains.BMSLinerunner, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -42,7 +44,8 @@ const bmsMineseeker: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 10 },
       { stuff: Materials.AssemblyMaterialsII, count: 20 },
     ],
-    [{ stuff: SmallTrains.BMSMineseeker, count: 1 }]
+    [{ stuff: SmallTrains.BMSMineseeker, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -55,7 +58,8 @@ const bmsRailtruckRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 15 },
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
-    [{ stuff: SmallTrains.BMSRailtruck, count: 1 }]
+    [{ stuff: SmallTrains.BMSRailtruck, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -68,7 +72,8 @@ const bmsTinderboxRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 5 },
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
     ],
-    [{ stuff: SmallTrains.BMSTinderbox, count: 1 }]
+    [{ stuff: SmallTrains.BMSTinderbox, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -81,7 +86,8 @@ const bmsStowheel: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 5 },
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
     ],
-    [{ stuff: SmallTrains.BMSStowheel, count: 1 }]
+    [{ stuff: SmallTrains.BMSStowheel, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -109,4 +115,3 @@ export const smallTrainsPack: VehicleCategoryPack = {
   recipes: smallTrainRecipes,
   wikiTypes: smallTrainsWikiTypes,
 };
-

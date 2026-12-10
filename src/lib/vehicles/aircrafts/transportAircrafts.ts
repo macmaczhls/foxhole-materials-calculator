@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum TransportAircrafts {
   RinnspeirMkIZealot = "Rinnspeir Mk. I Zealot",
@@ -9,12 +10,11 @@ export enum TransportAircrafts {
 }
 
 /** Icon map entries for aircrafts/transportAircrafts vehicles. */
-export const transportAircraftsIcons: ReadonlyArray<
-  readonly [string, string]
-> = [
-  [TransportAircrafts.RinnspeirMkIZealot, "AircraftParatrooperWIcon"],
-  [TransportAircrafts.V5bPegasus, "AircraftParatrooperCIcon"],
-];
+export const transportAircraftsIcons: ReadonlyArray<readonly [string, string]> =
+  [
+    [TransportAircrafts.RinnspeirMkIZealot, "AircraftParatrooperWIcon"],
+    [TransportAircrafts.V5bPegasus, "AircraftParatrooperCIcon"],
+  ];
 
 // ===== TRANSPORT AIRCRAFT =====
 
@@ -35,7 +35,8 @@ const rinnspeirMkIZealotRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 6 },
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
-    [{ stuff: TransportAircrafts.RinnspeirMkIZealot, count: 1 }]
+    [{ stuff: TransportAircrafts.RinnspeirMkIZealot, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -56,7 +57,8 @@ const v5bPegasusRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 6 },
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
-    [{ stuff: TransportAircrafts.V5bPegasus, count: 1 }]
+    [{ stuff: TransportAircrafts.V5bPegasus, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -75,4 +77,3 @@ export const transportAircraftsPack: VehicleCategoryPack = {
   recipes: transportAircraftRecipes,
   wikiTypes: transportAircraftsWikiTypes,
 };
-

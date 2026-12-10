@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum FlatbedCars {
   BMSLongrider = "BMS Longrider",
@@ -31,7 +32,8 @@ const bmsLongriderRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
       { stuff: Materials.AssemblyMaterialsIII, count: 10 },
     ],
-    [{ stuff: FlatbedCars.BMSLongrider, count: 1 }]
+    [{ stuff: FlatbedCars.BMSLongrider, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -44,7 +46,8 @@ const bmsRockholdRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
-    [{ stuff: FlatbedCars.BMSRockhold, count: 1 }]
+    [{ stuff: FlatbedCars.BMSRockhold, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -57,7 +60,8 @@ const bmsRoadhouseRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
-    [{ stuff: FlatbedCars.BMSRoadhouse, count: 1 }]
+    [{ stuff: FlatbedCars.BMSRoadhouse, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -70,7 +74,8 @@ const bmsBlackBoltRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 60 },
       { stuff: Materials.AssemblyMaterialsIV, count: 50 },
     ],
-    [{ stuff: FlatbedCars.BMSBlackBolt, count: 1 }]
+    [{ stuff: FlatbedCars.BMSBlackBolt, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -85,7 +90,8 @@ const bmsBloodtenderRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 40 },
       { stuff: Materials.RareAlloys, count: 2 },
     ],
-    [{ stuff: FlatbedCars.BMSBloodtender, count: 1 }]
+    [{ stuff: FlatbedCars.BMSBloodtender, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -101,7 +107,8 @@ const tempestCannonRA2Recipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 35 },
       { stuff: Materials.ThermalShielding, count: 45 },
     ],
-    [{ stuff: FlatbedCars.TempestCannonRA2, count: 1 }]
+    [{ stuff: FlatbedCars.TempestCannonRA2, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -131,4 +138,3 @@ export const flatbedCarsPack: VehicleCategoryPack = {
   recipes: flatbedCarRecipes,
   wikiTypes: flatbedCarsWikiTypes,
 };
-

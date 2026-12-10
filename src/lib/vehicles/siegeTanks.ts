@@ -3,6 +3,7 @@ import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
 import { LightTanks } from "./lightTanks";
+import { ProductionSites } from "../productionSites";
 
 export enum SiegeTanks {
   HC7Ballista = 'HC-7 "Ballista"',
@@ -24,7 +25,8 @@ const hc7BallistaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
       { stuff: LightTanks.HC2Scorpion, count: 1 },
     ],
-    [{ stuff: SiegeTanks.HC7Ballista, count: 1 }]
+    [{ stuff: SiegeTanks.HC7Ballista, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -34,9 +36,7 @@ export const siegeTankRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const siegeTanksWikiTypes = [
-  "Siege Tank",
-] as const;
+export const siegeTanksWikiTypes = ["Siege Tank"] as const;
 
 export const siegeTanksPack: VehicleCategoryPack = {
   id: "siegeTanks",
@@ -45,4 +45,3 @@ export const siegeTanksPack: VehicleCategoryPack = {
   recipes: siegeTankRecipes,
   wikiTypes: siegeTanksWikiTypes,
 };
-

@@ -55,12 +55,7 @@ export {
   fieldWeaponRecipes,
   fieldWeaponsPack,
 } from "./fieldWeapons";
-export {
-  Tanks,
-  tanksIcons,
-  tankRecipes,
-  tanksPack,
-} from "./tanks";
+export { Tanks, tanksIcons, tankRecipes, tanksPack } from "./tanks";
 export {
   LightTanks,
   lightTanksIcons,

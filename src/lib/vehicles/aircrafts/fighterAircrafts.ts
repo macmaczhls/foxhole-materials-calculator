@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum FighterAircrafts {
   LuminaryMkIIHarbinger = "Luminary Mk. II Harbinger",
@@ -33,7 +34,8 @@ const luminaryMkIIHarbingerRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 50 },
       { stuff: Materials.RareAlloys, count: 2 },
     ],
-    [{ stuff: FighterAircrafts.LuminaryMkIIHarbinger, count: 1 }]
+    [{ stuff: FighterAircrafts.LuminaryMkIIHarbinger, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -52,7 +54,8 @@ const daimonAK5HarpyRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 50 },
       { stuff: Materials.RareAlloys, count: 2 },
     ],
-    [{ stuff: FighterAircrafts.DaimonAK5Harpy, count: 1 }]
+    [{ stuff: FighterAircrafts.DaimonAK5Harpy, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -71,7 +74,8 @@ const toxot902BlindSilverRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 50 },
       { stuff: Materials.RareAlloys, count: 2 },
     ],
-    [{ stuff: FighterAircrafts.Toxot902BlindSilver, count: 1 }]
+    [{ stuff: FighterAircrafts.Toxot902BlindSilver, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -82,9 +86,7 @@ export const fighterAircraftRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const fighterAircraftsWikiTypes = [
-  "Fighter Aircraft",
-] as const;
+export const fighterAircraftsWikiTypes = ["Fighter Aircraft"] as const;
 
 export const fighterAircraftsPack: VehicleCategoryPack = {
   id: "aircrafts/fighterAircrafts",
@@ -93,4 +95,3 @@ export const fighterAircraftsPack: VehicleCategoryPack = {
   recipes: fighterAircraftRecipes,
   wikiTypes: fighterAircraftsWikiTypes,
 };
-

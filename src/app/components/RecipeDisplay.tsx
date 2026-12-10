@@ -31,6 +31,11 @@ export function RecipeDisplay({ recipe }: RecipeDisplayProps) {
           <StuffIcon key={e.stuff} stuffName={e.stuff} count={e.count} />
         ))}
       </div>
+      {recipe.productionSite ? (
+        <span className="ml-2 text-xs text-muted-400">
+          at {recipe.productionSite}
+        </span>
+      ) : null}
     </div>
   );
 }

@@ -46,7 +46,7 @@ export function RecipesSelector({
               >
                 <span className="invisible size-2 rounded-full bg-white group-data-[checked]:visible" />
               </Radio>
-              <Label className="data-[disabled]:opacity-50 flex flex-row space-x-1 items-center">
+              <Label className="data-[disabled]:opacity-50 flex flex-row flex-wrap gap-x-1 gap-y-0.5 items-center">
                 <div className="flex flex-row space-x-1">
                   {recipe.required.map((e) => (
                     <StuffIcon
@@ -66,6 +66,11 @@ export function RecipesSelector({
                     />
                   ))}
                 </div>
+                {recipe.productionSite ? (
+                  <span className="ml-2 text-xs text-muted-400">
+                    at {recipe.productionSite}
+                  </span>
+                ) : null}
               </Label>
             </Field>
           ))}
