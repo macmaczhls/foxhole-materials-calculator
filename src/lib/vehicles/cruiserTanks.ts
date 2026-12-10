@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum CruiserTanks {
   GallagherBrigandMkI = "Gallagher Brigand Mk. I",
@@ -26,25 +27,25 @@ const gallagherBrigandMkIRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 150 }],
     [{ stuff: CruiserTanks.GallagherBrigandMkI, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 1080 x Refined Materials → 3 crates of 3 x Gallagher Brigand Mk. I (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1080 }],
     [{ stuff: CruiserTanks.GallagherBrigandMkI, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1350 x Refined Materials → 4 crates of 3 x Gallagher Brigand Mk. I (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1350 }],
     [{ stuff: CruiserTanks.GallagherBrigandMkI, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1575 x Refined Materials → 5 crates of 3 x Gallagher Brigand Mk. I (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1575 }],
     [{ stuff: CruiserTanks.GallagherBrigandMkI, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -59,7 +60,7 @@ const gallagherHighwaymanMkIIIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
     [{ stuff: CruiserTanks.GallagherHighwaymanMkIII, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -75,7 +76,7 @@ const gallagherThornfallMkVIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 15 },
     ],
     [{ stuff: CruiserTanks.GallagherThornfallMkVI, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -90,7 +91,7 @@ const gallagherOutlawMkIIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 10 },
     ],
     [{ stuff: CruiserTanks.GallagherOutlawMkII, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 

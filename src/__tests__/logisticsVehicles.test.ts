@@ -5,11 +5,21 @@ import { Materials, RecipeTree, IRecipe, Vehicles } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
 import { logisticsVehicleRecipes } from "../lib/vehicles/logisticsVehicles";
+import { ProductionSites } from "../lib/productionSites";
 
 describe("Logistics Vehicles - Trucks", () => {
   describe("Recipe availability", () => {
     test("all trucks have recipes defined", () => {
-      const trucks = [Vehicles.R1Hauler, Vehicles.R5AtlasHauler, Vehicles.DunneTransport, Vehicles.DunneLeatherback2a, Vehicles.DunneLoadlugger3c, Vehicles.DunneLandrunner12c, Vehicles.R5bSisyphusHauler, Vehicles.R9SpeartipEscort];
+      const trucks = [
+        Vehicles.R1Hauler,
+        Vehicles.R5AtlasHauler,
+        Vehicles.DunneTransport,
+        Vehicles.DunneLeatherback2a,
+        Vehicles.DunneLoadlugger3c,
+        Vehicles.DunneLandrunner12c,
+        Vehicles.R5bSisyphusHauler,
+        Vehicles.R9SpeartipEscort,
+      ];
 
       trucks.forEach((vehicle) => {
         expect(RecipiesByStuff.has(vehicle)).toBe(true);
@@ -20,7 +30,16 @@ describe("Logistics Vehicles - Trucks", () => {
     });
 
     test("all truck recipes have valid requirements", () => {
-      const trucks = [Vehicles.R1Hauler, Vehicles.R5AtlasHauler, Vehicles.DunneTransport, Vehicles.DunneLeatherback2a, Vehicles.DunneLoadlugger3c, Vehicles.DunneLandrunner12c, Vehicles.R5bSisyphusHauler, Vehicles.R9SpeartipEscort];
+      const trucks = [
+        Vehicles.R1Hauler,
+        Vehicles.R5AtlasHauler,
+        Vehicles.DunneTransport,
+        Vehicles.DunneLeatherback2a,
+        Vehicles.DunneLoadlugger3c,
+        Vehicles.DunneLandrunner12c,
+        Vehicles.R5bSisyphusHauler,
+        Vehicles.R9SpeartipEscort,
+      ];
 
       trucks.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;
@@ -36,10 +55,18 @@ describe("Logistics Vehicles - Trucks", () => {
       expect(logisticsVehicleRecipes.has(Vehicles.R1Hauler)).toBe(true);
       expect(logisticsVehicleRecipes.has(Vehicles.R5AtlasHauler)).toBe(true);
       expect(logisticsVehicleRecipes.has(Vehicles.DunneTransport)).toBe(true);
-      expect(logisticsVehicleRecipes.has(Vehicles.DunneLeatherback2a)).toBe(true);
-      expect(logisticsVehicleRecipes.has(Vehicles.DunneLoadlugger3c)).toBe(true);
-      expect(logisticsVehicleRecipes.has(Vehicles.DunneLandrunner12c)).toBe(true);
-      expect(logisticsVehicleRecipes.has(Vehicles.R5bSisyphusHauler)).toBe(true);
+      expect(logisticsVehicleRecipes.has(Vehicles.DunneLeatherback2a)).toBe(
+        true
+      );
+      expect(logisticsVehicleRecipes.has(Vehicles.DunneLoadlugger3c)).toBe(
+        true
+      );
+      expect(logisticsVehicleRecipes.has(Vehicles.DunneLandrunner12c)).toBe(
+        true
+      );
+      expect(logisticsVehicleRecipes.has(Vehicles.R5bSisyphusHauler)).toBe(
+        true
+      );
       expect(logisticsVehicleRecipes.has(Vehicles.R9SpeartipEscort)).toBe(true);
     });
   });
@@ -47,9 +74,13 @@ describe("Logistics Vehicles - Trucks", () => {
   describe("R-1 Hauler (Colonial Truck)", () => {
     test("Garage and Mass Production Factory recipes name production sites", () => {
       const recipes = RecipiesByStuff.get(Vehicles.R1Hauler)!;
-      expect(recipes[0].productionSite).toBe("Garage");
+      expect(recipes[0].productionSite).toBe(ProductionSites.Garage);
       expect(
-        recipes.slice(1).every((r) => r.productionSite === "Mass Production Factory")
+        recipes
+          .slice(1)
+          .every(
+            (r) => r.productionSite === ProductionSites.MassProductionFactory
+          )
       ).toBe(true);
     });
 
@@ -80,7 +111,9 @@ describe("Logistics Vehicles - Trucks", () => {
       expect(r1HaulerRecipes.length).toBe(4);
 
       // Check basic recipe (100 → 1)
-      const basicRecipe = r1HaulerRecipes.find((r) => r.produced[0].count === 1);
+      const basicRecipe = r1HaulerRecipes.find(
+        (r) => r.produced[0].count === 1
+      );
       expect(basicRecipe).toBeDefined();
       expect(basicRecipe!.required[0].stuff).toBe(Materials.BasicMaterials);
       expect(basicRecipe!.required[0].count).toBe(100);
@@ -150,7 +183,9 @@ describe("Logistics Vehicles - Trucks", () => {
       expect(r5AtlasHaulerRecipes.length).toBe(4);
 
       // Check basic recipe (120 → 1)
-      const basicRecipe = r5AtlasHaulerRecipes.find((r) => r.produced[0].count === 1);
+      const basicRecipe = r5AtlasHaulerRecipes.find(
+        (r) => r.produced[0].count === 1
+      );
       expect(basicRecipe).toBeDefined();
       expect(basicRecipe!.required[0].stuff).toBe(Materials.BasicMaterials);
       expect(basicRecipe!.required[0].count).toBe(120);
@@ -162,15 +197,21 @@ describe("Logistics Vehicles - Trucks", () => {
       expect(massProduction.length).toBe(3);
 
       // Verify mass production recipe quantities
-      const recipe9 = r5AtlasHaulerRecipes.find((r) => r.produced[0].count === 9);
+      const recipe9 = r5AtlasHaulerRecipes.find(
+        (r) => r.produced[0].count === 9
+      );
       expect(recipe9).toBeDefined();
       expect(recipe9!.required[0].count).toBe(864);
 
-      const recipe12 = r5AtlasHaulerRecipes.find((r) => r.produced[0].count === 12);
+      const recipe12 = r5AtlasHaulerRecipes.find(
+        (r) => r.produced[0].count === 12
+      );
       expect(recipe12).toBeDefined();
       expect(recipe12!.required[0].count).toBe(1080);
 
-      const recipe15 = r5AtlasHaulerRecipes.find((r) => r.produced[0].count === 15);
+      const recipe15 = r5AtlasHaulerRecipes.find(
+        (r) => r.produced[0].count === 15
+      );
       expect(recipe15).toBeDefined();
       expect(recipe15!.required[0].count).toBe(1260);
     });
@@ -220,7 +261,9 @@ describe("Logistics Vehicles - Trucks", () => {
       expect(loadluggerRecipes.length).toBe(4);
 
       // Check basic recipe (120 → 1)
-      const basicRecipe = loadluggerRecipes.find((r) => r.produced[0].count === 1);
+      const basicRecipe = loadluggerRecipes.find(
+        (r) => r.produced[0].count === 1
+      );
       expect(basicRecipe).toBeDefined();
       expect(basicRecipe!.required[0].stuff).toBe(Materials.BasicMaterials);
       expect(basicRecipe!.required[0].count).toBe(120);
@@ -236,11 +279,15 @@ describe("Logistics Vehicles - Trucks", () => {
       expect(recipe9).toBeDefined();
       expect(recipe9!.required[0].count).toBe(864);
 
-      const recipe12 = loadluggerRecipes.find((r) => r.produced[0].count === 12);
+      const recipe12 = loadluggerRecipes.find(
+        (r) => r.produced[0].count === 12
+      );
       expect(recipe12).toBeDefined();
       expect(recipe12!.required[0].count).toBe(1080);
 
-      const recipe15 = loadluggerRecipes.find((r) => r.produced[0].count === 15);
+      const recipe15 = loadluggerRecipes.find(
+        (r) => r.produced[0].count === 15
+      );
       expect(recipe15).toBeDefined();
       expect(recipe15!.required[0].count).toBe(1260);
     });
@@ -262,7 +309,9 @@ describe("Logistics Vehicles - Trucks", () => {
     });
 
     test("is in the logistics vehicle recipes", () => {
-      expect(logisticsVehicleRecipes.has(Vehicles.DunneLoadlugger3c)).toBe(true);
+      expect(logisticsVehicleRecipes.has(Vehicles.DunneLoadlugger3c)).toBe(
+        true
+      );
     });
   });
 
@@ -392,7 +441,9 @@ describe("Logistics Vehicles - Trucks", () => {
     });
 
     test("is in the logistics vehicle recipes", () => {
-      expect(logisticsVehicleRecipes.has(Vehicles.DunneLeatherback2a)).toBe(true);
+      expect(logisticsVehicleRecipes.has(Vehicles.DunneLeatherback2a)).toBe(
+        true
+      );
     });
   });
 
@@ -444,7 +495,9 @@ describe("Logistics Vehicles - Trucks", () => {
     });
 
     test("is in the logistics vehicle recipes", () => {
-      expect(logisticsVehicleRecipes.has(Vehicles.R5bSisyphusHauler)).toBe(true);
+      expect(logisticsVehicleRecipes.has(Vehicles.R5bSisyphusHauler)).toBe(
+        true
+      );
     });
   });
 
@@ -548,7 +601,9 @@ describe("Logistics Vehicles - Trucks", () => {
     });
 
     test("is in the logistics vehicle recipes", () => {
-      expect(logisticsVehicleRecipes.has(Vehicles.DunneLandrunner12c)).toBe(true);
+      expect(logisticsVehicleRecipes.has(Vehicles.DunneLandrunner12c)).toBe(
+        true
+      );
     });
   });
 
@@ -572,7 +627,16 @@ describe("Logistics Vehicles - Trucks", () => {
 
   describe("Recipe calculation integration for trucks", () => {
     test("all trucks can be calculated without errors", () => {
-      const trucks = [Vehicles.R1Hauler, Vehicles.R5AtlasHauler, Vehicles.DunneTransport, Vehicles.DunneLeatherback2a, Vehicles.DunneLoadlugger3c, Vehicles.DunneLandrunner12c, Vehicles.R5bSisyphusHauler, Vehicles.R9SpeartipEscort];
+      const trucks = [
+        Vehicles.R1Hauler,
+        Vehicles.R5AtlasHauler,
+        Vehicles.DunneTransport,
+        Vehicles.DunneLeatherback2a,
+        Vehicles.DunneLoadlugger3c,
+        Vehicles.DunneLandrunner12c,
+        Vehicles.R5bSisyphusHauler,
+        Vehicles.R9SpeartipEscort,
+      ];
 
       trucks.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;
@@ -843,7 +907,9 @@ describe("Logistics Vehicles - Cranes", () => {
     });
 
     test("crane is in the logistics vehicle recipes", () => {
-      expect(logisticsVehicleRecipes.has(Vehicles.BMSClass2MobileAutoCrane)).toBe(true);
+      expect(
+        logisticsVehicleRecipes.has(Vehicles.BMSClass2MobileAutoCrane)
+      ).toBe(true);
     });
   });
 
@@ -975,7 +1041,9 @@ describe("Logistics Vehicles - Flatbed Trucks", () => {
     });
 
     test("flatbed truck is in the logistics vehicle recipes", () => {
-      expect(logisticsVehicleRecipes.has(Vehicles.BMSPackmuleFlatbed)).toBe(true);
+      expect(logisticsVehicleRecipes.has(Vehicles.BMSPackmuleFlatbed)).toBe(
+        true
+      );
     });
   });
 
@@ -1101,8 +1169,12 @@ describe("Logistics Vehicles - Fire Engines", () => {
     });
 
     test("fire engines are in the logistics vehicle recipes", () => {
-      expect(logisticsVehicleRecipes.has(Vehicles.DunneDousingEngine3r)).toBe(true);
-      expect(logisticsVehicleRecipes.has(Vehicles.R12bSalvaFlameTruck)).toBe(true);
+      expect(logisticsVehicleRecipes.has(Vehicles.DunneDousingEngine3r)).toBe(
+        true
+      );
+      expect(logisticsVehicleRecipes.has(Vehicles.R12bSalvaFlameTruck)).toBe(
+        true
+      );
     });
   });
 
@@ -1111,7 +1183,9 @@ describe("Logistics Vehicles - Fire Engines", () => {
     let dousingEngineRecipeTree: RecipeTree;
 
     beforeEach(() => {
-      dousingEngineRecipes = RecipiesByStuff.get(Vehicles.DunneDousingEngine3r)!;
+      dousingEngineRecipes = RecipiesByStuff.get(
+        Vehicles.DunneDousingEngine3r
+      )!;
       dousingEngineRecipeTree = {
         stuff: Vehicles.DunneDousingEngine3r,
         selectedRecipe: dousingEngineRecipes[0],
@@ -1244,7 +1318,9 @@ describe("Logistics Vehicles - Ambulances", () => {
     });
 
     test("ambulance is in the logistics vehicle recipes", () => {
-      expect(logisticsVehicleRecipes.has(Vehicles.R12SalusAmbulance)).toBe(true);
+      expect(logisticsVehicleRecipes.has(Vehicles.R12SalusAmbulance)).toBe(
+        true
+      );
     });
   });
 
@@ -1276,7 +1352,9 @@ describe("Logistics Vehicles - Ambulances", () => {
       expect(ambulanceRecipes.length).toBe(4);
 
       // Check basic recipe (150 → 1)
-      const basicRecipe = ambulanceRecipes.find((r) => r.produced[0].count === 1);
+      const basicRecipe = ambulanceRecipes.find(
+        (r) => r.produced[0].count === 1
+      );
       expect(basicRecipe).toBeDefined();
       expect(basicRecipe!.required[0].stuff).toBe(Materials.BasicMaterials);
       expect(basicRecipe!.required[0].count).toBe(150);
@@ -1340,10 +1418,7 @@ describe("Logistics Vehicles - Ambulances", () => {
 describe("Logistics Vehicles - Transport Buses", () => {
   describe("Recipe availability", () => {
     test("all transport buses have recipes defined", () => {
-      const transportBuses = [
-        Vehicles.DunneCaravaner2f,
-        Vehicles.R15Chariot,
-      ];
+      const transportBuses = [Vehicles.DunneCaravaner2f, Vehicles.R15Chariot];
 
       transportBuses.forEach((vehicle) => {
         expect(RecipiesByStuff.has(vehicle)).toBe(true);
@@ -1354,10 +1429,7 @@ describe("Logistics Vehicles - Transport Buses", () => {
     });
 
     test("all transport bus recipes have valid requirements", () => {
-      const transportBuses = [
-        Vehicles.DunneCaravaner2f,
-        Vehicles.R15Chariot,
-      ];
+      const transportBuses = [Vehicles.DunneCaravaner2f, Vehicles.R15Chariot];
 
       transportBuses.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;
@@ -1409,9 +1481,7 @@ describe("Logistics Vehicles - Transport Buses", () => {
       expect(basicRecipe!.required[0].count).toBe(100);
 
       // Check mass production recipes exist
-      const massProduction = busRecipes.filter(
-        (r) => r.produced[0].count > 1
-      );
+      const massProduction = busRecipes.filter((r) => r.produced[0].count > 1);
       expect(massProduction.length).toBe(3);
 
       // Verify mass production recipe quantities
@@ -1517,10 +1587,7 @@ describe("Logistics Vehicles - Transport Buses", () => {
 
   describe("Recipe calculation integration", () => {
     test("all transport buses can be calculated without errors", () => {
-      const transportBuses = [
-        Vehicles.DunneCaravaner2f,
-        Vehicles.R15Chariot,
-      ];
+      const transportBuses = [Vehicles.DunneCaravaner2f, Vehicles.R15Chariot];
 
       transportBuses.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;
@@ -1668,7 +1735,9 @@ describe("Logistics Vehicles - Rocket Artillery Trucks", () => {
     });
 
     test("R-17 Retiarius Skirmisher is in the logistics vehicle recipes", () => {
-      expect(logisticsVehicleRecipes.has(Vehicles.R17RetiariusSkirmisher)).toBe(true);
+      expect(logisticsVehicleRecipes.has(Vehicles.R17RetiariusSkirmisher)).toBe(
+        true
+      );
     });
   });
 

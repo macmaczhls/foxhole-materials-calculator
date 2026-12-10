@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum SmallTrains {
   BMSLinerunner = "BMS Linerunner",
@@ -30,7 +31,7 @@ const bmsLinerunnerRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
     [{ stuff: SmallTrains.BMSLinerunner, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -44,7 +45,7 @@ const bmsMineseeker: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 20 },
     ],
     [{ stuff: SmallTrains.BMSMineseeker, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -58,7 +59,7 @@ const bmsRailtruckRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
     [{ stuff: SmallTrains.BMSRailtruck, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -72,7 +73,7 @@ const bmsTinderboxRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
     ],
     [{ stuff: SmallTrains.BMSTinderbox, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -86,7 +87,7 @@ const bmsStowheel: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
     ],
     [{ stuff: SmallTrains.BMSStowheel, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 

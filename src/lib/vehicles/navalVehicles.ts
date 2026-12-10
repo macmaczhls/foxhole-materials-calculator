@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum NavalVehicles {
   BMSLonghook = "BMS - Longhook",
@@ -81,7 +82,7 @@ const navalHullSegmentsRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 4 },
     ],
     [{ stuff: Materials.NavalHullSegments, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -94,7 +95,7 @@ const navalShellPlatingRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 1 },
     ],
     [{ stuff: Materials.NavalShellPlating, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -107,7 +108,7 @@ const navalTurbineComponentsRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 20 },
     ],
     [{ stuff: Materials.NavalTurbineComponents, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -122,7 +123,7 @@ const bmsLonghookRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.BMSLonghook, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -132,25 +133,25 @@ const bmsAquatipperRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 150 }],
     [{ stuff: NavalVehicles.BMSAquatipper, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 1080 x Basic Materials → 3 crates of 3 x BMS - Aquatipper (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1080 }],
     [{ stuff: NavalVehicles.BMSAquatipper, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1350 x Basic Materials → 4 crates of 3 x BMS - Aquatipper (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1350 }],
     [{ stuff: NavalVehicles.BMSAquatipper, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1575 x Basic Materials → 5 crates of 3 x BMS - Aquatipper (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1575 }],
     [{ stuff: NavalVehicles.BMSAquatipper, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -160,25 +161,25 @@ const bmsIronshipRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 500 }],
     [{ stuff: NavalVehicles.BMSIronship, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 3600 x Basic Materials → 3 crates of 3 x BMS - Ironship (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 3600 }],
     [{ stuff: NavalVehicles.BMSIronship, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 4500 x Basic Materials → 4 crates of 3 x BMS - Ironship (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 4500 }],
     [{ stuff: NavalVehicles.BMSIronship, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 5250 x Basic Materials → 5 crates of 3 x BMS - Ironship (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 5250 }],
     [{ stuff: NavalVehicles.BMSIronship, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -206,25 +207,25 @@ const ronanGunship74b1Recipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 140 }],
     [{ stuff: NavalVehicles.RonanGunship74b1, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 1008 x Refined Materials → 3 crates of 3 x 74b-1 Ronan Gunship (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1008 }],
     [{ stuff: NavalVehicles.RonanGunship74b1, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1260 x Refined Materials → 4 crates of 3 x 74b-1 Ronan Gunship (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1260 }],
     [{ stuff: NavalVehicles.RonanGunship74b1, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1470 x Refined Materials → 5 crates of 3 x 74b-1 Ronan Gunship (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1470 }],
     [{ stuff: NavalVehicles.RonanGunship74b1, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -234,25 +235,25 @@ const typeCCharonRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 140 }],
     [{ stuff: NavalVehicles.TypeCCharon, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 1008 x Refined Materials → 3 crates of 3 x Type C - "Charon" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1008 }],
     [{ stuff: NavalVehicles.TypeCCharon, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1260 x Refined Materials → 4 crates of 3 x Type C - "Charon" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1260 }],
     [{ stuff: NavalVehicles.TypeCCharon, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1470 x Refined Materials → 5 crates of 3 x Type C - "Charon" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1470 }],
     [{ stuff: NavalVehicles.TypeCCharon, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -262,7 +263,7 @@ const bmsWhiteWhaleRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 100 }],
     [{ stuff: NavalVehicles.BMSWhiteWhale, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
 ];
 
@@ -272,25 +273,25 @@ const dasKrokodilByVACRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 100 }],
     [{ stuff: NavalVehicles.DasKrokodilByVAC, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 720 x Basic Materials → 3 crates of 3 x Das Krokodil by VAC (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 720 }],
     [{ stuff: NavalVehicles.DasKrokodilByVAC, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Basic Materials → 4 crates of 3 x Das Krokodil by VAC (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 900 }],
     [{ stuff: NavalVehicles.DasKrokodilByVAC, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Basic Materials → 5 crates of 3 x Das Krokodil by VAC (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1050 }],
     [{ stuff: NavalVehicles.DasKrokodilByVAC, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -300,25 +301,25 @@ const bellweatherByVACRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 150 }],
     [{ stuff: NavalVehicles.BellweatherByVAC, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 1080 x Basic Materials → 3 crates of 3 x Bellweather by VAC (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1080 }],
     [{ stuff: NavalVehicles.BellweatherByVAC, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1350 x Basic Materials → 4 crates of 3 x Bellweather by VAC (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1350 }],
     [{ stuff: NavalVehicles.BellweatherByVAC, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1575 x Basic Materials → 5 crates of 3 x Bellweather by VAC (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1575 }],
     [{ stuff: NavalVehicles.BellweatherByVAC, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -332,7 +333,7 @@ const titanRecipes: IRecipe[] = [
       { stuff: Materials.NavalTurbineComponents, count: 4 },
     ],
     [{ stuff: NavalVehicles.Titan, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -342,25 +343,25 @@ const typeBLucianRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 100 }],
     [{ stuff: NavalVehicles.TypeBLucian, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 720 x Refined Materials → 3 crates of 3 x Type B - "Lucian" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 720 }],
     [{ stuff: NavalVehicles.TypeBLucian, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Refined Materials → 4 crates of 3 x Type B - "Lucian" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 900 }],
     [{ stuff: NavalVehicles.TypeBLucian, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Refined Materials → 5 crates of 3 x Type B - "Lucian" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1050 }],
     [{ stuff: NavalVehicles.TypeBLucian, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -374,7 +375,7 @@ const callahanRecipes: IRecipe[] = [
       { stuff: Materials.NavalTurbineComponents, count: 4 },
     ],
     [{ stuff: NavalVehicles.Callahan, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -386,25 +387,25 @@ const striderRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 500 }],
     [{ stuff: NavalVehicles.Strider, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 3600 x Basic Materials → 3 crates of 3 x Strider (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 3600 }],
     [{ stuff: NavalVehicles.Strider, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 4500 x Basic Materials → 4 crates of 3 x Strider (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 4500 }],
     [{ stuff: NavalVehicles.Strider, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 5250 x Basic Materials → 5 crates of 3 x Strider (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 5250 }],
     [{ stuff: NavalVehicles.Strider, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -414,25 +415,25 @@ const k81eSombreRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 200 }],
     [{ stuff: NavalVehicles.K81eSombre, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 1440 x Basic Materials → 3 crates of 3 x K-81e "Sombre" (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1440 }],
     [{ stuff: NavalVehicles.K81eSombre, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1800 x Basic Materials → 4 crates of 3 x K-81e "Sombre" (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1800 }],
     [{ stuff: NavalVehicles.K81eSombre, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 2100 x Basic Materials → 5 crates of 3 x K-81e "Sombre" (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 2100 }],
     [{ stuff: NavalVehicles.K81eSombre, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -442,25 +443,25 @@ const ronanFathomer68A4Recipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 250 }],
     [{ stuff: NavalVehicles.RonanFathomer68A4, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 1800 x Basic Materials → 3 crates of 3 x 68A-4 Ronan Fathomer (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1800 }],
     [{ stuff: NavalVehicles.RonanFathomer68A4, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 2250 x Basic Materials → 4 crates of 3 x 68A-4 Ronan Fathomer (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 2250 }],
     [{ stuff: NavalVehicles.RonanFathomer68A4, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 2625 x Basic Materials → 5 crates of 3 x 68A-4 Ronan Fathomer (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 2625 }],
     [{ stuff: NavalVehicles.RonanFathomer68A4, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -470,25 +471,25 @@ const rinnspeirOrnitierRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 450 }],
     [{ stuff: NavalVehicles.RinnspeirOrnitierClassGunship, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 3240 x Basic Materials → 3 crates of 3 x Rinnspeir Ornitier-Class Gunship (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 3240 }],
     [{ stuff: NavalVehicles.RinnspeirOrnitierClassGunship, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 4050 x Basic Materials → 4 crates of 3 x Rinnspeir Ornitier-Class Gunship (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 4050 }],
     [{ stuff: NavalVehicles.RinnspeirOrnitierClassGunship, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 4725 x Basic Materials → 5 crates of 3 x Rinnspeir Ornitier-Class Gunship (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 4725 }],
     [{ stuff: NavalVehicles.RinnspeirOrnitierClassGunship, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -507,25 +508,25 @@ const ronanBlackguard81ffRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 100 }],
     [{ stuff: NavalVehicles.RonanBlackguard81ff, count: 1 }],
-    { productionSite: "Shipyard" }
+    { productionSite: ProductionSites.Shipyard }
   ),
   // Mass Production Factory: 720 x Refined Materials → 3 crates of 3 x 81f-f Ronan Blackguard (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 720 }],
     [{ stuff: NavalVehicles.RonanBlackguard81ff, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Refined Materials → 4 crates of 3 x 81f-f Ronan Blackguard (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 900 }],
     [{ stuff: NavalVehicles.RonanBlackguard81ff, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Refined Materials → 5 crates of 3 x 81f-f Ronan Blackguard (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1050 }],
     [{ stuff: NavalVehicles.RonanBlackguard81ff, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -538,7 +539,7 @@ const blacksteeleRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 12 },
     ],
     [{ stuff: NavalVehicles.Blacksteele, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -551,7 +552,7 @@ const bmsBowheadRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.BMSBowhead, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -564,7 +565,7 @@ const bmsBluefinRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 25 },
     ],
     [{ stuff: NavalVehicles.BMSBluefin, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -577,7 +578,7 @@ const nakkiRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.Nakki, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -590,7 +591,7 @@ const tummlerByVACRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.TummlerByVAC, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -603,7 +604,7 @@ const conquerorRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 12 },
     ],
     [{ stuff: NavalVehicles.Conqueror, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -616,7 +617,7 @@ const acbTridentRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.ACbTrident, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -629,7 +630,7 @@ const mercyRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 20 },
     ],
     [{ stuff: NavalVehicles.Mercy, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 
@@ -642,7 +643,7 @@ const poseidonRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 20 },
     ],
     [{ stuff: NavalVehicles.Poseidon, count: 1 }],
-    { productionSite: "Dry Dock" }
+    { productionSite: ProductionSites.DryDock }
   ),
 ];
 

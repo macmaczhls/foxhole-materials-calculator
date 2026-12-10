@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum TransportAircrafts {
   RinnspeirMkIZealot = "Rinnspeir Mk. I Zealot",
@@ -35,7 +36,7 @@ const rinnspeirMkIZealotRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
     [{ stuff: TransportAircrafts.RinnspeirMkIZealot, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -57,7 +58,7 @@ const v5bPegasusRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
     [{ stuff: TransportAircrafts.V5bPegasus, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 

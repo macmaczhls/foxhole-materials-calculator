@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum AmphibiousScoutAircrafts {
   LuminaryMkIVHerald = "Luminary Mk. IV Herald",
@@ -24,7 +25,7 @@ const luminaryMkIVHeraldRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 80 }],
     [{ stuff: AmphibiousScoutAircrafts.LuminaryMkIVHerald, count: 1 }],
-    { productionSite: "Aircraft Hangar" }
+    { productionSite: ProductionSites.AircraftHangar }
   ),
 ];
 
@@ -34,7 +35,7 @@ const a51VentiDaedalusRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 80 }],
     [{ stuff: AmphibiousScoutAircrafts.A51VentiDaedalus, count: 1 }],
-    { productionSite: "Aircraft Hangar" }
+    { productionSite: ProductionSites.AircraftHangar }
   ),
 ];
 

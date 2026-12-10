@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum BattleTanks {
   FloodMkI = "Flood Mk. I",
@@ -35,7 +36,7 @@ const floodMkIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 35 },
     ],
     [{ stuff: BattleTanks.FloodMkI, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -50,7 +51,7 @@ const floodJuggernautMkVIIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 45 },
     ],
     [{ stuff: BattleTanks.FloodJuggernautMkVII, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -65,7 +66,7 @@ const floodMkIXStainRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 85 },
     ],
     [{ stuff: BattleTanks.FloodMkIXStain, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -80,7 +81,7 @@ const lance25HastaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 65 },
     ],
     [{ stuff: BattleTanks.Lance25Hasta, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -95,7 +96,7 @@ const lance36Recipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 35 },
     ],
     [{ stuff: BattleTanks.Lance36, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -110,7 +111,7 @@ const lance46SarissaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 85 },
     ],
     [{ stuff: BattleTanks.Lance46Sarissa, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 

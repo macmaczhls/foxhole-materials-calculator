@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum Motorcycles {
   O3MMCaster = '03MM "Caster"',
@@ -24,25 +25,25 @@ const o3mmCasterRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 85 }],
     [{ stuff: Motorcycles.O3MMCaster, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 611 x Basic Materials → 3 crates of 3 x 03MM "Caster" (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 611 }],
     [{ stuff: Motorcycles.O3MMCaster, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 764 x Basic Materials → 4 crates of 3 x 03MM "Caster" (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 764 }],
     [{ stuff: Motorcycles.O3MMCaster, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 891 x Basic Materials → 5 crates of 3 x 03MM "Caster" (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 891 }],
     [{ stuff: Motorcycles.O3MMCaster, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -55,7 +56,7 @@ const o0msStingerRecipes: IRecipe[] = [
       { stuff: Motorcycles.O3MMCaster, count: 1 },
     ],
     [{ stuff: Motorcycles.O0MSStinger, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -65,25 +66,25 @@ const kivelaPowerWheel801Recipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 85 }],
     [{ stuff: Motorcycles.KivelaPowerWheel801, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 611 x Basic Materials → 3 crates of 3 x Kivela Power Wheel 80-1 (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 611 }],
     [{ stuff: Motorcycles.KivelaPowerWheel801, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 764 x Basic Materials → 4 crates of 3 x Kivela Power Wheel 80-1 (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 764 }],
     [{ stuff: Motorcycles.KivelaPowerWheel801, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 891 x Basic Materials → 5 crates of 3 x Kivela Power Wheel 80-1 (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 891 }],
     [{ stuff: Motorcycles.KivelaPowerWheel801, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 

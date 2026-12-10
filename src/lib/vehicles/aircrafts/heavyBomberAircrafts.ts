@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum HeavyBomberAircrafts {
   TulkaP4Welkinrive = "Tulka P4 Welkinrive",
@@ -38,7 +39,7 @@ const tulkaP4WelkinriveRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
     [{ stuff: HeavyBomberAircrafts.TulkaP4Welkinrive, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -62,7 +63,7 @@ const v1TzykaliaRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
     [{ stuff: HeavyBomberAircrafts.V1Tzykalia, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 

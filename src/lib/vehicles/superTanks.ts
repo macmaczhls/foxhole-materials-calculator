@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum SuperTanks {
   CullenPredatorMkIII = "Cullen Predator Mk. III",
@@ -28,7 +29,7 @@ const cullenPredatorMkIIIRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 3 },
     ],
     [{ stuff: SuperTanks.CullenPredatorMkIII, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -44,7 +45,7 @@ const o75bAresRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 3 },
     ],
     [{ stuff: SuperTanks.O75bAres, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 

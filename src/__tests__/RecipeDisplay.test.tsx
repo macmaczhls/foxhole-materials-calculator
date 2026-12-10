@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { RecipeDisplay } from "../app/components/RecipeDisplay";
 import { Materials, RawResources, type IRecipe } from "../lib/models";
+import { ProductionSites } from "../lib/productionSites";
 
 jest.mock("next/image", () => ({
   __esModule: true,
@@ -44,7 +45,7 @@ describe("RecipeDisplay", () => {
       id: 42,
       required: [{ stuff: Materials.BasicMaterials, count: 100 }],
       produced: [{ stuff: "R-1 Hauler", count: 1 }],
-      productionSite: "Garage",
+      productionSite: ProductionSites.Garage,
     };
 
     render(<RecipeDisplay recipe={recipe} />);

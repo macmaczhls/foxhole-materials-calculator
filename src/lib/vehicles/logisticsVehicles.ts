@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum LogisticsVehicles {
   R1Hauler = "R-1 Hauler",
@@ -61,25 +62,25 @@ const r1HaulerRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 100 }],
     [{ stuff: LogisticsVehicles.R1Hauler, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 720 x Basic Materials → 3 crates of 3 x R-1 Hauler (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 720 }],
     [{ stuff: LogisticsVehicles.R1Hauler, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Basic Materials → 4 crates of 3 x R-1 Hauler (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 900 }],
     [{ stuff: LogisticsVehicles.R1Hauler, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Basic Materials → 5 crates of 3 x R-1 Hauler (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1050 }],
     [{ stuff: LogisticsVehicles.R1Hauler, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -89,25 +90,25 @@ const r5AtlasHaulerRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 120 }],
     [{ stuff: LogisticsVehicles.R5AtlasHauler, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 864 x Basic Materials → 3 crates of 3 x R-5 "Atlas" Hauler (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 864 }],
     [{ stuff: LogisticsVehicles.R5AtlasHauler, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1080 x Basic Materials → 4 crates of 3 x R-5 "Atlas" Hauler (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1080 }],
     [{ stuff: LogisticsVehicles.R5AtlasHauler, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1260 x Basic Materials → 5 crates of 3 x R-5 "Atlas" Hauler (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1260 }],
     [{ stuff: LogisticsVehicles.R5AtlasHauler, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -117,25 +118,25 @@ const dunneTransportRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 100 }],
     [{ stuff: LogisticsVehicles.DunneTransport, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 720 x Basic Materials → 3 crates of 3 x Dunne Transport (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 720 }],
     [{ stuff: LogisticsVehicles.DunneTransport, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Basic Materials → 4 crates of 3 x Dunne Transport (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 900 }],
     [{ stuff: LogisticsVehicles.DunneTransport, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Basic Materials → 5 crates of 3 x Dunne Transport (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1050 }],
     [{ stuff: LogisticsVehicles.DunneTransport, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -148,7 +149,7 @@ const dunneLeatherback2aRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.DunneTransport, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.DunneLeatherback2a, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -158,25 +159,25 @@ const dunneLoadlugger3cRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 120 }],
     [{ stuff: LogisticsVehicles.DunneLoadlugger3c, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 864 x Basic Materials → 3 crates of 3 x Dunne Loadlugger 3c (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 864 }],
     [{ stuff: LogisticsVehicles.DunneLoadlugger3c, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1080 x Basic Materials → 4 crates of 3 x Dunne Loadlugger 3c (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1080 }],
     [{ stuff: LogisticsVehicles.DunneLoadlugger3c, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1260 x Basic Materials → 5 crates of 3 x Dunne Loadlugger 3c (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1260 }],
     [{ stuff: LogisticsVehicles.DunneLoadlugger3c, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -189,7 +190,7 @@ const dunneLandrunner12cRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.DunneTransport, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.DunneLandrunner12c, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -202,7 +203,7 @@ const r5bSisyphusHaulerRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.R1Hauler, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.R5bSisyphusHauler, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -215,7 +216,7 @@ const r9SpeartipEscortRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.R1Hauler, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.R9SpeartipEscort, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -227,25 +228,25 @@ const dunneFuelrunner2dRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 100 }],
     [{ stuff: LogisticsVehicles.DunneFuelrunner2d, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 720 x Basic Materials → 3 crates of 3 x Dunne Fuelrunner 2d (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 720 }],
     [{ stuff: LogisticsVehicles.DunneFuelrunner2d, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Basic Materials → 4 crates of 3 x Dunne Fuelrunner 2d (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 900 }],
     [{ stuff: LogisticsVehicles.DunneFuelrunner2d, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Basic Materials → 5 crates of 3 x Dunne Fuelrunner 2d (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1050 }],
     [{ stuff: LogisticsVehicles.DunneFuelrunner2d, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -255,25 +256,25 @@ const rr3StolonTankerRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 100 }],
     [{ stuff: LogisticsVehicles.RR3StolonTanker, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 720 x Basic Materials → 3 crates of 3 x RR-3 "Stolon" Tanker (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 720 }],
     [{ stuff: LogisticsVehicles.RR3StolonTanker, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Basic Materials → 4 crates of 3 x RR-3 "Stolon" Tanker (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 900 }],
     [{ stuff: LogisticsVehicles.RR3StolonTanker, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Basic Materials → 5 crates of 3 x RR-3 "Stolon" Tanker (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1050 }],
     [{ stuff: LogisticsVehicles.RR3StolonTanker, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -285,25 +286,25 @@ const bmsClass2MobileAutoCraneRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 125 }],
     [{ stuff: LogisticsVehicles.BMSClass2MobileAutoCrane, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 899 x Basic Materials → 3 crates of 3 x BMS - Class 2 Mobile Auto-Crane (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 899 }],
     [{ stuff: LogisticsVehicles.BMSClass2MobileAutoCrane, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1124 x Basic Materials → 4 crates of 3 x BMS - Class 2 Mobile Auto-Crane (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1124 }],
     [{ stuff: LogisticsVehicles.BMSClass2MobileAutoCrane, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1311 x Basic Materials → 5 crates of 3 x BMS - Class 2 Mobile Auto-Crane (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1311 }],
     [{ stuff: LogisticsVehicles.BMSClass2MobileAutoCrane, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -315,7 +316,7 @@ const cnuteCliffwrestRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.ProcessedConstructionMaterials, count: 40 }],
     [{ stuff: LogisticsVehicles.CnuteCliffwrest, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -325,7 +326,7 @@ const auA150TaurineRiggerRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.ProcessedConstructionMaterials, count: 40 }],
     [{ stuff: LogisticsVehicles.AUA150TaurineRigger, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -337,25 +338,25 @@ const bmsPackmuleFlatbedRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 30 }],
     [{ stuff: LogisticsVehicles.BMSPackmuleFlatbed, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 216 x Refined Materials → 3 crates of 3 x BMS - Packmule Flatbed (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 216 }],
     [{ stuff: LogisticsVehicles.BMSPackmuleFlatbed, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 270 x Refined Materials → 4 crates of 3 x BMS - Packmule Flatbed (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 270 }],
     [{ stuff: LogisticsVehicles.BMSPackmuleFlatbed, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 315 x Refined Materials → 5 crates of 3 x BMS - Packmule Flatbed (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 315 }],
     [{ stuff: LogisticsVehicles.BMSPackmuleFlatbed, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -370,7 +371,7 @@ const dunneDousingEngine3rRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
     [{ stuff: LogisticsVehicles.DunneDousingEngine3r, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -380,7 +381,7 @@ const r12bSalvaFlameTruckRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 150 }],
     [{ stuff: LogisticsVehicles.R12bSalvaFlameTruck, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
 ];
 
@@ -392,25 +393,25 @@ const r12SalusAmbulanceRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 150 }],
     [{ stuff: LogisticsVehicles.R12SalusAmbulance, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 1080 x Basic Materials → 3 crates of 3 x R-12 "Salus" Ambulance (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1080 }],
     [{ stuff: LogisticsVehicles.R12SalusAmbulance, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1350 x Basic Materials → 4 crates of 3 x R-12 "Salus" Ambulance (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1350 }],
     [{ stuff: LogisticsVehicles.R12SalusAmbulance, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1575 x Basic Materials → 5 crates of 3 x R-12 "Salus" Ambulance (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1575 }],
     [{ stuff: LogisticsVehicles.R12SalusAmbulance, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -422,25 +423,25 @@ const dunneCaravaner2fRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 100 }],
     [{ stuff: LogisticsVehicles.DunneCaravaner2f, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 720 x Basic Materials → 3 crates of 3 x Dunne Caravaner 2f (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 720 }],
     [{ stuff: LogisticsVehicles.DunneCaravaner2f, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Basic Materials → 4 crates of 3 x Dunne Caravaner 2f (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 900 }],
     [{ stuff: LogisticsVehicles.DunneCaravaner2f, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Basic Materials → 5 crates of 3 x Dunne Caravaner 2f (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1050 }],
     [{ stuff: LogisticsVehicles.DunneCaravaner2f, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -450,25 +451,25 @@ const r15ChariotRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 100 }],
     [{ stuff: LogisticsVehicles.R15Chariot, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 720 x Basic Materials → 3 crates of 3 x R-15 - "Chariot" (9 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 720 }],
     [{ stuff: LogisticsVehicles.R15Chariot, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Basic Materials → 4 crates of 3 x R-15 - "Chariot" (12 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 900 }],
     [{ stuff: LogisticsVehicles.R15Chariot, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Basic Materials → 5 crates of 3 x R-15 - "Chariot" (15 total)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1050 }],
     [{ stuff: LogisticsVehicles.R15Chariot, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -483,7 +484,7 @@ const bmsScrapHaulerRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 25 },
     ],
     [{ stuff: LogisticsVehicles.BMSScrapHauler, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -500,7 +501,7 @@ const r17RetiariusSkirmisherRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.R1Hauler, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.R17RetiariusSkirmisher, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 

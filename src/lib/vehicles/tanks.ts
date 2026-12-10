@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum Tanks {
   KingSpireMkI = "King Spire Mk. I",
@@ -24,25 +25,25 @@ const kingSpireMkIRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 70 }],
     [{ stuff: Tanks.KingSpireMkI, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 504 x Refined Materials → 3 crates of 3 x King Spire Mk. I (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 504 }],
     [{ stuff: Tanks.KingSpireMkI, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 630 x Refined Materials → 4 crates of 3 x King Spire Mk. I (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 630 }],
     [{ stuff: Tanks.KingSpireMkI, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 735 x Refined Materials → 5 crates of 3 x King Spire Mk. I (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 735 }],
     [{ stuff: Tanks.KingSpireMkI, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -58,7 +59,7 @@ const kingJesterMkI1Recipes: IRecipe[] = [
       { stuff: Tanks.KingSpireMkI, count: 1 },
     ],
     [{ stuff: Tanks.KingJesterMkI1, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -72,7 +73,7 @@ const kingGallantMkIIRecipes: IRecipe[] = [
       { stuff: Tanks.KingSpireMkI, count: 1 },
     ],
     [{ stuff: Tanks.KingGallantMkII, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 

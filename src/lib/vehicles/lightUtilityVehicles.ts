@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum LightUtilityVehicles {
   UV05aArgonaut = 'UV-05a "Argonaut"',
@@ -38,25 +39,25 @@ const uv05aArgonautRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 10 }],
     [{ stuff: LightUtilityVehicles.UV05aArgonaut, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 72 x Refined Materials → 3 crates of 3 x UV-05a "Argonaut" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 72 }],
     [{ stuff: LightUtilityVehicles.UV05aArgonaut, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 90 x Refined Materials → 4 crates of 3 x UV-05a "Argonaut" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 90 }],
     [{ stuff: LightUtilityVehicles.UV05aArgonaut, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 105 x Refined Materials → 5 crates of 3 x UV-05a "Argonaut" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 105 }],
     [{ stuff: LightUtilityVehicles.UV05aArgonaut, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -70,7 +71,7 @@ const uv24IcarusRecipes: IRecipe[] = [
       { stuff: LightUtilityVehicles.UV05aArgonaut, count: 1 },
     ],
     [{ stuff: LightUtilityVehicles.UV24Icarus, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -83,7 +84,7 @@ const uv5cOdysseyRecipes: IRecipe[] = [
       { stuff: LightUtilityVehicles.UV05aArgonaut, count: 1 },
     ],
     [{ stuff: LightUtilityVehicles.UV5cOdyssey, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -93,25 +94,25 @@ const drummond100aRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 10 }],
     [{ stuff: LightUtilityVehicles.Drummond100a, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 72 x Refined Materials → 3 crates of 3 x Drummond 100a (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 72 }],
     [{ stuff: LightUtilityVehicles.Drummond100a, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 90 x Refined Materials → 4 crates of 3 x Drummond 100a (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 90 }],
     [{ stuff: LightUtilityVehicles.Drummond100a, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 105 x Refined Materials → 5 crates of 3 x Drummond 100a (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 105 }],
     [{ stuff: LightUtilityVehicles.Drummond100a, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -125,7 +126,7 @@ const drummondLoscann55cRecipes: IRecipe[] = [
       { stuff: LightUtilityVehicles.Drummond100a, count: 1 },
     ],
     [{ stuff: LightUtilityVehicles.DrummondLoscann55c, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -139,7 +140,7 @@ const drummondSpitfire100dRecipes: IRecipe[] = [
       { stuff: LightUtilityVehicles.Drummond100a, count: 1 },
     ],
     [{ stuff: LightUtilityVehicles.DrummondSpitfire100d, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 

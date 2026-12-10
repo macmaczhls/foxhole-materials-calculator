@@ -3,6 +3,7 @@ import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
 import { LightTanks } from "./lightTanks";
+import { ProductionSites } from "../productionSites";
 
 export enum SiegeTanks {
   HC7Ballista = 'HC-7 "Ballista"',
@@ -25,7 +26,7 @@ const hc7BallistaRecipes: IRecipe[] = [
       { stuff: LightTanks.HC2Scorpion, count: 1 },
     ],
     [{ stuff: SiegeTanks.HC7Ballista, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 

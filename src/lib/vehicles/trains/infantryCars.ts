@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../../domain";
 import { createRecipe } from "../../recipes/base";
 import { VehicleCategoryPack } from "../pack";
+import { ProductionSites } from "../../productionSites";
 
 export enum InfantryCars {
   BMSHoldout = "BMS Holdout",
@@ -26,7 +27,7 @@ const bmsHoldoutRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
     [{ stuff: InfantryCars.BMSHoldout, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -40,7 +41,7 @@ const aegisSteelbreakerK5aRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 30 },
     ],
     [{ stuff: InfantryCars.AegisSteelbreakerK5a, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 
@@ -54,7 +55,7 @@ const oBrienWarsmithV215Recipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 30 },
     ],
     [{ stuff: InfantryCars.OBrienWarsmithV215, count: 1 }],
-    { productionSite: "Large Assembly Station" }
+    { productionSite: ProductionSites.LargeAssemblyStation }
   ),
 ];
 

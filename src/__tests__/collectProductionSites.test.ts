@@ -1,6 +1,7 @@
 import { Materials, type IRecipe, type RecipeTree } from "../lib/models";
 import { collectProductionSites } from "../lib/services/collectProductionSites";
 import { createRecipe } from "../lib/recipes/base";
+import { ProductionSites } from "../lib/productionSites";
 
 function tree(
   stuff: string,
@@ -29,17 +30,17 @@ describe("collectProductionSites", () => {
     const garage = createRecipe(
       [{ stuff: Materials.BasicMaterials, count: 100 }],
       [{ stuff: "R-1 Hauler", count: 1 }],
-      { productionSite: "Garage" }
+      { productionSite: ProductionSites.Garage }
     );
     const materialsFactory = createRecipe(
       [{ stuff: "Salvage", count: 10 }],
       [{ stuff: Materials.BasicMaterials, count: 1 }],
-      { productionSite: "Materials Factory" }
+      { productionSite: ProductionSites.MaterialsFactory }
     );
     const mpf = createRecipe(
       [{ stuff: Materials.BasicMaterials, count: 720 }],
       [{ stuff: "R-1 Hauler", count: 9 }],
-      { productionSite: "Mass Production Factory" }
+      { productionSite: ProductionSites.MassProductionFactory }
     );
 
     const nested = tree("R-1 Hauler", garage, [
@@ -50,9 +51,9 @@ describe("collectProductionSites", () => {
     ]);
 
     expect(collectProductionSites([nested, second])).toEqual([
-      "Garage",
-      "Materials Factory",
-      "Mass Production Factory",
+      ProductionSites.Garage,
+      ProductionSites.MaterialsFactory,
+      ProductionSites.MassProductionFactory,
     ]);
   });
 });

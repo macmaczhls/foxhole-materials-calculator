@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum ConstructionVehicles {
   BMSUniversalAssemblyRig = "BMS - Universal Assembly Rig",
@@ -24,25 +25,25 @@ const bmsUniversalAssemblyRigRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 100 }],
     [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 720 x Basic Materials → 3 crates (9 total vehicles, 3 per crate)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 720 }],
     [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 900 x Basic Materials → 4 crates (12 total vehicles, 3 per crate)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 900 }],
     [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1050 x Basic Materials → 5 crates (15 total vehicles, 3 per crate)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1050 }],
     [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -55,7 +56,7 @@ const bmsFabricatorRecipes: IRecipe[] = [
       { stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 1 },
     ],
     [{ stuff: ConstructionVehicles.BMSFabricator, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 

@@ -8,6 +8,7 @@ import desiredReducer, {
 } from "../lib/features/desiredSlice";
 import existingReducer from "../lib/features/existingSlice";
 import { Vehicles } from "../lib/models";
+import { ProductionSites } from "../lib/productionSites";
 
 jest.mock("next/image", () => ({
   __esModule: true,
@@ -54,7 +55,7 @@ describe("RequiredBuildings", () => {
 
     const recipes = store.getState().desired.rows[0].recipeTree!.recipes;
     const mpfRecipe = recipes.find(
-      (r) => r.productionSite === "Mass Production Factory"
+      (r) => r.productionSite === ProductionSites.MassProductionFactory
     )!;
     store.dispatch(
       selectTreeRecipe({

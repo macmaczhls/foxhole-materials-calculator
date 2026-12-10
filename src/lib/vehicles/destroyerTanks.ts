@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum DestroyerTanks {
   NobleWidowMkXIV = "Noble Widow MK. XIV",
@@ -22,25 +23,25 @@ const nobleWidowMkXIVRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 160 }],
     [{ stuff: DestroyerTanks.NobleWidowMkXIV, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 1152 x Refined Materials → 3 crates of 3 x Noble Widow MK. XIV (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1152 }],
     [{ stuff: DestroyerTanks.NobleWidowMkXIV, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1440 x Refined Materials → 4 crates of 3 x Noble Widow MK. XIV (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1440 }],
     [{ stuff: DestroyerTanks.NobleWidowMkXIV, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 1680 x Refined Materials → 5 crates of 3 x Noble Widow MK. XIV (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1680 }],
     [{ stuff: DestroyerTanks.NobleWidowMkXIV, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 

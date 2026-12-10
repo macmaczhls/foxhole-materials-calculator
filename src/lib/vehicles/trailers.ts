@@ -2,6 +2,7 @@
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { VehicleCategoryPack } from "./pack";
+import { ProductionSites } from "../productionSites";
 
 export enum Trailers {
   RoosterJunkwagon = "Rooster - Junkwagon",
@@ -24,25 +25,25 @@ const roosterJunkwagonRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 10 }],
     [{ stuff: Trailers.RoosterJunkwagon, count: 1 }],
-    { productionSite: "Garage" }
+    { productionSite: ProductionSites.Garage }
   ),
   // Mass Production Factory: 72 x Refined Materials → 3 crates of 3 x Rooster - Junkwagon (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 72 }],
     [{ stuff: Trailers.RoosterJunkwagon, count: 9 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 90 x Refined Materials → 4 crates of 3 x Rooster - Junkwagon (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 90 }],
     [{ stuff: Trailers.RoosterJunkwagon, count: 12 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
   // Mass Production Factory: 105 x Refined Materials → 5 crates of 3 x Rooster - Junkwagon (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 105 }],
     [{ stuff: Trailers.RoosterJunkwagon, count: 15 }],
-    { productionSite: "Mass Production Factory" }
+    { productionSite: ProductionSites.MassProductionFactory }
   ),
 ];
 
@@ -56,7 +57,7 @@ const roosterLamploaderRecipes: IRecipe[] = [
       { stuff: Trailers.RoosterJunkwagon, count: 1 },
     ],
     [{ stuff: Trailers.RoosterLamploader, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 
@@ -70,7 +71,7 @@ const roosterTumbleboxRecipes: IRecipe[] = [
       { stuff: Trailers.RoosterJunkwagon, count: 1 },
     ],
     [{ stuff: Trailers.RoosterTumblebox, count: 1 }],
-    { productionSite: "Small Assembly Station" }
+    { productionSite: ProductionSites.SmallAssemblyStation }
   ),
 ];
 

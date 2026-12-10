@@ -21,8 +21,8 @@ A production option for **Stuff**: inputs required and outputs produced in one c
 _Avoid_: Craft, blueprint
 
 **Production site**:
-The building or facility where a **Recipe** is crafted (Garage, Mass Production Factory, Materials Factory, …). Stored on the **Recipe** as `productionSite` when known; used to label recipe options and to list buildings needed for selected **RecipeTree**s.
-_Avoid_: Facility (ambiguous with facility upgrades / power), craft location
+The building or facility where a **Recipe** is crafted (Garage, Mass Production Factory, Materials Factory, …). Stored on the **Recipe** as `productionSite` when known; named via `ProductionSites` in `src/lib/productionSites.ts` (aligned with **ProductionBuildings** where catalogued). Used to label recipe options and to list buildings needed for selected **RecipeTree**s.
+_Avoid_: Facility (ambiguous with facility upgrades / power), craft location, raw site string literals in packs
 
 **RecipeTree**:
 A rooted selection of **Recipe**s for desired **Stuff** and each nested input, recording which recipe is chosen at every level. Construction and path selection live in `src/lib/recipeTree.ts` (`buildRecipeTree`, `selectRecipeAtPath`); callers store or traverse trees without reimplementing that graph walk.

@@ -1,5 +1,6 @@
 import { Materials } from "../lib/domain";
 import { createRecipe } from "../lib/recipes/base";
+import { ProductionSites } from "../lib/productionSites";
 
 describe("createRecipe", () => {
   test("omits productionSite when options are absent", () => {
@@ -14,8 +15,8 @@ describe("createRecipe", () => {
     const recipe = createRecipe(
       [{ stuff: Materials.BasicMaterials, count: 100 }],
       [{ stuff: "R-1 Hauler", count: 1 }],
-      { productionSite: "Garage" }
+      { productionSite: ProductionSites.Garage }
     );
-    expect(recipe.productionSite).toBe("Garage");
+    expect(recipe.productionSite).toBe(ProductionSites.Garage);
   });
 });
