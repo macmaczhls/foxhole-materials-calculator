@@ -32,16 +32,22 @@ describe("split building registries", () => {
     expect(Buildings.A0E9RocketPlatform).toBe(
       ProductionBuildings.A0E9RocketPlatform
     );
+    expect(Buildings.Garage).toBe(ProductionBuildings.Garage);
+    expect(Buildings.MassProductionFactory).toBe(
+      ProductionBuildings.MassProductionFactory
+    );
+    expect(Buildings.AircraftHangar).toBe(ProductionBuildings.AircraftHangar);
     expect(Buildings.WatchTower).toBe(DefenceBuildings.WatchTower);
     expect(Buildings.WallTier1).toBe(DefenceBuildings.WallTier1);
     expect(Buildings.RiflePillbox).toBe(DefenceBuildings.RiflePillbox);
     expect(Buildings.BarbedWireFence).toBe(DefenceBuildings.BarbedWireFence);
   });
 
-  test("production pack covers all fourteen player facilities", () => {
-    expect(Object.values(ProductionBuildings)).toHaveLength(14);
-    expect(productionModule.productionBuildingsIcons).toHaveLength(14);
-    expect(productionModule.productionBuildingRecipes.size).toBe(14);
+  test("production pack covers player facilities and world rebuilds", () => {
+    // 14 player-built + 8 world structure rebuilds
+    expect(Object.values(ProductionBuildings)).toHaveLength(22);
+    expect(productionModule.productionBuildingsIcons).toHaveLength(22);
+    expect(productionModule.productionBuildingRecipes.size).toBe(22);
   });
 
   test("defence pack covers field fortifications and pillboxes", () => {

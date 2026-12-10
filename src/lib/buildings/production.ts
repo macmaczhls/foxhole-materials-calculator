@@ -1,9 +1,13 @@
-/** Building registry entries for player-built production facilities. */
+/**
+ * Building registry entries for production facilities.
+ * Includes player-built facilities and fixed-map world sites (rebuild cost).
+ */
 import { IRecipe, Materials } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { BuildingCategoryPack } from "./pack";
 
 export enum ProductionBuildings {
+  // Player-built facilities
   MaterialsFactory = "Materials Factory",
   DieselPowerPlant = "Diesel Power Plant",
   MetalworksFactory = "Metalworks Factory",
@@ -18,6 +22,15 @@ export enum ProductionBuildings {
   LargeAssemblyStation = "Large Assembly Station",
   DryDock = "Dry Dock",
   A0E9RocketPlatform = "A0E-9 Rocket Platform",
+  // World structures — fixed map sites; recipes are rebuild costs
+  Garage = "Garage",
+  Factory = "Factory",
+  Refinery = "Refinery",
+  MassProductionFactory = "Mass Production Factory",
+  ConstructionYard = "Construction Yard",
+  Shipyard = "Shipyard",
+  EngineeringCenter = "Engineering Center",
+  AircraftHangar = "Aircraft Hangar",
 }
 
 /** Icon map entries for production buildings. */
@@ -38,6 +51,15 @@ export const productionBuildingsIcons: ReadonlyArray<
   [ProductionBuildings.LargeAssemblyStation, "LargeAssemblyStationIcon"],
   [ProductionBuildings.DryDock, "DryDockItemIcon"],
   [ProductionBuildings.A0E9RocketPlatform, "RocketSiteIcon"],
+  [ProductionBuildings.Garage, "Garage2022"],
+  [ProductionBuildings.Factory, "FactorySquared"],
+  [ProductionBuildings.Refinery, "RefinerySquared"],
+  // Cargo image is .jpg; use map icon PNG that IconService can load
+  [ProductionBuildings.MassProductionFactory, "MapIconMassProductionFactory"],
+  [ProductionBuildings.ConstructionYard, "MapIconConstructionYard"],
+  [ProductionBuildings.Shipyard, "Img_Shipyard_Squared"],
+  [ProductionBuildings.EngineeringCenter, "Engineering_Center_Screenshot_Squared"],
+  [ProductionBuildings.AircraftHangar, "AircraftFactoryIcon"],
 ];
 
 function constructionRecipe(
@@ -178,6 +200,78 @@ export const productionBuildingRecipes = new Map<string, IRecipe[]>([
       ProductionBuildings.A0E9RocketPlatform,
       Materials.RareAlloys,
       100
+    ),
+  ],
+  // World structure rebuild: Construction Vehicle: 400 x Basic Materials → 1 x Garage
+  [
+    ProductionBuildings.Garage,
+    constructionRecipe(
+      ProductionBuildings.Garage,
+      Materials.BasicMaterials,
+      400
+    ),
+  ],
+  // World structure rebuild: Construction Vehicle: 400 x Basic Materials → 1 x Factory
+  [
+    ProductionBuildings.Factory,
+    constructionRecipe(
+      ProductionBuildings.Factory,
+      Materials.BasicMaterials,
+      400
+    ),
+  ],
+  // World structure rebuild: Construction Vehicle: 400 x Basic Materials → 1 x Refinery
+  [
+    ProductionBuildings.Refinery,
+    constructionRecipe(
+      ProductionBuildings.Refinery,
+      Materials.BasicMaterials,
+      400
+    ),
+  ],
+  // World structure rebuild: Construction Vehicle: 400 x Basic Materials → 1 x Mass Production Factory
+  [
+    ProductionBuildings.MassProductionFactory,
+    constructionRecipe(
+      ProductionBuildings.MassProductionFactory,
+      Materials.BasicMaterials,
+      400
+    ),
+  ],
+  // World structure rebuild: Construction Vehicle: 400 x Basic Materials → 1 x Construction Yard
+  [
+    ProductionBuildings.ConstructionYard,
+    constructionRecipe(
+      ProductionBuildings.ConstructionYard,
+      Materials.BasicMaterials,
+      400
+    ),
+  ],
+  // World structure rebuild: Hammer: 400 x Basic Materials → 1 x Shipyard
+  [
+    ProductionBuildings.Shipyard,
+    constructionRecipe(
+      ProductionBuildings.Shipyard,
+      Materials.BasicMaterials,
+      400
+    ),
+  ],
+  // World structure rebuild: Construction Vehicle: 400 x Basic Materials → 1 x Engineering Center
+  [
+    ProductionBuildings.EngineeringCenter,
+    constructionRecipe(
+      ProductionBuildings.EngineeringCenter,
+      Materials.BasicMaterials,
+      400
+    ),
+  ],
+  // World structure rebuild: Construction Vehicle: 400 x Basic Materials → 1 x Aircraft Hangar
+  [
+    ProductionBuildings.AircraftHangar,
+    constructionRecipe(
+      ProductionBuildings.AircraftHangar,
+      Materials.BasicMaterials,
+      400
     ),
   ],
 ]);

@@ -40,6 +40,11 @@ describe("Item Grouping", () => {
       expect(getItemGroup(Buildings.A0E9RocketPlatform)).toBe(
         ItemGroup.Building
       );
+      expect(getItemGroup(Buildings.Garage)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.MassProductionFactory)).toBe(
+        ItemGroup.Building
+      );
+      expect(getItemGroup(Buildings.Shipyard)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.WatchTower)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.WallTier1)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.GateTier2)).toBe(ItemGroup.Building);
@@ -99,6 +104,14 @@ describe("Item Grouping", () => {
       expect(buildingNames).toContain(Buildings.LargeAssemblyStation);
       expect(buildingNames).toContain(Buildings.DryDock);
       expect(buildingNames).toContain(Buildings.A0E9RocketPlatform);
+      expect(buildingNames).toContain(Buildings.Garage);
+      expect(buildingNames).toContain(Buildings.Factory);
+      expect(buildingNames).toContain(Buildings.Refinery);
+      expect(buildingNames).toContain(Buildings.MassProductionFactory);
+      expect(buildingNames).toContain(Buildings.ConstructionYard);
+      expect(buildingNames).toContain(Buildings.Shipyard);
+      expect(buildingNames).toContain(Buildings.EngineeringCenter);
+      expect(buildingNames).toContain(Buildings.AircraftHangar);
       expect(buildingNames).toContain(Buildings.WatchTower);
       expect(buildingNames).toContain(Buildings.WallTier1);
       expect(buildingNames).toContain(Buildings.WallTier2);

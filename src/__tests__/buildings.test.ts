@@ -72,6 +72,24 @@ const PRODUCTION_COSTS: Record<
     material: Materials.RareAlloys,
     count: 100,
   },
+  // World structure rebuild costs
+  [Buildings.Garage]: { material: Materials.BasicMaterials, count: 400 },
+  [Buildings.Factory]: { material: Materials.BasicMaterials, count: 400 },
+  [Buildings.Refinery]: { material: Materials.BasicMaterials, count: 400 },
+  [Buildings.MassProductionFactory]: {
+    material: Materials.BasicMaterials,
+    count: 400,
+  },
+  [Buildings.ConstructionYard]: {
+    material: Materials.BasicMaterials,
+    count: 400,
+  },
+  [Buildings.Shipyard]: { material: Materials.BasicMaterials, count: 400 },
+  [Buildings.EngineeringCenter]: {
+    material: Materials.BasicMaterials,
+    count: 400,
+  },
+  [Buildings.AircraftHangar]: { material: Materials.BasicMaterials, count: 400 },
 };
 
 const DEFENCE_COSTS: Record<string, { material: string; count: number }> = {
@@ -104,8 +122,9 @@ const DEFENCE_COSTS: Record<string, { material: string; count: number }> = {
 
 describe("Buildings", () => {
   describe("Recipe availability", () => {
-    test("all player production buildings have recipes defined", () => {
-      expect(PLAYER_PRODUCTION_BUILDINGS).toHaveLength(14);
+    test("all production buildings have recipes defined", () => {
+      // 14 player-built + 8 world rebuilds
+      expect(PLAYER_PRODUCTION_BUILDINGS).toHaveLength(22);
 
       PLAYER_PRODUCTION_BUILDINGS.forEach((building) => {
         expect(RecipiesByStuff.has(building)).toBe(true);
@@ -114,6 +133,26 @@ describe("Buildings", () => {
         expect(recipes!.length).toBe(1);
         expect(productionBuildingRecipes.has(building)).toBe(true);
         expect(buildingRecipes.has(building)).toBe(true);
+      });
+    });
+
+    test("world production sites use rebuild cost of 400 Basic Materials", () => {
+      const worldSites = [
+        Buildings.Garage,
+        Buildings.Factory,
+        Buildings.Refinery,
+        Buildings.MassProductionFactory,
+        Buildings.ConstructionYard,
+        Buildings.Shipyard,
+        Buildings.EngineeringCenter,
+        Buildings.AircraftHangar,
+      ];
+
+      worldSites.forEach((building) => {
+        const recipe = RecipiesByStuff.get(building)![0];
+        expect(recipe.required).toEqual([
+          { stuff: Materials.BasicMaterials, count: 400 },
+        ]);
       });
     });
 
