@@ -41,6 +41,10 @@ describe("Item Grouping", () => {
         ItemGroup.Building
       );
       expect(getItemGroup(Buildings.WatchTower)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.WallTier1)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.GateTier2)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.SandbagCover)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.RiflePillbox)).toBe(ItemGroup.Building);
     });
 
     test("categorizes raw resources correctly", () => {
@@ -96,6 +100,21 @@ describe("Item Grouping", () => {
       expect(buildingNames).toContain(Buildings.DryDock);
       expect(buildingNames).toContain(Buildings.A0E9RocketPlatform);
       expect(buildingNames).toContain(Buildings.WatchTower);
+      expect(buildingNames).toContain(Buildings.WallTier1);
+      expect(buildingNames).toContain(Buildings.WallTier2);
+      expect(buildingNames).toContain(Buildings.WallTier3);
+      expect(buildingNames).toContain(Buildings.GateTier1);
+      expect(buildingNames).toContain(Buildings.GateTier2);
+      expect(buildingNames).toContain(Buildings.GateTier3);
+      expect(buildingNames).toContain(Buildings.SandbagCover);
+      expect(buildingNames).toContain(Buildings.SandbagWall);
+      expect(buildingNames).toContain(Buildings.BarbedWireFence);
+      expect(buildingNames).toContain(Buildings.TankTrap);
+      expect(buildingNames).toContain(Buildings.DragonsTeeth);
+      expect(buildingNames).toContain(Buildings.RiflePillbox);
+      expect(buildingNames).toContain(Buildings.MachineGunPillbox);
+      expect(buildingNames).toContain(Buildings.AntiTankRiflePillbox);
+      expect(buildingNames).toContain(Buildings.InfantrySupportGunPillbox);
     });
 
     test("vehicle group contains only vehicles", () => {
