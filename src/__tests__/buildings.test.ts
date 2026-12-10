@@ -8,12 +8,15 @@ import {
   buildingRecipes,
   productionBuildingRecipes,
   defenceBuildingRecipes,
+  resourceHarvesterBuildingRecipes,
   ProductionBuildings,
   DefenceBuildings,
+  ResourceHarvesterBuildings,
 } from "../lib/buildings";
 
 const PLAYER_PRODUCTION_BUILDINGS = Object.values(ProductionBuildings);
 const DEFENCE_BUILDINGS = Object.values(DefenceBuildings);
+const RESOURCE_HARVESTER_BUILDINGS = Object.values(ResourceHarvesterBuildings);
 
 const PRODUCTION_COSTS: Record<
   string,
@@ -120,6 +123,33 @@ const DEFENCE_COSTS: Record<string, { material: string; count: number }> = {
   },
 };
 
+const HARVESTER_COSTS: Record<string, { material: string; count: number }> = {
+  [Buildings.OilWell]: {
+    material: Materials.ConstructionMaterials,
+    count: 35,
+  },
+  [Buildings.WaterPump]: {
+    material: Materials.ConstructionMaterials,
+    count: 35,
+  },
+  [Buildings.StationaryHarvesterCoal]: {
+    material: Materials.ConstructionMaterials,
+    count: 175,
+  },
+  [Buildings.StationaryHarvesterComponents]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 45,
+  },
+  [Buildings.StationaryHarvesterSalvage]: {
+    material: Materials.ConstructionMaterials,
+    count: 150,
+  },
+  [Buildings.StationaryHarvesterSulfur]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 45,
+  },
+};
+
 describe("Buildings", () => {
   describe("Recipe availability", () => {
     test("all production buildings have recipes defined", () => {
@@ -172,6 +202,19 @@ describe("Buildings", () => {
     test("skips Barbed Wire structure to avoid material name collision", () => {
       expect(Object.values(DefenceBuildings)).not.toContain("Barbed Wire");
       expect(Materials.BarbedWire).toBe("Barbed Wire");
+    });
+
+    test("all player resource harvesters have recipes defined", () => {
+      expect(RESOURCE_HARVESTER_BUILDINGS).toHaveLength(6);
+
+      RESOURCE_HARVESTER_BUILDINGS.forEach((building) => {
+        expect(RecipiesByStuff.has(building)).toBe(true);
+        const recipes = RecipiesByStuff.get(building);
+        expect(recipes).toBeDefined();
+        expect(recipes!.length).toBe(1);
+        expect(resourceHarvesterBuildingRecipes.has(building)).toBe(true);
+        expect(buildingRecipes.has(building)).toBe(true);
+      });
     });
   });
 
@@ -245,4 +288,42 @@ describe("Buildings", () => {
       ]);
     });
   });
+
+  describe.each(RESOURCE_HARVESTER_BUILDINGS)(
+    "%s (Resource Harvester)",
+    (buildingName) => {
+      let recipes: IRecipe[];
+      let recipeTree: RecipeTree;
+      const cost = HARVESTER_COSTS[buildingName];
+
+      beforeEach(() => {
+        recipes = RecipiesByStuff.get(buildingName)!;
+        recipeTree = {
+          stuff: buildingName,
+          selectedRecipe: recipes[0],
+          recipes,
+          required: [],
+        };
+      });
+
+      test("has correct construction recipe requirements", () => {
+        expect(cost).toBeDefined();
+        expect(recipes[0].required).toEqual([
+          { stuff: cost.material, count: cost.count },
+        ]);
+        expect(recipes[0].produced).toEqual([
+          { stuff: buildingName, count: 1 },
+        ]);
+      });
+
+      test("calculates components for count 1 and 3", () => {
+        expect(calculateComponents(recipeTree, 1).initial).toEqual([
+          { stuff: cost.material, count: cost.count },
+        ]);
+        expect(calculateComponents(recipeTree, 3).initial).toEqual([
+          { stuff: cost.material, count: cost.count * 3 },
+        ]);
+      });
+    }
+  );
 });

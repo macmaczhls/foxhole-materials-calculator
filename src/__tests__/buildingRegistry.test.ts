@@ -13,9 +13,11 @@ import {
   materialsFromNames,
   DefenceBuildings,
   ProductionBuildings,
+  ResourceHarvesterBuildings,
 } from "../lib/buildings";
 import * as productionModule from "../lib/buildings/production";
 import * as defenceModule from "../lib/buildings/defence";
+import * as resourceHarvestersModule from "../lib/buildings/resourceHarvesters";
 
 describe("split building registries", () => {
   test("Buildings re-export includes category enum members", () => {
@@ -41,6 +43,10 @@ describe("split building registries", () => {
     expect(Buildings.WallTier1).toBe(DefenceBuildings.WallTier1);
     expect(Buildings.RiflePillbox).toBe(DefenceBuildings.RiflePillbox);
     expect(Buildings.BarbedWireFence).toBe(DefenceBuildings.BarbedWireFence);
+    expect(Buildings.OilWell).toBe(ResourceHarvesterBuildings.OilWell);
+    expect(Buildings.StationaryHarvesterCoal).toBe(
+      ResourceHarvesterBuildings.StationaryHarvesterCoal
+    );
   });
 
   test("production pack covers player facilities and world rebuilds", () => {
@@ -54,6 +60,16 @@ describe("split building registries", () => {
     expect(Object.values(DefenceBuildings)).toHaveLength(16);
     expect(defenceModule.defenceBuildingsIcons).toHaveLength(16);
     expect(defenceModule.defenceBuildingRecipes.size).toBe(16);
+  });
+
+  test("resource harvester pack covers player-built harvesters", () => {
+    expect(Object.values(ResourceHarvesterBuildings)).toHaveLength(6);
+    expect(
+      resourceHarvestersModule.resourceHarvesterBuildingsIcons
+    ).toHaveLength(6);
+    expect(
+      resourceHarvestersModule.resourceHarvesterBuildingRecipes.size
+    ).toBe(6);
   });
 
   test("availableBuildingMaterials is derived from pack names", () => {
@@ -72,6 +88,11 @@ describe("split building registries", () => {
     ).toBe(false);
     expect(
       Object.keys(defenceModule).some((key) => key.endsWith("Materials"))
+    ).toBe(false);
+    expect(
+      Object.keys(resourceHarvestersModule).some((key) =>
+        key.endsWith("Materials")
+      )
     ).toBe(false);
   });
 
@@ -94,5 +115,8 @@ describe("split building registries", () => {
     expect(buildingWikiTypeChapterMap.Production).toBe("production.ts");
     expect(buildingWikiTypeChapterMap["Automated Defense"]).toBe("defence.ts");
     expect(buildingWikiTypeChapterMap["Passive Defense"]).toBe("defence.ts");
+    expect(buildingWikiTypeChapterMap["Resource Harvester"]).toBe(
+      "resourceHarvesters.ts"
+    );
   });
 });

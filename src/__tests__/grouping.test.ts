@@ -50,6 +50,11 @@ describe("Item Grouping", () => {
       expect(getItemGroup(Buildings.GateTier2)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.SandbagCover)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.RiflePillbox)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.OilWell)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.WaterPump)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.StationaryHarvesterCoal)).toBe(
+        ItemGroup.Building
+      );
     });
 
     test("categorizes raw resources correctly", () => {
@@ -128,6 +133,12 @@ describe("Item Grouping", () => {
       expect(buildingNames).toContain(Buildings.MachineGunPillbox);
       expect(buildingNames).toContain(Buildings.AntiTankRiflePillbox);
       expect(buildingNames).toContain(Buildings.InfantrySupportGunPillbox);
+      expect(buildingNames).toContain(Buildings.OilWell);
+      expect(buildingNames).toContain(Buildings.WaterPump);
+      expect(buildingNames).toContain(Buildings.StationaryHarvesterCoal);
+      expect(buildingNames).toContain(Buildings.StationaryHarvesterComponents);
+      expect(buildingNames).toContain(Buildings.StationaryHarvesterSalvage);
+      expect(buildingNames).toContain(Buildings.StationaryHarvesterSulfur);
     });
 
     test("vehicle group contains only vehicles", () => {
