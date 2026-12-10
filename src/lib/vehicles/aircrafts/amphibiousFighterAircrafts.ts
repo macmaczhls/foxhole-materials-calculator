@@ -29,7 +29,8 @@ const tulkaI19WhiteRavenRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 50 },
       { stuff: Materials.RareAlloys, count: 2 },
     ],
-    [{ stuff: AmphibiousFighterAircrafts.TulkaI19WhiteRaven, count: 1 }]
+    [{ stuff: AmphibiousFighterAircrafts.TulkaI19WhiteRaven, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -49,4 +50,3 @@ export const amphibiousFighterAircraftsPack: VehicleCategoryPack = {
   recipes: amphibiousFighterAircraftRecipes,
   wikiTypes: amphibiousFighterAircraftsWikiTypes,
 };
-

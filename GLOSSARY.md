@@ -17,8 +17,12 @@ The ordered `buildingCategoryPacks` list in `src/lib/buildings/packs.ts`. New bu
 _Avoid_: Teaching recipes.ts and models.ts each new building file by hand
 
 **Recipe**:
-A production option for **Stuff**: inputs required and outputs produced in one craft.
+A production option for **Stuff**: inputs required and outputs produced in one craft. May optionally name a **Production site**.
 _Avoid_: Craft, blueprint
+
+**Production site**:
+The building or facility where a **Recipe** is crafted (Garage, Mass Production Factory, Materials Factory, …). Stored on the **Recipe** as `productionSite` when known; used to label recipe options and to list buildings needed for selected **RecipeTree**s.
+_Avoid_: Facility (ambiguous with facility upgrades / power), craft location
 
 **RecipeTree**:
 A rooted selection of **Recipe**s for desired **Stuff** and each nested input, recording which recipe is chosen at every level. Construction and path selection live in `src/lib/recipeTree.ts` (`buildRecipeTree`, `selectRecipeAtPath`); callers store or traverse trees without reimplementing that graph walk.

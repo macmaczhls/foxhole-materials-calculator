@@ -31,7 +31,8 @@ const mergo4MyrmidonRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 50 },
       { stuff: Materials.RareAlloys, count: 4 },
     ],
-    [{ stuff: DiveBomberAircrafts.Mergo4Myrmidon, count: 1 }]
+    [{ stuff: DiveBomberAircrafts.Mergo4Myrmidon, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -49,4 +50,3 @@ export const diveBomberAircraftsPack: VehicleCategoryPack = {
   recipes: diveBomberAircraftRecipes,
   wikiTypes: diveBomberAircraftsWikiTypes,
 };
-

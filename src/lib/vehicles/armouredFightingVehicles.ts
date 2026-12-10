@@ -70,22 +70,26 @@ const xiphosRecipes: IRecipe[] = [
   // Garage production: 25 x Refined Materials → 1 x T3 "Xiphos"
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 25 }],
-    [{ stuff: ArmouredFightingVehicles.Xiphos, count: 1 }]
+    [{ stuff: ArmouredFightingVehicles.Xiphos, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 179 x Refined Materials → 3 crates of 3 x T3 "Xiphos" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 179 }],
-    [{ stuff: ArmouredFightingVehicles.Xiphos, count: 9 }]
+    [{ stuff: ArmouredFightingVehicles.Xiphos, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 224 x Refined Materials → 4 crates of 3 x T3 "Xiphos" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 224 }],
-    [{ stuff: ArmouredFightingVehicles.Xiphos, count: 12 }]
+    [{ stuff: ArmouredFightingVehicles.Xiphos, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 261 x Refined Materials → 5 crates of 3 x T3 "Xiphos" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 261 }],
-    [{ stuff: ArmouredFightingVehicles.Xiphos, count: 15 }]
+    [{ stuff: ArmouredFightingVehicles.Xiphos, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -235,22 +239,26 @@ const acheronRecipes: IRecipe[] = [
   // Garage production: 20 x Refined Materials → 1 x AB-8 "Acheron"
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 20 }],
-    [{ stuff: ArmouredFightingVehicles.Acheron, count: 1 }]
+    [{ stuff: ArmouredFightingVehicles.Acheron, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 144 x Refined Materials → 3 crates of 3 x AB-8 "Acheron" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 144 }],
-    [{ stuff: ArmouredFightingVehicles.Acheron, count: 9 }]
+    [{ stuff: ArmouredFightingVehicles.Acheron, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 180 x Refined Materials → 4 crates of 3 x AB-8 "Acheron" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 180 }],
-    [{ stuff: ArmouredFightingVehicles.Acheron, count: 12 }]
+    [{ stuff: ArmouredFightingVehicles.Acheron, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 210 x Refined Materials → 5 crates of 3 x AB-8 "Acheron" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 210 }],
-    [{ stuff: ArmouredFightingVehicles.Acheron, count: 15 }]
+    [{ stuff: ArmouredFightingVehicles.Acheron, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -263,7 +271,8 @@ const doruRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 3 },
       { stuff: ArmouredFightingVehicles.Acheron, count: 1 },
     ],
-    [{ stuff: ArmouredFightingVehicles.Doru, count: 1 }]
+    [{ stuff: ArmouredFightingVehicles.Doru, count: 1 }],
+    { productionSite: "Garage" }
   ),
 ];
 
@@ -272,22 +281,26 @@ const mulloyLPCRecipes: IRecipe[] = [
   // Garage production: 20 x Refined Materials → 1 x Mulloy LPC
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 20 }],
-    [{ stuff: ArmouredFightingVehicles.MulloyLPC, count: 1 }]
+    [{ stuff: ArmouredFightingVehicles.MulloyLPC, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 144 x Refined Materials → 3 crates of 3 x Mulloy LPC (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 144 }],
-    [{ stuff: ArmouredFightingVehicles.MulloyLPC, count: 9 }]
+    [{ stuff: ArmouredFightingVehicles.MulloyLPC, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 180 x Refined Materials → 4 crates of 3 x Mulloy LPC (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 180 }],
-    [{ stuff: ArmouredFightingVehicles.MulloyLPC, count: 12 }]
+    [{ stuff: ArmouredFightingVehicles.MulloyLPC, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 210 x Refined Materials → 5 crates of 3 x Mulloy LPC (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 210 }],
-    [{ stuff: ArmouredFightingVehicles.MulloyLPC, count: 15 }]
+    [{ stuff: ArmouredFightingVehicles.MulloyLPC, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -298,22 +311,26 @@ const actaeonRecipes: IRecipe[] = [
   // Garage production: 35 x Refined Materials → 1 x T12 "Actaeon" Tankette
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 35 }],
-    [{ stuff: ArmouredFightingVehicles.Actaeon, count: 1 }]
+    [{ stuff: ArmouredFightingVehicles.Actaeon, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 251 x Refined Materials → 3 crates of 3 x T12 "Actaeon" Tankette (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 251 }],
-    [{ stuff: ArmouredFightingVehicles.Actaeon, count: 9 }]
+    [{ stuff: ArmouredFightingVehicles.Actaeon, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 314 x Refined Materials → 4 crates of 3 x T12 "Actaeon" Tankette (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 314 }],
-    [{ stuff: ArmouredFightingVehicles.Actaeon, count: 12 }]
+    [{ stuff: ArmouredFightingVehicles.Actaeon, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 366 x Refined Materials → 5 crates of 3 x T12 "Actaeon" Tankette (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 366 }],
-    [{ stuff: ArmouredFightingVehicles.Actaeon, count: 15 }]
+    [{ stuff: ArmouredFightingVehicles.Actaeon, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -355,17 +372,20 @@ const deioneusRecipes: IRecipe[] = [
   // Mass Production Factory: 198 x Refined Materials → 3 crates of 3 x T13 "Deioneus" Rocket Battery (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 198 }],
-    [{ stuff: ArmouredFightingVehicles.Deioneus, count: 9 }]
+    [{ stuff: ArmouredFightingVehicles.Deioneus, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 247 x Refined Materials → 4 crates of 3 x T13 "Deioneus" Rocket Battery (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 247 }],
-    [{ stuff: ArmouredFightingVehicles.Deioneus, count: 12 }]
+    [{ stuff: ArmouredFightingVehicles.Deioneus, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 286 x Refined Materials → 5 crates of 3 x T13 "Deioneus" Rocket Battery (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 286 }],
-    [{ stuff: ArmouredFightingVehicles.Deioneus, count: 15 }]
+    [{ stuff: ArmouredFightingVehicles.Deioneus, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -376,22 +396,26 @@ const javelinRecipes: IRecipe[] = [
   // Garage production: 55 x Refined Materials → 1 x HH-a "Javelin"
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 55 }],
-    [{ stuff: ArmouredFightingVehicles.Javelin, count: 1 }]
+    [{ stuff: ArmouredFightingVehicles.Javelin, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 395 x Refined Materials → 3 crates of 3 x HH-a "Javelin" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 395 }],
-    [{ stuff: ArmouredFightingVehicles.Javelin, count: 9 }]
+    [{ stuff: ArmouredFightingVehicles.Javelin, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 494 x Refined Materials → 4 crates of 3 x HH-a "Javelin" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 494 }],
-    [{ stuff: ArmouredFightingVehicles.Javelin, count: 12 }]
+    [{ stuff: ArmouredFightingVehicles.Javelin, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 576 x Refined Materials → 5 crates of 3 x HH-a "Javelin" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 576 }],
-    [{ stuff: ArmouredFightingVehicles.Javelin, count: 15 }]
+    [{ stuff: ArmouredFightingVehicles.Javelin, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -427,22 +451,26 @@ const niskaMkIRecipes: IRecipe[] = [
   // Garage production: 60 x Refined Materials → 1 x Niska Mk. I Gun Motor Carriage
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 60 }],
-    [{ stuff: ArmouredFightingVehicles.NiskaMkI, count: 1 }]
+    [{ stuff: ArmouredFightingVehicles.NiskaMkI, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 432 x Refined Materials → 3 crates of 3 x Niska Mk. I Gun Motor Carriage (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 432 }],
-    [{ stuff: ArmouredFightingVehicles.NiskaMkI, count: 9 }]
+    [{ stuff: ArmouredFightingVehicles.NiskaMkI, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 540 x Refined Materials → 4 crates of 3 x Niska Mk. I Gun Motor Carriage (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 540 }],
-    [{ stuff: ArmouredFightingVehicles.NiskaMkI, count: 12 }]
+    [{ stuff: ArmouredFightingVehicles.NiskaMkI, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 630 x Refined Materials → 5 crates of 3 x Niska Mk. I Gun Motor Carriage (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 630 }],
-    [{ stuff: ArmouredFightingVehicles.NiskaMkI, count: 15 }]
+    [{ stuff: ArmouredFightingVehicles.NiskaMkI, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -534,4 +562,3 @@ export const armouredFightingVehiclesPack: VehicleCategoryPack = {
   recipes: armouredFightingVehicleRecipes,
   wikiTypes: armouredFightingVehiclesWikiTypes,
 };
-

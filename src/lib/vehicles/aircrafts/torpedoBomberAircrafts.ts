@@ -31,7 +31,8 @@ const m925AustringerManOWarRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 20 },
       { stuff: Materials.RareAlloys, count: 4 },
     ],
-    [{ stuff: TorpedoBomberAircrafts.M925AustringerManOWar, count: 1 }]
+    [{ stuff: TorpedoBomberAircrafts.M925AustringerManOWar, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -51,4 +52,3 @@ export const torpedoBomberAircraftsPack: VehicleCategoryPack = {
   recipes: torpedoBomberAircraftRecipes,
   wikiTypes: torpedoBomberAircraftsWikiTypes,
 };
-

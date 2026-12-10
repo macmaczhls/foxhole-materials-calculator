@@ -37,7 +37,8 @@ const tulkaP4WelkinriveRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 12 },
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
-    [{ stuff: HeavyBomberAircrafts.TulkaP4Welkinrive, count: 1 }]
+    [{ stuff: HeavyBomberAircrafts.TulkaP4Welkinrive, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -60,7 +61,8 @@ const v1TzykaliaRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 12 },
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
-    [{ stuff: HeavyBomberAircrafts.V1Tzykalia, count: 1 }]
+    [{ stuff: HeavyBomberAircrafts.V1Tzykalia, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -70,9 +72,7 @@ export const heavyBomberAircraftRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const heavyBomberAircraftsWikiTypes = [
-  "Heavy Bomber Aircraft",
-] as const;
+export const heavyBomberAircraftsWikiTypes = ["Heavy Bomber Aircraft"] as const;
 
 export const heavyBomberAircraftsPack: VehicleCategoryPack = {
   id: "aircrafts/heavyBomberAircrafts",
@@ -81,4 +81,3 @@ export const heavyBomberAircraftsPack: VehicleCategoryPack = {
   recipes: heavyBomberAircraftRecipes,
   wikiTypes: heavyBomberAircraftsWikiTypes,
 };
-

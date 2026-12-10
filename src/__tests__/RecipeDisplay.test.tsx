@@ -38,4 +38,17 @@ describe("RecipeDisplay", () => {
     expect(screen.getByText("10")).toBeTruthy();
     expect(screen.getByText("1")).toBeTruthy();
   });
+
+  it("shows production site when present on the recipe", () => {
+    const recipe: IRecipe = {
+      id: 42,
+      required: [{ stuff: Materials.BasicMaterials, count: 100 }],
+      produced: [{ stuff: "R-1 Hauler", count: 1 }],
+      productionSite: "Garage",
+    };
+
+    render(<RecipeDisplay recipe={recipe} />);
+
+    expect(screen.getByText("at Garage")).toBeTruthy();
+  });
 });

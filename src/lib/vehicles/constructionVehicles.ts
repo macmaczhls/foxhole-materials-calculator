@@ -23,22 +23,26 @@ const bmsUniversalAssemblyRigRecipes: IRecipe[] = [
   // Home Base/Garage production: 100 x Basic Materials → 1 x BMS - Universal Assembly Rig
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 100 }],
-    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 1 }]
+    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 720 x Basic Materials → 3 crates (9 total vehicles, 3 per crate)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 720 }],
-    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 9 }]
+    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 900 x Basic Materials → 4 crates (12 total vehicles, 3 per crate)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 900 }],
-    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 12 }]
+    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1050 x Basic Materials → 5 crates (15 total vehicles, 3 per crate)
   createRecipe(
     [{ stuff: Materials.BasicMaterials, count: 1050 }],
-    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 15 }]
+    [{ stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -50,12 +54,16 @@ const bmsFabricatorRecipes: IRecipe[] = [
       { stuff: Materials.ProcessedConstructionMaterials, count: 10 },
       { stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 1 },
     ],
-    [{ stuff: ConstructionVehicles.BMSFabricator, count: 1 }]
+    [{ stuff: ConstructionVehicles.BMSFabricator, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
 export const constructionVehicleRecipes = new Map<string, IRecipe[]>([
-  [ConstructionVehicles.BMSUniversalAssemblyRig, bmsUniversalAssemblyRigRecipes],
+  [
+    ConstructionVehicles.BMSUniversalAssemblyRig,
+    bmsUniversalAssemblyRigRecipes,
+  ],
   [ConstructionVehicles.BMSFabricator, bmsFabricatorRecipes],
 ]);
 
@@ -72,4 +80,3 @@ export const constructionVehiclesPack: VehicleCategoryPack = {
   recipes: constructionVehicleRecipes,
   wikiTypes: constructionVehiclesWikiTypes,
 };
-

@@ -24,7 +24,8 @@ const hc7BallistaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
       { stuff: LightTanks.HC2Scorpion, count: 1 },
     ],
-    [{ stuff: SiegeTanks.HC7Ballista, count: 1 }]
+    [{ stuff: SiegeTanks.HC7Ballista, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -34,9 +35,7 @@ export const siegeTankRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const siegeTanksWikiTypes = [
-  "Siege Tank",
-] as const;
+export const siegeTanksWikiTypes = ["Siege Tank"] as const;
 
 export const siegeTanksPack: VehicleCategoryPack = {
   id: "siegeTanks",
@@ -45,4 +44,3 @@ export const siegeTanksPack: VehicleCategoryPack = {
   recipes: siegeTankRecipes,
   wikiTypes: siegeTanksWikiTypes,
 };
-

@@ -35,22 +35,26 @@ const falchionRecipes: IRecipe[] = [
   // Garage production: 135 x Refined Materials → 1 x 85K-b "Falchion"
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 135 }],
-    [{ stuff: AssaultTanks.Falchion, count: 1 }]
+    [{ stuff: AssaultTanks.Falchion, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 971 x Refined Materials → 3 crates of 5 x 85K-b "Falchion" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 971 }],
-    [{ stuff: AssaultTanks.Falchion, count: 15 }]
+    [{ stuff: AssaultTanks.Falchion, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1214 x Refined Materials → 4 crates of 5 x 85K-b "Falchion" (20 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1214 }],
-    [{ stuff: AssaultTanks.Falchion, count: 20 }]
+    [{ stuff: AssaultTanks.Falchion, count: 20 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1416 x Refined Materials → 5 crates of 5 x 85K-b "Falchion" (25 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1416 }],
-    [{ stuff: AssaultTanks.Falchion, count: 25 }]
+    [{ stuff: AssaultTanks.Falchion, count: 25 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -64,7 +68,8 @@ const spathaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 10 },
       { stuff: Materials.AssemblyMaterialsIV, count: 8 },
     ],
-    [{ stuff: AssaultTanks.Spatha, count: 1 }]
+    [{ stuff: AssaultTanks.Spatha, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 // 85V-g "Talos" Assault Tank recipes
@@ -80,7 +85,8 @@ const talosRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 15 },
       { stuff: AssaultTanks.Falchion, count: 1 },
     ],
-    [{ stuff: AssaultTanks.Talos, count: 1 }]
+    [{ stuff: AssaultTanks.Talos, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -89,22 +95,26 @@ const bardicheRecipes: IRecipe[] = [
   // Garage production: 165 x Refined Materials → 1 x 86K-a "Bardiche"
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 165 }],
-    [{ stuff: AssaultTanks.Bardiche, count: 1 }]
+    [{ stuff: AssaultTanks.Bardiche, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 1187 x Refined Materials → 3 crates of 3 x 86K-a "Bardiche" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1187 }],
-    [{ stuff: AssaultTanks.Bardiche, count: 9 }]
+    [{ stuff: AssaultTanks.Bardiche, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1484 x Refined Materials → 4 crates of 3 x 86K-a "Bardiche" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1484 }],
-    [{ stuff: AssaultTanks.Bardiche, count: 12 }]
+    [{ stuff: AssaultTanks.Bardiche, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1731 x Refined Materials → 5 crates of 3 x 86K-a "Bardiche" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1731 }],
-    [{ stuff: AssaultTanks.Bardiche, count: 15 }]
+    [{ stuff: AssaultTanks.Bardiche, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -118,7 +128,8 @@ const ranseurRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 10 },
       { stuff: Materials.AssemblyMaterialsIII, count: 10 },
     ],
-    [{ stuff: AssaultTanks.Ranseur, count: 1 }]
+    [{ stuff: AssaultTanks.Ranseur, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -127,22 +138,26 @@ const silverhandMkIVRecipes: IRecipe[] = [
   // Garage production: 155 x Refined Materials → 1 x Silverhand - Mk. IV
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 155 }],
-    [{ stuff: AssaultTanks.SilverhandMkIV, count: 1 }]
+    [{ stuff: AssaultTanks.SilverhandMkIV, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 1115 x Refined Materials → 3 crates of 3 x Silverhand - Mk. IV (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1115 }],
-    [{ stuff: AssaultTanks.SilverhandMkIV, count: 9 }]
+    [{ stuff: AssaultTanks.SilverhandMkIV, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1394 x Refined Materials → 4 crates of 3 x Silverhand - Mk. IV (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1394 }],
-    [{ stuff: AssaultTanks.SilverhandMkIV, count: 12 }]
+    [{ stuff: AssaultTanks.SilverhandMkIV, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1626 x Refined Materials → 5 crates of 3 x Silverhand - Mk. IV (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1626 }],
-    [{ stuff: AssaultTanks.SilverhandMkIV, count: 15 }]
+    [{ stuff: AssaultTanks.SilverhandMkIV, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -156,7 +171,8 @@ const silverhandChieftainMkVIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 8 },
       { stuff: AssaultTanks.SilverhandMkIV, count: 1 },
     ],
-    [{ stuff: AssaultTanks.SilverhandChieftainMkVI, count: 1 }]
+    [{ stuff: AssaultTanks.SilverhandChieftainMkVI, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -170,7 +186,8 @@ const silverhandLordscarMkXRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 25 },
       { stuff: AssaultTanks.SilverhandMkIV, count: 1 },
     ],
-    [{ stuff: AssaultTanks.SilverhandLordscarMkX, count: 1 }]
+    [{ stuff: AssaultTanks.SilverhandLordscarMkX, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -179,22 +196,26 @@ const nemesisRecipes: IRecipe[] = [
   // Garage production: 150 x Refined Materials → 1 x 90T-v "Nemesis"
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 150 }],
-    [{ stuff: AssaultTanks.Nemesis, count: 1 }]
+    [{ stuff: AssaultTanks.Nemesis, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 1080 x Refined Materials → 3 crates of 3 x 90T-v "Nemesis" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1080 }],
-    [{ stuff: AssaultTanks.Nemesis, count: 9 }]
+    [{ stuff: AssaultTanks.Nemesis, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1350 x Refined Materials → 4 crates of 3 x 90T-v "Nemesis" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1350 }],
-    [{ stuff: AssaultTanks.Nemesis, count: 12 }]
+    [{ stuff: AssaultTanks.Nemesis, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1575 x Refined Materials → 5 crates of 3 x 90T-v "Nemesis" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1575 }],
-    [{ stuff: AssaultTanks.Nemesis, count: 15 }]
+    [{ stuff: AssaultTanks.Nemesis, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -212,9 +233,7 @@ export const assaultTankRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const assaultTanksWikiTypes = [
-  "Assault Tank",
-] as const;
+export const assaultTanksWikiTypes = ["Assault Tank"] as const;
 
 export const assaultTanksPack: VehicleCategoryPack = {
   id: "assaultTanks",
@@ -223,4 +242,3 @@ export const assaultTanksPack: VehicleCategoryPack = {
   recipes: assaultTankRecipes,
   wikiTypes: assaultTanksWikiTypes,
 };
-

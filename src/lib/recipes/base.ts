@@ -1,15 +1,19 @@
-import { IRecipe, RecipeEntity } from "../domain";
+import { CreateRecipeOptions, IRecipe, RecipeEntity } from "../domain";
 
 let recipeId = 1;
 
 export function createRecipe(
   required: RecipeEntity[],
-  produced: RecipeEntity[]
+  produced: RecipeEntity[],
+  options?: CreateRecipeOptions
 ): IRecipe {
   return {
     id: recipeId++,
     required,
     produced,
+    ...(options?.productionSite !== undefined
+      ? { productionSite: options.productionSite }
+      : {}),
   };
 }
 

@@ -5,6 +5,7 @@ import { Provider } from "react-redux";
 import store from "@/lib/store";
 import { RecipesSelectors } from "./components/RecipesSelectors";
 import { Report } from "./components/Report";
+import { RequiredBuildings } from "./components/RequiredBuildings";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
           <div className="flex flex-col">
             <ItemsManager />
             <Report />
+            <RequiredBuildings />
           </div>
         </div>
         <div className="w-full lg:basis-1/2">

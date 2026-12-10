@@ -53,7 +53,8 @@ const duncansCoin20mmRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 20 },
       { stuff: FieldWeapons.Swallowtail, count: 1 },
     ],
-    [{ stuff: FieldWeapons.DuncansCoin20mm, count: 1 }]
+    [{ stuff: FieldWeapons.DuncansCoin20mm, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -66,7 +67,8 @@ const ga6CestusRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 20 },
       { stuff: FieldWeapons.Sagittarii, count: 1 },
     ],
-    [{ stuff: FieldWeapons.GA6Cestus, count: 1 }]
+    [{ stuff: FieldWeapons.GA6Cestus, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -80,12 +82,14 @@ const swallowtailRecipes: IRecipe[] = [
   // Mass Production Factory: 120 x Refined Materials → 3 crates of 3 x Swallowtail (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 120 }],
-    [{ stuff: FieldWeapons.Swallowtail, count: 9 }]
+    [{ stuff: FieldWeapons.Swallowtail, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 150 x Refined Materials → 4 crates of 3 x Swallowtail (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 150 }],
-    [{ stuff: FieldWeapons.Swallowtail, count: 12 }]
+    [{ stuff: FieldWeapons.Swallowtail, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -99,12 +103,14 @@ const sagittariiRecipes: IRecipe[] = [
   // Mass Production Factory: 120 x Refined Materials → 3 crates of 3 x Sagittarii (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 120 }],
-    [{ stuff: FieldWeapons.Sagittarii, count: 9 }]
+    [{ stuff: FieldWeapons.Sagittarii, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 150 x Refined Materials → 4 crates of 3 x Sagittarii (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 150 }],
-    [{ stuff: FieldWeapons.Sagittarii, count: 12 }]
+    [{ stuff: FieldWeapons.Sagittarii, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -119,7 +125,8 @@ const waspNestRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
       { stuff: Materials.AssemblyMaterialsIV, count: 3 },
     ],
-    [{ stuff: FieldWeapons.WaspNest, count: 1 }]
+    [{ stuff: FieldWeapons.WaspNest, count: 1 }],
+    { productionSite: "Field Bunker" }
   ),
 ];
 
@@ -128,22 +135,26 @@ const koronidesRecipes: IRecipe[] = [
   // Garage production: 50 x Refined Materials → 1 x Koronides Field Gun
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 50 }],
-    [{ stuff: FieldWeapons.Koronides, count: 1 }]
+    [{ stuff: FieldWeapons.Koronides, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 360 x Refined Materials → 3 crates of 3 x Koronides Field Gun (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 360 }],
-    [{ stuff: FieldWeapons.Koronides, count: 9 }]
+    [{ stuff: FieldWeapons.Koronides, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 450 x Refined Materials → 4 crates of 3 x Koronides Field Gun (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 450 }],
-    [{ stuff: FieldWeapons.Koronides, count: 12 }]
+    [{ stuff: FieldWeapons.Koronides, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 525 x Refined Materials → 5 crates of 3 x Koronides Field Gun (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 525 }],
-    [{ stuff: FieldWeapons.Koronides, count: 15 }]
+    [{ stuff: FieldWeapons.Koronides, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -152,22 +163,26 @@ const wolfhoundRecipes: IRecipe[] = [
   // Garage production: 20 x Refined Materials → 1 x Wolfhound 40mm
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 20 }],
-    [{ stuff: FieldWeapons.Wolfhound, count: 1 }]
+    [{ stuff: FieldWeapons.Wolfhound, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 144 x Refined Materials → 3 crates of 3 x Wolfhound 40mm (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 144 }],
-    [{ stuff: FieldWeapons.Wolfhound, count: 9 }]
+    [{ stuff: FieldWeapons.Wolfhound, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 180 x Refined Materials → 4 crates of 3 x Wolfhound 40mm (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 180 }],
-    [{ stuff: FieldWeapons.Wolfhound, count: 12 }]
+    [{ stuff: FieldWeapons.Wolfhound, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 210 x Refined Materials → 5 crates of 3 x Wolfhound 40mm (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 210 }],
-    [{ stuff: FieldWeapons.Wolfhound, count: 15 }]
+    [{ stuff: FieldWeapons.Wolfhound, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -176,22 +191,26 @@ const collinsCannonRecipes: IRecipe[] = [
   // Garage production: 20 x Refined Materials → 1 x Collins Cannon 68mm
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 20 }],
-    [{ stuff: FieldWeapons.CollinsCannon, count: 1 }]
+    [{ stuff: FieldWeapons.CollinsCannon, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 144 x Refined Materials → 3 crates of 3 x Collins Cannon 68mm (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 144 }],
-    [{ stuff: FieldWeapons.CollinsCannon, count: 9 }]
+    [{ stuff: FieldWeapons.CollinsCannon, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 180 x Refined Materials → 4 crates of 3 x Collins Cannon 68mm (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 180 }],
-    [{ stuff: FieldWeapons.CollinsCannon, count: 12 }]
+    [{ stuff: FieldWeapons.CollinsCannon, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 210 x Refined Materials → 5 crates of 3 x Collins Cannon 68mm (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 210 }],
-    [{ stuff: FieldWeapons.CollinsCannon, count: 15 }]
+    [{ stuff: FieldWeapons.CollinsCannon, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -200,22 +219,26 @@ const batteringRamRecipes: IRecipe[] = [
   // Garage production: 20 x Refined Materials → 1 x AA-2 Battering Ram
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 20 }],
-    [{ stuff: FieldWeapons.BatteringRam, count: 1 }]
+    [{ stuff: FieldWeapons.BatteringRam, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 144 x Refined Materials → 3 crates of 3 x AA-2 Battering Ram (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 144 }],
-    [{ stuff: FieldWeapons.BatteringRam, count: 9 }]
+    [{ stuff: FieldWeapons.BatteringRam, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 180 x Refined Materials → 4 crates of 3 x AA-2 Battering Ram (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 180 }],
-    [{ stuff: FieldWeapons.BatteringRam, count: 12 }]
+    [{ stuff: FieldWeapons.BatteringRam, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 210 x Refined Materials → 5 crates of 3 x AA-2 Battering Ram (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 210 }],
-    [{ stuff: FieldWeapons.BatteringRam, count: 15 }]
+    [{ stuff: FieldWeapons.BatteringRam, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -224,22 +247,26 @@ const falconerRecipes: IRecipe[] = [
   // Garage production: 35 x Refined Materials → 1 x Falconer 250mm
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 35 }],
-    [{ stuff: FieldWeapons.Falconer, count: 1 }]
+    [{ stuff: FieldWeapons.Falconer, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 251 x Refined Materials → 3 crates of 3 x Falconer 250mm (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 251 }],
-    [{ stuff: FieldWeapons.Falconer, count: 9 }]
+    [{ stuff: FieldWeapons.Falconer, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 314 x Refined Materials → 4 crates of 3 x Falconer 250mm (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 314 }],
-    [{ stuff: FieldWeapons.Falconer, count: 12 }]
+    [{ stuff: FieldWeapons.Falconer, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 366 x Refined Materials → 5 crates of 3 x Falconer 250mm (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 366 }],
-    [{ stuff: FieldWeapons.Falconer, count: 15 }]
+    [{ stuff: FieldWeapons.Falconer, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -248,22 +275,26 @@ const tisiphoneRecipes: IRecipe[] = [
   // Garage production: 35 x Refined Materials → 1 x Tisiphone Field Cannon
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 35 }],
-    [{ stuff: FieldWeapons.Tisiphone, count: 1 }]
+    [{ stuff: FieldWeapons.Tisiphone, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 251 x Refined Materials → 3 crates of 3 x Tisiphone Field Cannon (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 251 }],
-    [{ stuff: FieldWeapons.Tisiphone, count: 9 }]
+    [{ stuff: FieldWeapons.Tisiphone, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 314 x Refined Materials → 4 crates of 3 x Tisiphone Field Cannon (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 314 }],
-    [{ stuff: FieldWeapons.Tisiphone, count: 12 }]
+    [{ stuff: FieldWeapons.Tisiphone, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 366 x Refined Materials → 5 crates of 3 x Tisiphone Field Cannon (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 366 }],
-    [{ stuff: FieldWeapons.Tisiphone, count: 15 }]
+    [{ stuff: FieldWeapons.Tisiphone, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -379,4 +410,3 @@ export const fieldWeaponsPack: VehicleCategoryPack = {
   recipes: fieldWeaponRecipes,
   wikiTypes: fieldWeaponsWikiTypes,
 };
-

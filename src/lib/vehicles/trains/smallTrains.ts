@@ -29,7 +29,8 @@ const bmsLinerunnerRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 15 },
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
-    [{ stuff: SmallTrains.BMSLinerunner, count: 1 }]
+    [{ stuff: SmallTrains.BMSLinerunner, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -42,7 +43,8 @@ const bmsMineseeker: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 10 },
       { stuff: Materials.AssemblyMaterialsII, count: 20 },
     ],
-    [{ stuff: SmallTrains.BMSMineseeker, count: 1 }]
+    [{ stuff: SmallTrains.BMSMineseeker, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -55,7 +57,8 @@ const bmsRailtruckRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 15 },
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
-    [{ stuff: SmallTrains.BMSRailtruck, count: 1 }]
+    [{ stuff: SmallTrains.BMSRailtruck, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -68,7 +71,8 @@ const bmsTinderboxRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 5 },
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
     ],
-    [{ stuff: SmallTrains.BMSTinderbox, count: 1 }]
+    [{ stuff: SmallTrains.BMSTinderbox, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -81,7 +85,8 @@ const bmsStowheel: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 5 },
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
     ],
-    [{ stuff: SmallTrains.BMSStowheel, count: 1 }]
+    [{ stuff: SmallTrains.BMSStowheel, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -109,4 +114,3 @@ export const smallTrainsPack: VehicleCategoryPack = {
   recipes: smallTrainRecipes,
   wikiTypes: smallTrainsWikiTypes,
 };
-

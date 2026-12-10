@@ -23,22 +23,26 @@ const roosterJunkwagonRecipes: IRecipe[] = [
   // Garage production: 10 x Refined Materials → 1 x Rooster - Junkwagon
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 10 }],
-    [{ stuff: Trailers.RoosterJunkwagon, count: 1 }]
+    [{ stuff: Trailers.RoosterJunkwagon, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 72 x Refined Materials → 3 crates of 3 x Rooster - Junkwagon (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 72 }],
-    [{ stuff: Trailers.RoosterJunkwagon, count: 9 }]
+    [{ stuff: Trailers.RoosterJunkwagon, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 90 x Refined Materials → 4 crates of 3 x Rooster - Junkwagon (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 90 }],
-    [{ stuff: Trailers.RoosterJunkwagon, count: 12 }]
+    [{ stuff: Trailers.RoosterJunkwagon, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 105 x Refined Materials → 5 crates of 3 x Rooster - Junkwagon (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 105 }],
-    [{ stuff: Trailers.RoosterJunkwagon, count: 15 }]
+    [{ stuff: Trailers.RoosterJunkwagon, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -51,7 +55,8 @@ const roosterLamploaderRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
       { stuff: Trailers.RoosterJunkwagon, count: 1 },
     ],
-    [{ stuff: Trailers.RoosterLamploader, count: 1 }]
+    [{ stuff: Trailers.RoosterLamploader, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -64,7 +69,8 @@ const roosterTumbleboxRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
       { stuff: Trailers.RoosterJunkwagon, count: 1 },
     ],
-    [{ stuff: Trailers.RoosterTumblebox, count: 1 }]
+    [{ stuff: Trailers.RoosterTumblebox, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -76,9 +82,7 @@ export const trailerRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const trailersWikiTypes = [
-  "Trailer",
-] as const;
+export const trailersWikiTypes = ["Trailer"] as const;
 
 export const trailersPack: VehicleCategoryPack = {
   id: "trailers",
@@ -87,4 +91,3 @@ export const trailersPack: VehicleCategoryPack = {
   recipes: trailerRecipes,
   wikiTypes: trailersWikiTypes,
 };
-

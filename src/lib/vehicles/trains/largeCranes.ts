@@ -26,9 +26,7 @@ export const largeCraneRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const largeCranesWikiTypes = [
-  "Large Crane",
-] as const;
+export const largeCranesWikiTypes = ["Large Crane"] as const;
 
 export const largeCranesPack: VehicleCategoryPack = {
   id: "trains/largeCranes",
@@ -37,4 +35,3 @@ export const largeCranesPack: VehicleCategoryPack = {
   recipes: largeCraneRecipes,
   wikiTypes: largeCranesWikiTypes,
 };
-

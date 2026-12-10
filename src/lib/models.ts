@@ -1,13 +1,16 @@
 import { availableVehicleMaterials, Vehicles } from "./vehicles";
-import {
-  availableBuildingMaterials,
-  Buildings,
-} from "./buildings";
+import { availableBuildingMaterials, Buildings } from "./buildings";
 
 export { availableVehicleMaterials, Vehicles };
 export { availableBuildingMaterials, Buildings };
 
-export type { Stuff, RecipeEntity, IRecipe, RecipeTree } from "./domain";
+export type {
+  Stuff,
+  RecipeEntity,
+  IRecipe,
+  RecipeTree,
+  CreateRecipeOptions,
+} from "./domain";
 export {
   Materials,
   Liquids,
@@ -16,12 +19,7 @@ export {
   RawResources,
 } from "./domain";
 
-import {
-  Stuff,
-  Materials,
-  Liquids,
-  RawResources,
-} from "./domain";
+import { Stuff, Materials, Liquids, RawResources } from "./domain";
 
 /**
  * Full stuff catalog for search / inventory UI.

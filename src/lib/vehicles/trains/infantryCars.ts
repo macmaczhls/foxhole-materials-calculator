@@ -25,7 +25,8 @@ const bmsHoldoutRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
-    [{ stuff: InfantryCars.BMSHoldout, count: 1 }]
+    [{ stuff: InfantryCars.BMSHoldout, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -38,7 +39,8 @@ const aegisSteelbreakerK5aRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 30 },
       { stuff: Materials.AssemblyMaterialsIV, count: 30 },
     ],
-    [{ stuff: InfantryCars.AegisSteelbreakerK5a, count: 1 }]
+    [{ stuff: InfantryCars.AegisSteelbreakerK5a, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -51,7 +53,8 @@ const oBrienWarsmithV215Recipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 30 },
       { stuff: Materials.AssemblyMaterialsIV, count: 30 },
     ],
-    [{ stuff: InfantryCars.OBrienWarsmithV215, count: 1 }]
+    [{ stuff: InfantryCars.OBrienWarsmithV215, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -62,10 +65,7 @@ export const infantryCarRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const infantryCarsWikiTypes = [
-  "Infantry Car",
-  "Combat Car",
-] as const;
+export const infantryCarsWikiTypes = ["Infantry Car", "Combat Car"] as const;
 
 export const infantryCarsPack: VehicleCategoryPack = {
   id: "trains/infantryCars",
@@ -74,4 +74,3 @@ export const infantryCarsPack: VehicleCategoryPack = {
   recipes: infantryCarRecipes,
   wikiTypes: infantryCarsWikiTypes,
 };
-

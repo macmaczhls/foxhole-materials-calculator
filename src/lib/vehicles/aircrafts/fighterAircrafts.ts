@@ -33,7 +33,8 @@ const luminaryMkIIHarbingerRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 50 },
       { stuff: Materials.RareAlloys, count: 2 },
     ],
-    [{ stuff: FighterAircrafts.LuminaryMkIIHarbinger, count: 1 }]
+    [{ stuff: FighterAircrafts.LuminaryMkIIHarbinger, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -52,7 +53,8 @@ const daimonAK5HarpyRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 50 },
       { stuff: Materials.RareAlloys, count: 2 },
     ],
-    [{ stuff: FighterAircrafts.DaimonAK5Harpy, count: 1 }]
+    [{ stuff: FighterAircrafts.DaimonAK5Harpy, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -71,7 +73,8 @@ const toxot902BlindSilverRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 50 },
       { stuff: Materials.RareAlloys, count: 2 },
     ],
-    [{ stuff: FighterAircrafts.Toxot902BlindSilver, count: 1 }]
+    [{ stuff: FighterAircrafts.Toxot902BlindSilver, count: 1 }],
+    { productionSite: "Large Assembly Station" }
   ),
 ];
 
@@ -82,9 +85,7 @@ export const fighterAircraftRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /** Wiki types owned by this category pack. */
-export const fighterAircraftsWikiTypes = [
-  "Fighter Aircraft",
-] as const;
+export const fighterAircraftsWikiTypes = ["Fighter Aircraft"] as const;
 
 export const fighterAircraftsPack: VehicleCategoryPack = {
   id: "aircrafts/fighterAircrafts",
@@ -93,4 +94,3 @@ export const fighterAircraftsPack: VehicleCategoryPack = {
   recipes: fighterAircraftRecipes,
   wikiTypes: fighterAircraftsWikiTypes,
 };
-

@@ -45,6 +45,14 @@ describe("Logistics Vehicles - Trucks", () => {
   });
 
   describe("R-1 Hauler (Colonial Truck)", () => {
+    test("Garage and Mass Production Factory recipes name production sites", () => {
+      const recipes = RecipiesByStuff.get(Vehicles.R1Hauler)!;
+      expect(recipes[0].productionSite).toBe("Garage");
+      expect(
+        recipes.slice(1).every((r) => r.productionSite === "Mass Production Factory")
+      ).toBe(true);
+    });
+
     let r1HaulerRecipes: IRecipe[];
     let r1HaulerRecipeTree: RecipeTree;
 

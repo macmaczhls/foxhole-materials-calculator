@@ -1,0 +1,21 @@
+import { Materials } from "../lib/domain";
+import { createRecipe } from "../lib/recipes/base";
+
+describe("createRecipe", () => {
+  test("omits productionSite when options are absent", () => {
+    const recipe = createRecipe(
+      [{ stuff: Materials.BasicMaterials, count: 1 }],
+      [{ stuff: Materials.ConstructionMaterials, count: 1 }]
+    );
+    expect(recipe.productionSite).toBeUndefined();
+  });
+
+  test("attaches productionSite from options", () => {
+    const recipe = createRecipe(
+      [{ stuff: Materials.BasicMaterials, count: 100 }],
+      [{ stuff: "R-1 Hauler", count: 1 }],
+      { productionSite: "Garage" }
+    );
+    expect(recipe.productionSite).toBe("Garage");
+  });
+});

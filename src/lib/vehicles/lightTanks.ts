@@ -37,22 +37,26 @@ const h5HatchetRecipes: IRecipe[] = [
   // Garage production: 115 x Refined Materials → 1 x H-5 "Hatchet"
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 115 }],
-    [{ stuff: LightTanks.H5Hatchet, count: 1 }]
+    [{ stuff: LightTanks.H5Hatchet, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 827 x Refined Materials → 3 crates of 3 x H-5 "Hatchet" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 827 }],
-    [{ stuff: LightTanks.H5Hatchet, count: 9 }]
+    [{ stuff: LightTanks.H5Hatchet, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1034 x Refined Materials → 4 crates of 3 x H-5 "Hatchet" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1034 }],
-    [{ stuff: LightTanks.H5Hatchet, count: 12 }]
+    [{ stuff: LightTanks.H5Hatchet, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1206 x Refined Materials → 5 crates of 3 x H-5 "Hatchet" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1206 }],
-    [{ stuff: LightTanks.H5Hatchet, count: 15 }]
+    [{ stuff: LightTanks.H5Hatchet, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -66,7 +70,8 @@ const h8KranescaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 20 },
       { stuff: Materials.AssemblyMaterialsIV, count: 5 },
     ],
-    [{ stuff: LightTanks.H8Kranesca, count: 1 }]
+    [{ stuff: LightTanks.H8Kranesca, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -80,7 +85,8 @@ const h10PelekysRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 20 },
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
-    [{ stuff: LightTanks.H10Pelekys, count: 1 }]
+    [{ stuff: LightTanks.H10Pelekys, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -94,7 +100,8 @@ const h19VulcanRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 20 },
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
-    [{ stuff: LightTanks.H19Vulcan, count: 1 }]
+    [{ stuff: LightTanks.H19Vulcan, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -103,22 +110,26 @@ const devittMkIIIRecipes: IRecipe[] = [
   // Garage production: 120 x Refined Materials → 1 x Devitt Mk. III
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 120 }],
-    [{ stuff: LightTanks.DevittMkIII, count: 1 }]
+    [{ stuff: LightTanks.DevittMkIII, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 864 x Refined Materials → 3 crates of 3 x Devitt Mk. III (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 864 }],
-    [{ stuff: LightTanks.DevittMkIII, count: 9 }]
+    [{ stuff: LightTanks.DevittMkIII, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1080 x Refined Materials → 4 crates of 3 x Devitt Mk. III (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1080 }],
-    [{ stuff: LightTanks.DevittMkIII, count: 12 }]
+    [{ stuff: LightTanks.DevittMkIII, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1260 x Refined Materials → 5 crates of 3 x Devitt Mk. III (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1260 }],
-    [{ stuff: LightTanks.DevittMkIII, count: 15 }]
+    [{ stuff: LightTanks.DevittMkIII, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -132,7 +143,8 @@ const devittIronhideMkIVRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 20 },
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
-    [{ stuff: LightTanks.DevittIronhideMkIV, count: 1 }]
+    [{ stuff: LightTanks.DevittIronhideMkIV, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -146,7 +158,8 @@ const devittCaineMkIVMMRRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsI, count: 20 },
       { stuff: Materials.AssemblyMaterialsIV, count: 3 },
     ],
-    [{ stuff: LightTanks.DevittCaineMkIVMMR, count: 1 }]
+    [{ stuff: LightTanks.DevittCaineMkIVMMR, count: 1 }],
+    { productionSite: "Small Assembly Station" }
   ),
 ];
 
@@ -155,22 +168,26 @@ const hc2ScorpionRecipes: IRecipe[] = [
   // Garage production: 100 x Refined Materials → 1 x HC-2 "Scorpion"
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 100 }],
-    [{ stuff: LightTanks.HC2Scorpion, count: 1 }]
+    [{ stuff: LightTanks.HC2Scorpion, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 720 x Refined Materials → 3 crates of 3 x HC-2 "Scorpion" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 720 }],
-    [{ stuff: LightTanks.HC2Scorpion, count: 9 }]
+    [{ stuff: LightTanks.HC2Scorpion, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 900 x Refined Materials → 4 crates of 3 x HC-2 "Scorpion" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 900 }],
-    [{ stuff: LightTanks.HC2Scorpion, count: 12 }]
+    [{ stuff: LightTanks.HC2Scorpion, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1050 x Refined Materials → 5 crates of 3 x HC-2 "Scorpion" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1050 }],
-    [{ stuff: LightTanks.HC2Scorpion, count: 15 }]
+    [{ stuff: LightTanks.HC2Scorpion, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -179,22 +196,26 @@ const ha1SagarisRecipes: IRecipe[] = [
   // Garage production: 125 x Refined Materials → 1 x HA-1 "Sagaris"
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 125 }],
-    [{ stuff: LightTanks.HA1Sagaris, count: 1 }]
+    [{ stuff: LightTanks.HA1Sagaris, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 899 x Refined Materials → 3 crates of 3 x HA-1 "Sagaris" (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 899 }],
-    [{ stuff: LightTanks.HA1Sagaris, count: 9 }]
+    [{ stuff: LightTanks.HA1Sagaris, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1124 x Refined Materials → 4 crates of 3 x HA-1 "Sagaris" (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1124 }],
-    [{ stuff: LightTanks.HA1Sagaris, count: 12 }]
+    [{ stuff: LightTanks.HA1Sagaris, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1311 x Refined Materials → 5 crates of 3 x HA-1 "Sagaris" (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1311 }],
-    [{ stuff: LightTanks.HA1Sagaris, count: 15 }]
+    [{ stuff: LightTanks.HA1Sagaris, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -203,22 +224,26 @@ const sharkeyDevittBirdeaterMkIRecipes: IRecipe[] = [
   // Garage production: 125 x Refined Materials → 1 x Sharkey-Devitt Birdeater Mk. I
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 125 }],
-    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 1 }]
+    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 1 }],
+    { productionSite: "Garage" }
   ),
   // Mass Production Factory: 899 x Refined Materials → 3 crates of 3 x Sharkey-Devitt Birdeater Mk. I (9 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 899 }],
-    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 9 }]
+    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 9 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1124 x Refined Materials → 4 crates of 3 x Sharkey-Devitt Birdeater Mk. I (12 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1124 }],
-    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 12 }]
+    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 12 }],
+    { productionSite: "Mass Production Factory" }
   ),
   // Mass Production Factory: 1311 x Refined Materials → 5 crates of 3 x Sharkey-Devitt Birdeater Mk. I (15 total)
   createRecipe(
     [{ stuff: Materials.RefinedMaterials, count: 1311 }],
-    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 15 }]
+    [{ stuff: LightTanks.SharkeyDevittBirdeaterMkI, count: 15 }],
+    { productionSite: "Mass Production Factory" }
   ),
 ];
 
@@ -250,4 +275,3 @@ export const lightTanksPack: VehicleCategoryPack = {
   recipes: lightTankRecipes,
   wikiTypes: lightTanksWikiTypes,
 };
-
