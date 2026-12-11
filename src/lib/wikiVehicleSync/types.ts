@@ -14,6 +14,20 @@ export interface WikiProduction {
   output: string;
   faction: string;
   specialStatus: string;
+  /**
+   * Wiki `InputPower` in MW while the order runs.
+   * `null` when Cargo omits the field or it is empty.
+   */
+  inputPower: number | null;
+}
+
+/** Local recipe `powerMw` vs wiki `InputPower` drift for one production row. */
+export interface PowerMismatch {
+  output: string;
+  source: string;
+  wikiPowerMw: number | null;
+  localPowerMw: number | null;
+  reason: "missing_local_site_recipe" | "power_mismatch";
 }
 
 export interface CompareOptions {
@@ -43,6 +57,8 @@ export interface CompareResult {
   orphansInCalculator: string[];
   thinChapters: ThinChapter[];
   noProductionOnWiki: Array<{ name: string; type: string; status: string }>;
+  /** Optional power drift vs local recipes (empty when not computed). */
+  powerMismatches: PowerMismatch[];
   matchedCount: number;
   wikiConsideredCount: number;
   wikiTotalCount: number;

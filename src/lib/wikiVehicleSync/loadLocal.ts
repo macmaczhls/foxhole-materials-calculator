@@ -1,3 +1,4 @@
+import type { IRecipe } from "../domain";
 import { Vehicles } from "../models";
 import { vehicleRecipes } from "../recipes/vehicles";
 
@@ -13,4 +14,9 @@ export function loadLocalVehicleNames(): string[] {
  */
 export function loadLocalRecipeVehicleNames(): string[] {
   return [...vehicleRecipes.keys()];
+}
+
+/** Local vehicle craft recipes keyed by display name (for power drift). */
+export function loadLocalVehicleRecipes(): Map<string, IRecipe[]> {
+  return vehicleRecipes;
 }

@@ -1,4 +1,4 @@
-import type { CompareResult } from "./types";
+import type { CompareResult, PowerMismatch } from "./types";
 
 function pad(value: string, width: number): string {
   return value.length >= width
@@ -15,7 +15,7 @@ export function formatTextReport(result: CompareResult): string {
     `Wiki total: ${result.wikiTotalCount}  considered: ${result.wikiConsideredCount}  matched: ${result.matchedCount}  local: ${result.localCount}`
   );
   lines.push(
-    `Missing in calculator: ${result.missingInCalculator.length}  orphans: ${result.orphansInCalculator.length}  thin chapters: ${result.thinChapters.length}`
+    `Missing in calculator: ${result.missingInCalculator.length}  orphans: ${result.orphansInCalculator.length}  thin chapters: ${result.thinChapters.length}  power drift: ${result.powerMismatches.length}`
   );
   lines.push("");
 
@@ -69,11 +69,35 @@ export function formatTextReport(result: CompareResult): string {
     }
   }
   lines.push("");
+  lines.push(...formatPowerDriftLines(result.powerMismatches));
   lines.push(
     "Note: empty wiki status is not proof of release — review missing names before adding."
   );
 
   return lines.join("\n");
+}
+
+function formatPowerMw(value: number | null): string {
+  return value == null ? "—" : `${value} MW`;
+}
+
+function formatPowerDriftLines(mismatches: PowerMismatch[]): string[] {
+  const lines: string[] = [];
+  lines.push("## Production power drift (InputPower ↔ powerMw)");
+  if (mismatches.length === 0) {
+    lines.push("(none — or power compare not run)");
+  } else {
+    lines.push(
+      `${pad("Source", 28)} ${pad("Output", 36)} ${pad("Wiki", 10)} ${pad("Local", 10)} Reason`
+    );
+    for (const row of mismatches) {
+      lines.push(
+        `${pad(row.source, 28)} ${pad(row.output, 36)} ${pad(formatPowerMw(row.wikiPowerMw), 10)} ${pad(formatPowerMw(row.localPowerMw), 10)} ${row.reason}`
+      );
+    }
+  }
+  lines.push("");
+  return lines;
 }
 
 /** Markdown report suitable for `--out report.md`. */
@@ -94,6 +118,7 @@ export function formatMarkdownReport(result: CompareResult): string {
     `| Orphans in calculator | ${result.orphansInCalculator.length} |`
   );
   lines.push(`| Thin chapters | ${result.thinChapters.length} |`);
+  lines.push(`| Power drift | ${result.powerMismatches.length} |`);
   lines.push("");
 
   lines.push("## Missing in calculator");
@@ -144,6 +169,21 @@ export function formatMarkdownReport(result: CompareResult): string {
   } else {
     for (const row of result.noProductionOnWiki) {
       lines.push(`- **${row.type}**: ${row.name}`);
+    }
+  }
+  lines.push("");
+
+  lines.push("## Production power drift (InputPower ↔ powerMw)");
+  lines.push("");
+  if (result.powerMismatches.length === 0) {
+    lines.push("_None (or power compare not run)_");
+  } else {
+    lines.push("| Source | Output | Wiki | Local | Reason |");
+    lines.push("| --- | --- | --- | --- | --- |");
+    for (const row of result.powerMismatches) {
+      lines.push(
+        `| ${row.source} | ${row.output} | ${formatPowerMw(row.wikiPowerMw)} | ${formatPowerMw(row.localPowerMw)} | ${row.reason} |`
+      );
     }
   }
   lines.push("");

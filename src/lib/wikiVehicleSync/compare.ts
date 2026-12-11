@@ -151,6 +151,7 @@ export function compareWikiToLocal(
     orphansInCalculator,
     thinChapters,
     noProductionOnWiki,
+    powerMismatches: [],
     matchedCount: matchedWikiKeys.size,
     wikiConsideredCount: considered.length,
     wikiTotalCount: wikiVehicles.length,

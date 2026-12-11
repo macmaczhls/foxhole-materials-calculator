@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
+import type { IRecipe } from "../lib/domain";
 import {
   DEFAULT_ALIASES,
+  compareVehicleProductionPower,
   compareWikiToLocal,
   editDistance,
   findNearMisses,
@@ -12,6 +14,8 @@ import {
   loadLocalVehicleNames,
   mapWikiTypeToChapter,
   normalizeName,
+  normalizePowerMw,
+  parseInputPower,
   parseProductionCargo,
   parseVehiclesCargo,
   resolveAlias,
@@ -80,6 +84,20 @@ describe("wikiVehicleSync cargo parsers", () => {
     );
     expect(production.length).toBeGreaterThan(0);
     expect(production[0].output).toBeTruthy();
+    expect(production.some((row) => row.inputPower === 10)).toBe(true);
+    expect(production.some((row) => row.inputPower === 8)).toBe(true);
+    expect(production.some((row) => row.inputPower === 2)).toBe(true);
+    expect(
+      production.some((row) => row.source === "Garage" && row.inputPower == null)
+    ).toBe(true);
+  });
+
+  test("parseInputPower treats blank and invalid as null", () => {
+    expect(parseInputPower("")).toBeNull();
+    expect(parseInputPower("  ")).toBeNull();
+    expect(parseInputPower("8")).toBe(8);
+    expect(parseInputPower("10.5")).toBe(10.5);
+    expect(parseInputPower("nope")).toBeNull();
   });
 
   test("throws on cargo error payload", () => {
@@ -152,6 +170,7 @@ describe("wikiVehicleSync compare", () => {
     // Unavailable on wiki still counts as present for orphan detection
     expect(result.orphansInCalculator).not.toContain("BMS - White Whale");
     expect(result.matchedCount).toBeGreaterThanOrEqual(6);
+    expect(result.powerMismatches).toEqual([]);
   });
 
   test("include flags surface Relic and Unavailable", () => {
@@ -201,6 +220,115 @@ describe("wikiVehicleSync compare", () => {
     const md = formatMarkdownReport(result);
     expect(text).toContain("Missing in calculator");
     expect(md).toContain("# Wiki ↔ Calculator vehicle sync");
+  });
+});
+
+describe("wikiVehicleSync power compare", () => {
+  test("normalizePowerMw collapses 0 and null", () => {
+    expect(normalizePowerMw(null)).toBeNull();
+    expect(normalizePowerMw(undefined)).toBeNull();
+    expect(normalizePowerMw(0)).toBeNull();
+    expect(normalizePowerMw(8)).toBe(8);
+  });
+
+  test("reports power_mismatch and missing_local_site_recipe", () => {
+    const localRecipes = new Map<string, IRecipe[]>([
+      [
+        'T3 "Xiphos"',
+        [
+          {
+            id: 1,
+            required: [],
+            produced: [],
+            productionSite: "Small Assembly Station",
+            powerMw: 2,
+          },
+        ],
+      ],
+      [
+        "Flood Mk. I",
+        [
+          {
+            id: 2,
+            required: [],
+            produced: [],
+            productionSite: "Large Assembly Station",
+            // intentionally missing powerMw
+          },
+        ],
+      ],
+    ]);
+
+    const mismatches = compareVehicleProductionPower(
+      [
+        {
+          source: "Small Assembly Station",
+          productionCategory: "Small Assembly Station Vehicles",
+          output: 'T3 "Xiphos"',
+          faction: "Colonial",
+          specialStatus: "",
+          inputPower: 2,
+        },
+        {
+          source: "Large Assembly Station",
+          productionCategory: "Large Assembly Station Vehicles",
+          output: "Flood Mk. I",
+          faction: "Warden",
+          specialStatus: "",
+          inputPower: 8,
+        },
+        {
+          source: "Dry Dock",
+          productionCategory: "Dry Dock Vehicles",
+          output: "BMS - White Whale",
+          faction: "Neutral",
+          specialStatus: "",
+          inputPower: 10,
+        },
+        {
+          source: "Garage",
+          productionCategory: "Garage Vehicles",
+          output: 'T3 "Xiphos"',
+          faction: "Colonial",
+          specialStatus: "",
+          inputPower: null,
+        },
+      ],
+      localRecipes
+    );
+
+    expect(mismatches).toEqual([
+      {
+        output: "Flood Mk. I",
+        source: "Large Assembly Station",
+        wikiPowerMw: 8,
+        localPowerMw: null,
+        reason: "power_mismatch",
+      },
+    ]);
+
+    const withMissingSite = compareVehicleProductionPower(
+      [
+        {
+          source: "Dry Dock",
+          productionCategory: "Dry Dock Vehicles",
+          output: 'T3 "Xiphos"',
+          faction: "Colonial",
+          specialStatus: "",
+          inputPower: 10,
+        },
+      ],
+      localRecipes
+    );
+    expect(withMissingSite).toEqual([
+      {
+        output: 'T3 "Xiphos"',
+        source: "Dry Dock",
+        wikiPowerMw: 10,
+        localPowerMw: null,
+        reason: "missing_local_site_recipe",
+      },
+    ]);
   });
 });
 

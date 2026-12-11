@@ -13,12 +13,14 @@ import path from "node:path";
 
 import {
   DEFAULT_ALIASES,
+  compareVehicleProductionPower,
   compareWikiToLocal,
   fetchWikiVehicleProduction,
   fetchWikiVehicles,
   formatMarkdownReport,
   formatTextReport,
   loadLocalVehicleNames,
+  loadLocalVehicleRecipes,
   parseProductionCargo,
   parseVehiclesCargo,
   type CargoQueryResponse,
@@ -30,6 +32,7 @@ import {
 interface CliOptions {
   includeRelic: boolean;
   includeUnavailable: boolean;
+  comparePower: boolean;
   json: boolean;
   out: string | null;
   cacheDir: string;
@@ -52,6 +55,7 @@ Options:
   --offline                Use cache only (no network)
   --refresh                Force re-fetch and overwrite cache
   --fixture                Use bundled sample Cargo fixtures (offline)
+  --compare-power          Compare wiki InputPower to local vehicle powerMw
   --thin-threshold <n>     Min wiki vehicles per type for thin-chapter check (default: 2)
   --help                   Show this help
 `);
@@ -61,6 +65,7 @@ function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
     includeRelic: false,
     includeUnavailable: false,
+    comparePower: false,
     json: false,
     out: null,
     cacheDir: "tmp",
@@ -79,6 +84,9 @@ function parseArgs(argv: string[]): CliOptions {
         break;
       case "--include-unavailable":
         options.includeUnavailable = true;
+        break;
+      case "--compare-power":
+        options.comparePower = true;
         break;
       case "--json":
         options.json = true;
@@ -229,7 +237,7 @@ function buildResult(
   production: WikiProduction[],
   options: CliOptions
 ): CompareResult {
-  return compareWikiToLocal(
+  const result = compareWikiToLocal(
     vehicles,
     loadLocalVehicleNames(),
     production,
@@ -240,6 +248,19 @@ function buildResult(
       thinChapterThreshold: options.thinChapterThreshold,
     }
   );
+
+  if (!options.comparePower) {
+    return result;
+  }
+
+  return {
+    ...result,
+    powerMismatches: compareVehicleProductionPower(
+      production,
+      loadLocalVehicleRecipes(),
+      DEFAULT_ALIASES
+    ),
+  };
 }
 
 async function main(): Promise<void> {
