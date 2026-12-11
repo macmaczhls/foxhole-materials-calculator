@@ -36,7 +36,7 @@ const rinnspeirMkIZealotRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
     [{ stuff: TransportAircrafts.RinnspeirMkIZealot, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -58,7 +58,7 @@ const v5bPegasusRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
     [{ stuff: TransportAircrafts.V5bPegasus, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 

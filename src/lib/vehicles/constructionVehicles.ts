@@ -56,7 +56,7 @@ const bmsFabricatorRecipes: IRecipe[] = [
       { stuff: ConstructionVehicles.BMSUniversalAssemblyRig, count: 1 },
     ],
     [{ stuff: ConstructionVehicles.BMSFabricator, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

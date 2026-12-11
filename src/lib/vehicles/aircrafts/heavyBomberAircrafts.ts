@@ -39,7 +39,7 @@ const tulkaP4WelkinriveRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
     [{ stuff: HeavyBomberAircrafts.TulkaP4Welkinrive, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -63,7 +63,7 @@ const v1TzykaliaRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 10 },
     ],
     [{ stuff: HeavyBomberAircrafts.V1Tzykalia, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 

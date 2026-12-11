@@ -33,7 +33,7 @@ const mergo4MyrmidonRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 4 },
     ],
     [{ stuff: DiveBomberAircrafts.Mergo4Myrmidon, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 

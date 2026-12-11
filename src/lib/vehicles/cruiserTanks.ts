@@ -60,7 +60,7 @@ const gallagherHighwaymanMkIIIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
     [{ stuff: CruiserTanks.GallagherHighwaymanMkIII, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -76,7 +76,7 @@ const gallagherThornfallMkVIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 15 },
     ],
     [{ stuff: CruiserTanks.GallagherThornfallMkVI, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -91,7 +91,7 @@ const gallagherOutlawMkIIRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 10 },
     ],
     [{ stuff: CruiserTanks.GallagherOutlawMkII, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

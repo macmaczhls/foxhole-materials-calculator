@@ -82,7 +82,7 @@ const navalHullSegmentsRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 4 },
     ],
     [{ stuff: Materials.NavalHullSegments, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -95,7 +95,7 @@ const navalShellPlatingRecipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 1 },
     ],
     [{ stuff: Materials.NavalShellPlating, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -108,7 +108,7 @@ const navalTurbineComponentsRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 20 },
     ],
     [{ stuff: Materials.NavalTurbineComponents, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -123,7 +123,7 @@ const bmsLonghookRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.BMSLonghook, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -333,7 +333,7 @@ const titanRecipes: IRecipe[] = [
       { stuff: Materials.NavalTurbineComponents, count: 4 },
     ],
     [{ stuff: NavalVehicles.Titan, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -375,7 +375,7 @@ const callahanRecipes: IRecipe[] = [
       { stuff: Materials.NavalTurbineComponents, count: 4 },
     ],
     [{ stuff: NavalVehicles.Callahan, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -539,7 +539,7 @@ const blacksteeleRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 12 },
     ],
     [{ stuff: NavalVehicles.Blacksteele, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -552,7 +552,7 @@ const bmsBowheadRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.BMSBowhead, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -565,7 +565,7 @@ const bmsBluefinRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 25 },
     ],
     [{ stuff: NavalVehicles.BMSBluefin, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -578,7 +578,7 @@ const nakkiRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.Nakki, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -591,7 +591,7 @@ const tummlerByVACRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.TummlerByVAC, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -604,7 +604,7 @@ const conquerorRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 12 },
     ],
     [{ stuff: NavalVehicles.Conqueror, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -617,7 +617,7 @@ const acbTridentRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 15 },
     ],
     [{ stuff: NavalVehicles.ACbTrident, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -630,7 +630,7 @@ const mercyRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 20 },
     ],
     [{ stuff: NavalVehicles.Mercy, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 
@@ -643,7 +643,7 @@ const poseidonRecipes: IRecipe[] = [
       { stuff: Materials.NavalShellPlating, count: 20 },
     ],
     [{ stuff: NavalVehicles.Poseidon, count: 1 }],
-    { productionSite: ProductionSites.DryDock }
+    { productionSite: ProductionSites.DryDock, powerMw: 10 }
   ),
 ];
 

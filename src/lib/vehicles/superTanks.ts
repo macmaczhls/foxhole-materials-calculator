@@ -29,7 +29,7 @@ const cullenPredatorMkIIIRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 3 },
     ],
     [{ stuff: SuperTanks.CullenPredatorMkIII, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -45,7 +45,7 @@ const o75bAresRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 3 },
     ],
     [{ stuff: SuperTanks.O75bAres, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 

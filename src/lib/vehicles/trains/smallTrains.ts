@@ -31,7 +31,7 @@ const bmsLinerunnerRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
     [{ stuff: SmallTrains.BMSLinerunner, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -45,7 +45,7 @@ const bmsMineseeker: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 20 },
     ],
     [{ stuff: SmallTrains.BMSMineseeker, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -59,7 +59,7 @@ const bmsRailtruckRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
     [{ stuff: SmallTrains.BMSRailtruck, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -73,7 +73,7 @@ const bmsTinderboxRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
     ],
     [{ stuff: SmallTrains.BMSTinderbox, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -87,7 +87,7 @@ const bmsStowheel: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 15 },
     ],
     [{ stuff: SmallTrains.BMSStowheel, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

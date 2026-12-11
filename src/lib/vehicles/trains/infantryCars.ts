@@ -27,7 +27,7 @@ const bmsHoldoutRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
     [{ stuff: InfantryCars.BMSHoldout, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -41,7 +41,7 @@ const aegisSteelbreakerK5aRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 30 },
     ],
     [{ stuff: InfantryCars.AegisSteelbreakerK5a, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -55,7 +55,7 @@ const oBrienWarsmithV215Recipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 30 },
     ],
     [{ stuff: InfantryCars.OBrienWarsmithV215, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 

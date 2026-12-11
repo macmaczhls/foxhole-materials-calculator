@@ -149,7 +149,7 @@ const dunneLeatherback2aRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.DunneTransport, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.DunneLeatherback2a, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -190,7 +190,7 @@ const dunneLandrunner12cRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.DunneTransport, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.DunneLandrunner12c, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -203,7 +203,7 @@ const r5bSisyphusHaulerRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.R1Hauler, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.R5bSisyphusHauler, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -216,7 +216,7 @@ const r9SpeartipEscortRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.R1Hauler, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.R9SpeartipEscort, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -316,7 +316,7 @@ const cnuteCliffwrestRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.ProcessedConstructionMaterials, count: 40 }],
     [{ stuff: LogisticsVehicles.CnuteCliffwrest, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -326,7 +326,7 @@ const auA150TaurineRiggerRecipes: IRecipe[] = [
   createRecipe(
     [{ stuff: Materials.ProcessedConstructionMaterials, count: 40 }],
     [{ stuff: LogisticsVehicles.AUA150TaurineRigger, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -371,7 +371,7 @@ const dunneDousingEngine3rRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsII, count: 5 },
     ],
     [{ stuff: LogisticsVehicles.DunneDousingEngine3r, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -484,7 +484,7 @@ const bmsScrapHaulerRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 25 },
     ],
     [{ stuff: LogisticsVehicles.BMSScrapHauler, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -501,7 +501,7 @@ const r17RetiariusSkirmisherRecipes: IRecipe[] = [
       { stuff: LogisticsVehicles.R1Hauler, count: 1 },
     ],
     [{ stuff: LogisticsVehicles.R17RetiariusSkirmisher, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

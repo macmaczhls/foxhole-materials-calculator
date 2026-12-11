@@ -57,7 +57,7 @@ const roosterLamploaderRecipes: IRecipe[] = [
       { stuff: Trailers.RoosterJunkwagon, count: 1 },
     ],
     [{ stuff: Trailers.RoosterLamploader, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -71,7 +71,7 @@ const roosterTumbleboxRecipes: IRecipe[] = [
       { stuff: Trailers.RoosterJunkwagon, count: 1 },
     ],
     [{ stuff: Trailers.RoosterTumblebox, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

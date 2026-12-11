@@ -72,7 +72,7 @@ const h8KranescaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 5 },
     ],
     [{ stuff: LightTanks.H8Kranesca, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -87,7 +87,7 @@ const h10PelekysRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
     [{ stuff: LightTanks.H10Pelekys, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -102,7 +102,7 @@ const h19VulcanRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
     [{ stuff: LightTanks.H19Vulcan, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -145,7 +145,7 @@ const devittIronhideMkIVRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
     [{ stuff: LightTanks.DevittIronhideMkIV, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -160,7 +160,7 @@ const devittCaineMkIVMMRRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 3 },
     ],
     [{ stuff: LightTanks.DevittCaineMkIVMMR, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

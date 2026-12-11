@@ -35,7 +35,7 @@ const luminaryMkIIHarbingerRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 2 },
     ],
     [{ stuff: FighterAircrafts.LuminaryMkIIHarbinger, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -55,7 +55,7 @@ const daimonAK5HarpyRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 2 },
     ],
     [{ stuff: FighterAircrafts.DaimonAK5Harpy, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -75,7 +75,7 @@ const toxot902BlindSilverRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 2 },
     ],
     [{ stuff: FighterAircrafts.Toxot902BlindSilver, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
