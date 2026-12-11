@@ -7,8 +7,9 @@ import desiredReducer, {
   selectTreeRecipe,
 } from "../lib/features/desiredSlice";
 import existingReducer from "../lib/features/existingSlice";
-import { Vehicles } from "../lib/models";
+import { Materials, Vehicles } from "../lib/models";
 import { ProductionSites } from "../lib/productionSites";
+
 
 jest.mock("next/image", () => ({
   __esModule: true,
@@ -76,4 +77,23 @@ describe("RequiredBuildings", () => {
     ).toBeGreaterThan(0);
     expect(screen.queryByText("Garage")).toBeNull();
   });
+
+  test("shows peak MW for powered material crafts", () => {
+    const store = createTestStore();
+    const rowId = store.getState().desired.rows[0].id;
+    store.dispatch(
+      changeStuff({ rowId, value: Materials.ConstructionMaterials })
+    );
+
+    render(
+      <Provider store={store}>
+        <RequiredBuildings />
+      </Provider>
+    );
+
+    expect(screen.getByText("Buildings needed")).toBeTruthy();
+    expect(screen.getAllByText("Materials Factory").length).toBeGreaterThan(0);
+    expect(screen.getByText("2 MW")).toBeTruthy();
+  });
 });
+

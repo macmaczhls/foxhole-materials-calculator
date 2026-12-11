@@ -24,6 +24,14 @@ _Avoid_: Craft, blueprint
 The building or facility where a **Recipe** is crafted (Garage, Mass Production Factory, Materials Factory, …). Stored on the **Recipe** as `productionSite` when known; named via `ProductionSites` in `src/lib/productionSites.ts` (aligned with **ProductionBuildings** where catalogued). Used to label recipe options and to list buildings needed for selected **RecipeTree**s.
 _Avoid_: Facility (ambiguous with facility upgrades / power), craft location, raw site string literals in packs
 
+**Facility power (MW)**:
+Power draw of a craft **Recipe** while its order runs (wiki `InputPower`), stored as `powerMw`. A rate, not a stockpiled **Stuff**.
+_Avoid_: Electricity as a material stack, MW × craft count as “total power”
+
+**Power demand**:
+Peak **Facility power (MW)** per **Production site** on selected **RecipeTree** paths (`collectPowerDemand`: max draw among steps that share a site). Shown on Buildings needed next to each site when greater than zero.
+_Avoid_: Summing MW across queues on the same building
+
 **RecipeTree**:
 A rooted selection of **Recipe**s for desired **Stuff** and each nested input, recording which recipe is chosen at every level. Construction and path selection live in `src/lib/recipeTree.ts` (`buildRecipeTree`, `selectRecipeAtPath`); callers store or traverse trees without reimplementing that graph walk.
 

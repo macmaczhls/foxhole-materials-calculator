@@ -23,11 +23,18 @@ export interface IRecipe {
    * recipes.
    */
   productionSite?: string;
+  /**
+   * Facility power draw in MW while this order runs (wiki `InputPower`).
+   * Omit or 0 when the craft does not draw facility power.
+   */
+  powerMw?: number;
 }
 
 /** Optional metadata when creating a recipe (kept as a bag for future fields). */
 export type CreateRecipeOptions = {
   productionSite?: string;
+  /** MW drawn while this order runs (wiki InputPower). Omit/0 = none. */
+  powerMw?: number;
 };
 
 export interface RecipeTree {
