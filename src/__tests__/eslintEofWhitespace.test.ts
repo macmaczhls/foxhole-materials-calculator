@@ -1,12 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { unlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const eslintBin = path.join(process.cwd(), "node_modules", ".bin", "eslint");
+// Under /tmp/, which is already gitignored — no special .gitignore entry needed.
 const fixturePath = path.join(
   process.cwd(),
-  "src",
-  "__tests__",
+  "tmp",
   "eof-whitespace.fixture.ts"
 );
 
@@ -27,6 +27,10 @@ function runEslint(): { ok: boolean; output: string } {
 }
 
 describe("eslint EOF whitespace rules", () => {
+  beforeAll(() => {
+    mkdirSync(path.dirname(fixturePath), { recursive: true });
+  });
+
   afterEach(() => {
     try {
       unlinkSync(fixturePath);
