@@ -4,9 +4,10 @@
       "title": {
         "Source": "Dry Dock",
         "ProductionCategory": "None",
-        "Output": "AC-b “Trident”",
+        "Output": "AC-b \u201cTrident\u201d",
         "Faction": "Col",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": "10"
       }
     },
     {
@@ -15,25 +16,28 @@
         "ProductionCategory": "None",
         "Output": "Mercy",
         "Faction": "War",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": "10"
       }
     },
     {
       "title": {
         "Source": "Garage",
         "ProductionCategory": "None",
-        "Output": "03MM “Caster”",
+        "Output": "03MM \u201cCaster\u201d",
         "Faction": "Col",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": ""
       }
     },
     {
       "title": {
         "Source": "Garage",
         "ProductionCategory": "None",
-        "Output": "AA-2 “Battering Ram”",
+        "Output": "AA-2 \u201cBattering Ram\u201d",
         "Faction": "Col",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": ""
       }
     },
     {
@@ -42,43 +46,48 @@
         "ProductionCategory": "None",
         "Output": "Armoured Fighting Tractor",
         "Faction": "Both",
-        "SpecialStatus": "Relic"
+        "SpecialStatus": "Relic",
+        "InputPower": ""
       }
     },
     {
       "title": {
         "Source": "Garage",
         "ProductionCategory": "None",
-        "Output": "PL-1 “Phalanx”",
+        "Output": "PL-1 \u201cPhalanx\u201d",
         "Faction": "Both",
-        "SpecialStatus": "Relic"
+        "SpecialStatus": "Relic",
+        "InputPower": ""
       }
     },
     {
       "title": {
         "Source": "Garage",
         "ProductionCategory": "None",
-        "Output": "T3 “Xiphos”",
+        "Output": "T3 \u201cXiphos\u201d",
         "Faction": "Col",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": ""
       }
     },
     {
       "title": {
         "Source": "Large Assembly Station",
         "ProductionCategory": "Aircraft Assembly",
-        "Output": "Mergo-4 “Myrmidon”",
+        "Output": "Mergo-4 \u201cMyrmidon\u201d",
         "Faction": "Col",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": "8"
       }
     },
     {
       "title": {
         "Source": "Small Assembly Station",
         "ProductionCategory": "Field Station",
-        "Output": "40-45 “Smelter”",
+        "Output": "40-45 \u201cSmelter\u201d",
         "Faction": "Col",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": "2"
       }
     },
     {
@@ -87,16 +96,18 @@
         "ProductionCategory": "Motor Pool",
         "Output": "O'Brien V.113 Gravekeeper",
         "Faction": "War",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": "2"
       }
     },
     {
       "title": {
         "Source": "Small Assembly Station",
         "ProductionCategory": "None",
-        "Output": "00MS “Stinger”",
+        "Output": "00MS \u201cStinger\u201d",
         "Faction": "Col",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": "2"
       }
     },
     {
@@ -105,7 +116,8 @@
         "ProductionCategory": "Tank Factory",
         "Output": "Devitt Ironhide Mk. IV",
         "Faction": "War",
-        "SpecialStatus": ""
+        "SpecialStatus": "",
+        "InputPower": "2"
       }
     }
   ]

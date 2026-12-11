@@ -50,6 +50,16 @@ export function parseVehiclesCargo(
   });
 }
 
+/** Parse Cargo `InputPower` string into MW, or null when absent/invalid. */
+export function parseInputPower(raw: string): number | null {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return null;
+  }
+  const value = Number(trimmed);
+  return Number.isFinite(value) ? value : null;
+}
+
 /** Parse Cargo `Production` query JSON into typed rows. */
 export function parseProductionCargo(
   response: CargoQueryResponse
@@ -71,6 +81,9 @@ export function parseProductionCargo(
       output: rowField(title, "Output", "output"),
       faction: rowField(title, "Faction", "faction"),
       specialStatus: rowField(title, "SpecialStatus", "specialStatus"),
+      inputPower: parseInputPower(
+        rowField(title, "InputPower", "inputPower", "Inputpower")
+      ),
     };
   });
 }
@@ -166,7 +179,8 @@ export async function fetchWikiVehicleProduction(
   const pages = await fetchAllCargoRows(
     {
       tables: "Production",
-      fields: "Source,ProductionCategory,Output,Faction,SpecialStatus",
+      fields:
+        "Source,ProductionCategory,Output,Faction,SpecialStatus,InputPower",
       where: 'OutputType="vehicle"',
     },
     options

@@ -4,6 +4,7 @@ export {
   fetchAllCargoRows,
   fetchWikiVehicleProduction,
   fetchWikiVehicles,
+  parseInputPower,
   parseProductionCargo,
   parseVehiclesCargo,
 } from "./cargo";
@@ -15,8 +16,13 @@ export {
 } from "./chapterMap";
 export { compareWikiToLocal } from "./compare";
 export {
+  compareVehicleProductionPower,
+  normalizePowerMw,
+} from "./comparePower";
+export {
   loadLocalRecipeVehicleNames,
   loadLocalVehicleNames,
+  loadLocalVehicleRecipes,
 } from "./loadLocal";
 export {
   editDistance,
@@ -30,10 +36,12 @@ export type {
   CompareOptions,
   CompareResult,
   MissingVehicle,
+  PowerMismatch,
   ThinChapter,
   WikiProduction,
   WikiVehicle,
 } from "./types";
+
 
 import aliasesJson from "./aliases.json";
 
