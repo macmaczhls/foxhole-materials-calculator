@@ -160,11 +160,28 @@ describe("Buildings", () => {
         expect(RecipiesByStuff.has(building)).toBe(true);
         const recipes = RecipiesByStuff.get(building);
         expect(recipes).toBeDefined();
-        expect(recipes!.length).toBe(1);
+        const expectedCount =
+          building === ProductionBuildings.DieselPowerPlant
+            ? 4
+            : building === ProductionBuildings.PowerStation
+              ? 5
+              : 1;
+        expect(recipes!.length).toBe(expectedCount);
         expect(productionBuildingRecipes.has(building)).toBe(true);
         expect(buildingRecipes.has(building)).toBe(true);
       });
     });
+
+    test("Diesel Power Plant and Power Station expose fuel generation recipes", () => {
+      const diesel = RecipiesByStuff.get(ProductionBuildings.DieselPowerPlant)!;
+      expect(diesel.slice(1).map((r) => r.outputPowerMw)).toEqual([5, 12, 5]);
+
+      const station = RecipiesByStuff.get(ProductionBuildings.PowerStation)!;
+      expect(station.slice(1).map((r) => r.outputPowerMw)).toEqual([
+        10, 10, 16, 16,
+      ]);
+    });
+
 
     test("world production sites use rebuild cost of 400 Basic Materials", () => {
       const worldSites = [

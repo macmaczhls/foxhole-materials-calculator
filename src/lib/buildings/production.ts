@@ -2,7 +2,7 @@
  * Building registry entries for production facilities.
  * Includes player-built facilities and fixed-map world sites (rebuild cost).
  */
-import { IRecipe, Materials } from "../domain";
+import { IRecipe, Liquids, Materials, RawResources } from "../domain";
 import { createRecipe } from "../recipes/base";
 import { BuildingCategoryPack } from "./pack";
 
@@ -85,14 +85,34 @@ export const productionBuildingRecipes = new Map<string, IRecipe[]>([
       200
     ),
   ],
-  // Construction Vehicle: 150 x Basic Materials → 1 x Diesel Power Plant
+  // Construction + generator fuel lines (wiki Facility Power production)
   [
     ProductionBuildings.DieselPowerPlant,
-    constructionRecipe(
-      ProductionBuildings.DieselPowerPlant,
-      Materials.BasicMaterials,
-      150
-    ),
+    [
+      ...constructionRecipe(
+        ProductionBuildings.DieselPowerPlant,
+        Materials.BasicMaterials,
+        150
+      ),
+      // Diesel Power Plant: 25L Diesel → 5 MW
+      createRecipe(
+        [{ stuff: Liquids.Diesel, count: 25 }],
+        [{ stuff: ProductionBuildings.DieselPowerPlant, count: 1 }],
+        { outputPowerMw: 5 }
+      ),
+      // Diesel Power Plant [Petrol Power Plant]: 50L Petrol → 12 MW
+      createRecipe(
+        [{ stuff: Liquids.Petrol, count: 50 }],
+        [{ stuff: ProductionBuildings.DieselPowerPlant, count: 1 }],
+        { outputPowerMw: 12 }
+      ),
+      // Diesel Power Plant [Coal Power Plant]: 60 x Coal → 5 MW
+      createRecipe(
+        [{ stuff: RawResources.Coal, count: 60 }],
+        [{ stuff: ProductionBuildings.DieselPowerPlant, count: 1 }],
+        { outputPowerMw: 5 }
+      ),
+    ],
   ],
   // Construction Vehicle: 125 x Construction Materials → 1 x Metalworks Factory
   [
@@ -148,14 +168,52 @@ export const productionBuildingRecipes = new Map<string, IRecipe[]>([
       25
     ),
   ],
-  // Construction Vehicle: 25 x Processed Construction Materials → 1 x Power Station
+  // Construction + generator fuel lines (wiki Facility Power production)
   [
     ProductionBuildings.PowerStation,
-    constructionRecipe(
-      ProductionBuildings.PowerStation,
-      Materials.ProcessedConstructionMaterials,
-      25
-    ),
+    [
+      ...constructionRecipe(
+        ProductionBuildings.PowerStation,
+        Materials.ProcessedConstructionMaterials,
+        25
+      ),
+      // Power Station: 30 x Coal + 1L Water → 10 MW
+      createRecipe(
+        [
+          { stuff: RawResources.Coal, count: 30 },
+          { stuff: Liquids.Water, count: 1 },
+        ],
+        [{ stuff: ProductionBuildings.PowerStation, count: 1 }],
+        { outputPowerMw: 10 }
+      ),
+      // Power Station: 50L Oil → 10 MW
+      createRecipe(
+        [{ stuff: Liquids.Oil, count: 50 }],
+        [{ stuff: ProductionBuildings.PowerStation, count: 1 }],
+        { outputPowerMw: 10 }
+      ),
+      // Power Station [Sulfuric Reactor]: 30 x Coke + 1L Water → 16 MW + 5 Sulfur
+      createRecipe(
+        [
+          { stuff: RawResources.Coke, count: 30 },
+          { stuff: Liquids.Water, count: 1 },
+        ],
+        [
+          { stuff: ProductionBuildings.PowerStation, count: 1 },
+          { stuff: RawResources.Sulfur, count: 5 },
+        ],
+        { outputPowerMw: 16 }
+      ),
+      // Power Station [Sulfuric Reactor]: 50L Heavy Oil → 16 MW + 5 Sulfur
+      createRecipe(
+        [{ stuff: Liquids.HeavyOil, count: 50 }],
+        [
+          { stuff: ProductionBuildings.PowerStation, count: 1 },
+          { stuff: RawResources.Sulfur, count: 5 },
+        ],
+        { outputPowerMw: 16 }
+      ),
+    ],
   ],
   // Construction Vehicle: 250 x Processed Construction Materials → 1 x Aircraft Maintenance Factory
   [

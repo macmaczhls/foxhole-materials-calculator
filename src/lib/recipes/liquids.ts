@@ -2,6 +2,15 @@ import { Liquids, RawResources, IRecipe } from "../models";
 import { ProductionSites } from "../productionSites";
 import { createRecipe, createEmptyRecipe } from "./base";
 
+const dieselRecipes: IRecipe[] = [
+  // Refinery: 10 x Salvage → 100L Diesel (world site; no facility power)
+  createRecipe(
+    [{ stuff: RawResources.Salvage, count: 10 }],
+    [{ stuff: Liquids.Diesel, count: 100 }],
+    { productionSite: ProductionSites.Refinery }
+  ),
+];
+
 const petrolRecipes: IRecipe[] = [
   // Oil Refinery: Oil → Petrol (1 MW)
   createRecipe(
@@ -96,9 +105,11 @@ const oilRecipes: IRecipe[] = [
 const waterRecipes: IRecipe[] = [createEmptyRecipe(Liquids.Water)];
 
 export const liquidRecipes = new Map<string, IRecipe[]>([
+  [Liquids.Diesel, dieselRecipes],
   [Liquids.Petrol, petrolRecipes],
   [Liquids.HeavyOil, heavyOilRecipes],
   [Liquids.Water, waterRecipes],
   [Liquids.EnrichedOil, enrichedOilRecipes],
   [Liquids.Oil, oilRecipes],
 ]);
+

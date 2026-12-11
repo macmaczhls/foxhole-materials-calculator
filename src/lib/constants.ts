@@ -39,11 +39,13 @@ export const ICONS_MAP = new Map<string, string>([
   [Materials.NavalTurbineComponents, "ShipPart3"],
 
   // Liquids
+  [Liquids.Diesel, "ResourceFuelIcon"],
   [Liquids.Petrol, "RefinedFuelIcon"],
   [Liquids.HeavyOil, "HeavyOilIcon"],
   [Liquids.Water, "WaterIcon"],
   [Liquids.EnrichedOil, "EnrichedOilIcon"],
   [Liquids.Oil, "OilIcon"],
+
 
   // Raw Resources
   [RawResources.Salvage, "SalvageIcon"],
