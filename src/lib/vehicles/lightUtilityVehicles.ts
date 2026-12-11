@@ -71,7 +71,7 @@ const uv24IcarusRecipes: IRecipe[] = [
       { stuff: LightUtilityVehicles.UV05aArgonaut, count: 1 },
     ],
     [{ stuff: LightUtilityVehicles.UV24Icarus, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -84,7 +84,7 @@ const uv5cOdysseyRecipes: IRecipe[] = [
       { stuff: LightUtilityVehicles.UV05aArgonaut, count: 1 },
     ],
     [{ stuff: LightUtilityVehicles.UV5cOdyssey, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -126,7 +126,7 @@ const drummondLoscann55cRecipes: IRecipe[] = [
       { stuff: LightUtilityVehicles.Drummond100a, count: 1 },
     ],
     [{ stuff: LightUtilityVehicles.DrummondLoscann55c, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -140,7 +140,7 @@ const drummondSpitfire100dRecipes: IRecipe[] = [
       { stuff: LightUtilityVehicles.Drummond100a, count: 1 },
     ],
     [{ stuff: LightUtilityVehicles.DrummondSpitfire100d, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

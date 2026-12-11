@@ -31,7 +31,7 @@ const tulkaI19WhiteRavenRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 2 },
     ],
     [{ stuff: AmphibiousFighterAircrafts.TulkaI19WhiteRaven, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 

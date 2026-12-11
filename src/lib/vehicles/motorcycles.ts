@@ -56,7 +56,7 @@ const o0msStingerRecipes: IRecipe[] = [
       { stuff: Motorcycles.O3MMCaster, count: 1 },
     ],
     [{ stuff: Motorcycles.O0MSStinger, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

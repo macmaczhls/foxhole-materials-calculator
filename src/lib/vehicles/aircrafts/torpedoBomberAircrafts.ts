@@ -33,7 +33,7 @@ const m925AustringerManOWarRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 4 },
     ],
     [{ stuff: TorpedoBomberAircrafts.M925AustringerManOWar, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 

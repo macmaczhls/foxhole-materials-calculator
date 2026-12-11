@@ -59,7 +59,7 @@ const kingJesterMkI1Recipes: IRecipe[] = [
       { stuff: Tanks.KingSpireMkI, count: 1 },
     ],
     [{ stuff: Tanks.KingJesterMkI1, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -73,7 +73,7 @@ const kingGallantMkIIRecipes: IRecipe[] = [
       { stuff: Tanks.KingSpireMkI, count: 1 },
     ],
     [{ stuff: Tanks.KingGallantMkII, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

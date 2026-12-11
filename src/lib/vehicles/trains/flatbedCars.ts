@@ -33,7 +33,7 @@ const bmsLongriderRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 10 },
     ],
     [{ stuff: FlatbedCars.BMSLongrider, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -47,7 +47,7 @@ const bmsRockholdRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
     [{ stuff: FlatbedCars.BMSRockhold, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -61,7 +61,7 @@ const bmsRoadhouseRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 5 },
     ],
     [{ stuff: FlatbedCars.BMSRoadhouse, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -75,7 +75,7 @@ const bmsBlackBoltRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 50 },
     ],
     [{ stuff: FlatbedCars.BMSBlackBolt, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -91,7 +91,7 @@ const bmsBloodtenderRecipes: IRecipe[] = [
       { stuff: Materials.RareAlloys, count: 2 },
     ],
     [{ stuff: FlatbedCars.BMSBloodtender, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 
@@ -108,7 +108,7 @@ const tempestCannonRA2Recipes: IRecipe[] = [
       { stuff: Materials.ThermalShielding, count: 45 },
     ],
     [{ stuff: FlatbedCars.TempestCannonRA2, count: 1 }],
-    { productionSite: ProductionSites.LargeAssemblyStation }
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
 

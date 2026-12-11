@@ -70,7 +70,7 @@ const spathaRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIV, count: 8 },
     ],
     [{ stuff: AssaultTanks.Spatha, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 // 85V-g "Talos" Assault Tank recipes
@@ -87,7 +87,7 @@ const talosRecipes: IRecipe[] = [
       { stuff: AssaultTanks.Falchion, count: 1 },
     ],
     [{ stuff: AssaultTanks.Talos, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -130,7 +130,7 @@ const ranseurRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsIII, count: 10 },
     ],
     [{ stuff: AssaultTanks.Ranseur, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -173,7 +173,7 @@ const silverhandChieftainMkVIRecipes: IRecipe[] = [
       { stuff: AssaultTanks.SilverhandMkIV, count: 1 },
     ],
     [{ stuff: AssaultTanks.SilverhandChieftainMkVI, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -188,7 +188,7 @@ const silverhandLordscarMkXRecipes: IRecipe[] = [
       { stuff: AssaultTanks.SilverhandMkIV, count: 1 },
     ],
     [{ stuff: AssaultTanks.SilverhandLordscarMkX, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

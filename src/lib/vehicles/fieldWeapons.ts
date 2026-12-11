@@ -55,7 +55,7 @@ const duncansCoin20mmRecipes: IRecipe[] = [
       { stuff: FieldWeapons.Swallowtail, count: 1 },
     ],
     [{ stuff: FieldWeapons.DuncansCoin20mm, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
@@ -69,7 +69,7 @@ const ga6CestusRecipes: IRecipe[] = [
       { stuff: FieldWeapons.Sagittarii, count: 1 },
     ],
     [{ stuff: FieldWeapons.GA6Cestus, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 

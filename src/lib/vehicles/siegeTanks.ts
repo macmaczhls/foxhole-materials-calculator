@@ -26,7 +26,7 @@ const hc7BallistaRecipes: IRecipe[] = [
       { stuff: LightTanks.HC2Scorpion, count: 1 },
     ],
     [{ stuff: SiegeTanks.HC7Ballista, count: 1 }],
-    { productionSite: ProductionSites.SmallAssemblyStation }
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
   ),
 ];
 
