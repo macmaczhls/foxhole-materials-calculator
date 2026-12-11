@@ -102,4 +102,3 @@ describe("wikiVehicleSync report formatters", () => {
     expect(md).toContain("| Power drift | 1 |");
   });
 });
-

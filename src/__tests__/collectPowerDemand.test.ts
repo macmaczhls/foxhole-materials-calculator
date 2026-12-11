@@ -82,4 +82,3 @@ describe("sumSitePeakMw", () => {
     ).toBe(10);
   });
 });
-
