@@ -4,6 +4,7 @@ import { selectExistingItems } from "./features/existingSlice";
 import { IRecipe } from "./models";
 import { createSelector } from "@reduxjs/toolkit";
 import { adjustReport } from "./services/adjustReport";
+import { collectPowerDemand } from "./services/collectPowerDemand";
 import { collectProductionSites } from "./services/collectProductionSites";
 
 export const useTreeSelectedRecipe = (
@@ -30,4 +31,10 @@ export const selectAdjustedReport = createSelector(
 export const selectRequiredProductionSites = createSelector(
   [selectRows],
   (rows) => collectProductionSites(rows.map((row) => row.recipeTree))
+);
+
+/** Production sites with peak MW demand on selected recipe paths. */
+export const selectRequiredBuildingsPower = createSelector(
+  [selectRows],
+  (rows) => collectPowerDemand(rows.map((row) => row.recipeTree))
 );

@@ -1,4 +1,5 @@
 import { RawResources, IRecipe } from "../models";
+import { ProductionSites } from "../productionSites";
 import { createRecipe, createEmptyRecipe, emptyRecipePair } from "./base";
 
 const componentsRecipes: IRecipe[] = [
@@ -10,10 +11,13 @@ const componentsRecipes: IRecipe[] = [
 ];
 
 const cokeRecipes: IRecipe[] = [
+  // Coal Refinery: Coal → Coke (3 MW)
   createRecipe(
     [{ stuff: RawResources.Coal, count: 200 }],
-    [{ stuff: RawResources.Coke, count: 180 }]
+    [{ stuff: RawResources.Coke, count: 180 }],
+    { productionSite: ProductionSites.CoalRefinery, powerMw: 3 }
   ),
+  // Coal Refinery [Advanced Coal Liquefier]: Coal + Water → Coke + Heavy Oil (6 MW)
   createRecipe(
     [
       { stuff: RawResources.Coal, count: 300 },
@@ -22,14 +26,17 @@ const cokeRecipes: IRecipe[] = [
     [
       { stuff: RawResources.Coke, count: 260 },
       { stuff: "Heavy Oil", count: 60 },
-    ]
+    ],
+    { productionSite: ProductionSites.CoalRefinery, powerMw: 6 }
   ),
+  // Coal Refinery [Coke Furnace]: Coal → Coke + Sulfur (3 MW)
   createRecipe(
     [{ stuff: RawResources.Coal, count: 200 }],
     [
       { stuff: RawResources.Coke, count: 165 },
       { stuff: RawResources.Sulfur, count: 15 },
-    ]
+    ],
+    { productionSite: ProductionSites.CoalRefinery, powerMw: 3 }
   ),
 ];
 

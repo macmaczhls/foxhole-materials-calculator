@@ -14,6 +14,7 @@ export function createRecipe(
     ...(options?.productionSite !== undefined
       ? { productionSite: options.productionSite }
       : {}),
+    ...(options?.powerMw !== undefined ? { powerMw: options.powerMw } : {}),
   };
 }
 

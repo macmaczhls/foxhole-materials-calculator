@@ -52,4 +52,19 @@ describe("RecipeDisplay", () => {
 
     expect(screen.getByText("at Garage")).toBeTruthy();
   });
+
+  it("shows facility power when powerMw is set", () => {
+    const recipe: IRecipe = {
+      id: 43,
+      required: [{ stuff: RawResources.Salvage, count: 10 }],
+      produced: [{ stuff: Materials.ConstructionMaterials, count: 1 }],
+      productionSite: ProductionSites.MaterialsFactory,
+      powerMw: 2,
+    };
+
+    render(<RecipeDisplay recipe={recipe} />);
+
+    expect(screen.getByText("2 MW")).toBeTruthy();
+  });
 });
+

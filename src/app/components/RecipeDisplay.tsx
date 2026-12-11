@@ -36,6 +36,9 @@ export function RecipeDisplay({ recipe }: RecipeDisplayProps) {
           at {recipe.productionSite}
         </span>
       ) : null}
+      {recipe.powerMw != null && recipe.powerMw > 0 ? (
+        <span className="ml-2 text-xs text-muted-400">{recipe.powerMw} MW</span>
+      ) : null}
     </div>
   );
 }
