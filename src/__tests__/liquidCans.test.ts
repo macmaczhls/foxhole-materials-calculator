@@ -7,6 +7,7 @@ import {
 describe("Liquid Can Calculations", () => {
   describe("LIQUID_CAN_CAPACITIES", () => {
     test("has correct capacities for all liquids", () => {
+      expect(LIQUID_CAN_CAPACITIES[Liquids.Diesel]).toBe(100);
       expect(LIQUID_CAN_CAPACITIES[Liquids.Petrol]).toBe(50);
       expect(LIQUID_CAN_CAPACITIES[Liquids.HeavyOil]).toBe(30);
       expect(LIQUID_CAN_CAPACITIES[Liquids.Water]).toBe(50);
@@ -14,6 +15,16 @@ describe("Liquid Can Calculations", () => {
       expect(LIQUID_CAN_CAPACITIES[Liquids.Oil]).toBe(50);
     });
   });
+
+  describe("calculateCanCount Diesel", () => {
+    test("calculates correct can count for Diesel (100L capacity)", () => {
+      expect(calculateCanCount(Liquids.Diesel, 100)).toBe(1);
+      expect(calculateCanCount(Liquids.Diesel, 101)).toBe(2);
+      expect(calculateCanCount(Liquids.Diesel, 25)).toBe(1);
+      expect(calculateCanCount(Liquids.Diesel, 200)).toBe(2);
+    });
+  });
+
 
   describe("calculateCanCount", () => {
     test("calculates correct can count for Petrol (50L capacity)", () => {

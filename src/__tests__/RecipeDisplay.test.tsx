@@ -66,5 +66,18 @@ describe("RecipeDisplay", () => {
 
     expect(screen.getByText("2 MW")).toBeTruthy();
   });
+
+  it("shows generator supply when outputPowerMw is set", () => {
+    const recipe: IRecipe = {
+      id: 44,
+      required: [{ stuff: "Diesel", count: 25 }],
+      produced: [{ stuff: "Diesel Power Plant", count: 1 }],
+      outputPowerMw: 5,
+    };
+
+    render(<RecipeDisplay recipe={recipe} />);
+
+    expect(screen.getByText("supplies 5 MW")).toBeTruthy();
+  });
 });
 

@@ -8,6 +8,7 @@ import {
   collectPowerDemand,
   sumSitePeakMw,
 } from "./services/collectPowerDemand";
+import { collectPowerSupply } from "./services/collectPowerSupply";
 import { collectProductionSites } from "./services/collectProductionSites";
 
 export const useTreeSelectedRecipe = (
@@ -46,4 +47,10 @@ export const selectRequiredBuildingsPower = createSelector(
 export const selectPlannedPeakPowerMw = createSelector(
   [selectRequiredBuildingsPower],
   sumSitePeakMw
+);
+
+/** Generator supply MW from desired Diesel Power Plant / Power Station rows. */
+export const selectPlannedPowerSupplyMw = createSelector(
+  [selectRows],
+  collectPowerSupply
 );

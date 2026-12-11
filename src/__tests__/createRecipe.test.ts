@@ -37,5 +37,15 @@ describe("createRecipe", () => {
     expect(recipe.productionSite).toBe(ProductionSites.MaterialsFactory);
     expect(recipe.powerMw).toBe(2);
   });
+
+  test("attaches outputPowerMw from options", () => {
+    const recipe = createRecipe(
+      [{ stuff: "Diesel", count: 25 }],
+      [{ stuff: "Diesel Power Plant", count: 1 }],
+      { outputPowerMw: 5 }
+    );
+    expect(recipe.outputPowerMw).toBe(5);
+    expect(recipe.powerMw).toBeUndefined();
+  });
 });
 
