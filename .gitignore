@@ -14,6 +14,7 @@
 /coverage
 /playwright-report/
 /test-results/
+src/__tests__/eof-whitespace.fixture.ts
 
 # local wiki sync cache / reports
 /tmp/

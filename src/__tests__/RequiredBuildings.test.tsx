@@ -10,7 +10,6 @@ import existingReducer from "../lib/features/existingSlice";
 import { Materials, Vehicles } from "../lib/models";
 import { ProductionSites } from "../lib/productionSites";
 
-
 jest.mock("next/image", () => ({
   __esModule: true,
   default: ({ alt, ...props }: { alt: string; [key: string]: unknown }) => {
@@ -99,5 +98,3 @@ describe("RequiredBuildings", () => {
     ).toBeTruthy();
   });
 });
-
-

@@ -67,4 +67,3 @@ describe("RecipeDisplay", () => {
     expect(screen.getByText("2 MW")).toBeTruthy();
   });
 });
-

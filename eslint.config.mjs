@@ -32,8 +32,17 @@ const eslintConfig = [
     rules: {
       // Enforce consistent linebreak style
       "linebreak-style": ["error", "unix"],
-      // Require newline at end of file
+      // Require exactly one newline at end of file (no missing, no extra blank line)
       "eol-last": ["error", "always"],
+      "no-multiple-empty-lines": [
+        "error",
+        {
+          max: 1,
+          maxBOF: 0,
+          // Prettier keeps a single trailing newline; agents often leave `\n\n` at EOF
+          maxEOF: 0,
+        },
+      ],
       // Disallow trailing whitespace at the end of lines
       "no-trailing-spaces": "error",
       // Disable problematic indent rule that causes stack overflow

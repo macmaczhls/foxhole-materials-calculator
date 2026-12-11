@@ -40,4 +40,3 @@ describe("ProductionSites", () => {
     expect(ProductionSites.FieldBunker).toBe("Field Bunker");
   });
 });
-

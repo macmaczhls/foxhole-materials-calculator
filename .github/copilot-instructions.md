@@ -8,9 +8,12 @@ Next.js TypeScript app for calculating Foxhole game materials and crafting recip
 npm install     # install dependencies
 npm run dev     # start dev server
 npm test        # run tests
-npm run lint    # check code style
+npm run lint    # ESLint (includes single trailing newline / no extra EOF blank line)
+npm run format  # Prettier write (same EOF rule)
 npm run build   # production build (NEVER CANCEL)
 ```
+
+Whitespace: keep **exactly one** trailing newline at EOF (Prettier default). Do not leave an extra blank line at the end of a file — see `AGENTS.md`.
 
 ## Critical Requirements
 
