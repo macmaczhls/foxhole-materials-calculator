@@ -38,4 +38,3 @@ describe("createRecipe", () => {
     expect(recipe.powerMw).toBe(2);
   });
 });
-

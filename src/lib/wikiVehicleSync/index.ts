@@ -42,7 +42,6 @@ export type {
   WikiVehicle,
 } from "./types";
 
-
 import aliasesJson from "./aliases.json";
 
 /** Seeded wiki → local display-name aliases. */
