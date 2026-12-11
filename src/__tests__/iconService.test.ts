@@ -16,6 +16,9 @@ describe("IconService", () => {
     });
 
     it("should return correct icon name with .png extension for liquids", () => {
+      expect(IconService.getIconName(Liquids.Diesel)).toBe(
+        "ResourceFuelIcon.png"
+      );
       expect(IconService.getIconName(Liquids.Petrol)).toBe(
         "RefinedFuelIcon.png"
       );
