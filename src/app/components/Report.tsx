@@ -1,10 +1,14 @@
 import { useAppSelector } from "@/lib/hooks";
-import { selectAdjustedReport } from "@/lib/selectors";
+import {
+  selectAdjustedReport,
+  selectPlannedPeakPowerMw,
+} from "@/lib/selectors";
 import { StuffIcon } from "./StuffIcon";
 
 export function Report() {
   const { initial, raw, excess, excessResult } =
     useAppSelector(selectAdjustedReport);
+  const plannedPeakMw = useAppSelector(selectPlannedPeakPowerMw);
 
   // Check if there are any results to show
   const hasResults = initial.length > 0 || raw.length > 0 || excess.length > 0;
@@ -63,6 +67,20 @@ export function Report() {
               </div>
             </div>
           )}
+          {plannedPeakMw > 0 ? (
+            <div className="mb-3">
+              <div className="section-title">Electricity</div>
+              <p className="mt-2 text-sm text-muted-200">
+                Planned peak: {plannedPeakMw} MW
+              </p>
+              <p className="mt-1 text-xs text-muted-400">
+                Sum of per-site peaks if each production site type runs on its
+                own powered line. Multiple queues on one building only draw the
+                highest queue. Facility power networks cap at 30 MW — this
+                report does not simulate networks.
+              </p>
+            </div>
+          ) : null}
         </>
       )}
     </div>

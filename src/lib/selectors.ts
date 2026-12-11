@@ -4,7 +4,10 @@ import { selectExistingItems } from "./features/existingSlice";
 import { IRecipe } from "./models";
 import { createSelector } from "@reduxjs/toolkit";
 import { adjustReport } from "./services/adjustReport";
-import { collectPowerDemand } from "./services/collectPowerDemand";
+import {
+  collectPowerDemand,
+  sumSitePeakMw,
+} from "./services/collectPowerDemand";
 import { collectProductionSites } from "./services/collectProductionSites";
 
 export const useTreeSelectedRecipe = (
@@ -37,4 +40,10 @@ export const selectRequiredProductionSites = createSelector(
 export const selectRequiredBuildingsPower = createSelector(
   [selectRows],
   (rows) => collectPowerDemand(rows.map((row) => row.recipeTree))
+);
+
+/** Sum of per-site peak MW (planned draw across distinct site types). */
+export const selectPlannedPeakPowerMw = createSelector(
+  [selectRequiredBuildingsPower],
+  sumSitePeakMw
 );
