@@ -29,8 +29,8 @@ Power draw of a craft **Recipe** while its order runs (wiki `InputPower`), store
 _Avoid_: Electricity as a material stack, MW × craft count as “total power”
 
 **Power demand**:
-Peak **Facility power (MW)** per **Production site** on selected **RecipeTree** paths (`collectPowerDemand`: max draw among steps that share a site). Shown on Buildings needed next to each site when greater than zero.
-_Avoid_: Summing MW across queues on the same building
+Peak **Facility power (MW)** per **Production site** on selected **RecipeTree** paths (`collectPowerDemand`: max draw among steps that share a site). Shown on Buildings needed next to each site when greater than zero. **Planned peak** on the report is the sum of those per-site peaks (`sumSitePeakMw`) — draw if each site type runs on its own line, not a full network simulation (Foxhole networks also cap at 30 MW).
+_Avoid_: Summing MW across queues on the same building; treating planned peak as network topology
 
 **RecipeTree**:
 A rooted selection of **Recipe**s for desired **Stuff** and each nested input, recording which recipe is chosen at every level. Construction and path selection live in `src/lib/recipeTree.ts` (`buildRecipeTree`, `selectRecipeAtPath`); callers store or traverse trees without reimplementing that graph walk.

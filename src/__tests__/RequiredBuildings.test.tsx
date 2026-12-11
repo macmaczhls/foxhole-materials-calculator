@@ -94,6 +94,10 @@ describe("RequiredBuildings", () => {
     expect(screen.getByText("Buildings needed")).toBeTruthy();
     expect(screen.getAllByText("Materials Factory").length).toBeGreaterThan(0);
     expect(screen.getByText("2 MW")).toBeTruthy();
+    expect(
+      screen.getByText(/max of queues on one building/, { exact: false })
+    ).toBeTruthy();
   });
 });
+
 

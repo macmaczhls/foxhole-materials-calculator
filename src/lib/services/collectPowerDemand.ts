@@ -47,3 +47,13 @@ export function collectPowerDemand(
     peakMw: peakBySite.get(site) ?? 0,
   }));
 }
+
+/**
+ * Planned peak MW across distinct production sites: sum of per-site peaks.
+ * Assumes each site type runs on its own line; does not simulate networks.
+ */
+export function sumSitePeakMw(
+  demands: ReadonlyArray<Pick<SitePowerDemand, "peakMw">>
+): number {
+  return demands.reduce((total, { peakMw }) => total + peakMw, 0);
+}

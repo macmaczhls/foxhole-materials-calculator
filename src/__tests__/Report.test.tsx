@@ -57,4 +57,14 @@ describe("Report", () => {
     expect(screen.getByText("Initial components")).toBeTruthy();
     expect(screen.getByText("Calculated components")).toBeTruthy();
   });
+
+  it("shows planned peak electricity for powered material crafts", () => {
+    renderReport(true);
+    expect(screen.getByText("Electricity")).toBeTruthy();
+    expect(screen.getByText("Planned peak: 2 MW")).toBeTruthy();
+    expect(
+      screen.getByText(/Facility power networks cap at 30 MW/, { exact: false })
+    ).toBeTruthy();
+  });
 });
+

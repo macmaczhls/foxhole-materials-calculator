@@ -1,5 +1,8 @@
 import { Materials, type IRecipe, type RecipeTree } from "../lib/models";
-import { collectPowerDemand } from "../lib/services/collectPowerDemand";
+import {
+  collectPowerDemand,
+  sumSitePeakMw,
+} from "../lib/services/collectPowerDemand";
 import { createRecipe } from "../lib/recipes/base";
 import { ProductionSites } from "../lib/productionSites";
 
@@ -66,3 +69,17 @@ describe("collectPowerDemand", () => {
     ).toEqual([]);
   });
 });
+
+describe("sumSitePeakMw", () => {
+  test("sums per-site peaks for the planned headline", () => {
+    expect(sumSitePeakMw([])).toBe(0);
+    expect(
+      sumSitePeakMw([
+        { peakMw: 0 },
+        { peakMw: 2 },
+        { peakMw: 8 },
+      ])
+    ).toBe(10);
+  });
+});
+
