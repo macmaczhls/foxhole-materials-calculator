@@ -16,6 +16,7 @@ import { amphibiousScoutAircraftsPack } from "../lib/vehicles/aircrafts/amphibio
 import { diveBomberAircraftsPack } from "../lib/vehicles/aircrafts/diveBomberAircrafts";
 import { fighterAircraftsPack } from "../lib/vehicles/aircrafts/fighterAircrafts";
 import { heavyBomberAircraftsPack } from "../lib/vehicles/aircrafts/heavyBomberAircrafts";
+import { rocketArmedAircraftsPack } from "../lib/vehicles/aircrafts/rocketArmedAircrafts";
 import { torpedoBomberAircraftsPack } from "../lib/vehicles/aircrafts/torpedoBomberAircrafts";
 import { transportAircraftsPack } from "../lib/vehicles/aircrafts/transportAircrafts";
 import { lightTanksPack } from "../lib/vehicles/lightTanks";
@@ -74,6 +75,10 @@ describe("wikiVehicleSync chapter maps by category", () => {
     ).toBe("aircrafts/diveBomberAircrafts.ts");
     expect(isUnmappedWikiType("Dive Bomber Aircraft")).toBe(false);
     expect(
+      chapterMapFromPack(rocketArmedAircraftsPack)["Rocket-Armed Aircraft"]
+    ).toBe("aircrafts/rocketArmedAircrafts.ts");
+    expect(isUnmappedWikiType("Rocket-Armed Aircraft")).toBe(false);
+    expect(
       chapterMapFromPack(transportAircraftsPack)["Transport Aircraft"]
     ).toBe("aircrafts/transportAircrafts.ts");
     expect(mapWikiTypeToChapter("Transport Aircraft")).toBe(
@@ -100,10 +105,12 @@ describe("wikiVehicleSync chapter maps by category", () => {
     expect(unmappedChapterMap["Dive Bomber Aircraft"]).toBeUndefined();
     expect(unmappedChapterMap["Aircraft Carrier"]).toBeUndefined();
     expect(unmappedChapterMap["Transport Aircraft"]).toBeUndefined();
+    expect(unmappedChapterMap["Rocket-Armed Aircraft"]).toBeUndefined();
     expect(unmappedChapterMap.Mech).toBe("unmapped");
     expect(unmappedChapterMap["Torpedo Bomber Aircraft"]).toBeUndefined();
     expect(isUnmappedWikiType("Mech")).toBe(true);
     expect(isUnmappedWikiType("Light Tank")).toBe(false);
+    expect(isUnmappedWikiType("Rocket-Armed Aircraft")).toBe(false);
   });
 
   test("packs do not export *ChapterMap compat constants", () => {

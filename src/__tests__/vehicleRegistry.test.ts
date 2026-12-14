@@ -79,5 +79,8 @@ describe("split vehicle registries", () => {
     expect(WIKI_TYPE_CHAPTER_MAP["Transport Aircraft"]).toBe(
       "aircrafts/transportAircrafts.ts"
     );
+    expect(WIKI_TYPE_CHAPTER_MAP["Rocket-Armed Aircraft"]).toBe(
+      "aircrafts/rocketArmedAircrafts.ts"
+    );
   });
 });
