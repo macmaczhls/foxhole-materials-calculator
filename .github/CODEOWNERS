@@ -2,9 +2,10 @@
 # Replace with a team like @org/maintainers if desired
 
 # Workflow files
-# Critical: dependabot-auto-merge.yml enables auto-merge with write token scopes.
-# It is covered by the pattern below, but we explicitly list it for clarity and security review.
+# Critical: dependabot-auto-merge.yml and auto-merge-after-approval.yml enable
+# merge / auto-merge with write token scopes. Explicitly listed for security review.
 .github/workflows/dependabot-auto-merge.yml @macmaczhl
+.github/workflows/auto-merge-after-approval.yml @macmaczhl
 .github/workflows/ @macmaczhl
 
 # Dependabot config

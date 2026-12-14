@@ -1,0 +1,235 @@
+name: "Auto-merge after approval"
+
+# Merges bot/agent PRs after @macmaczhl approves the current head and required
+# CI is green. Prefer squash (repo allow_squash_merge / ruleset default).
+#
+# Stale approvals: this workflow refuses to merge unless an APPROVED review from
+# macmaczhl targets the current PR head SHA. Branch rules should also enable
+# "Dismiss stale pull request approvals when new commits are pushed"
+# (this repo's Production ruleset already sets dismiss_stale_reviews_on_push).
+#
+# Token: GITHUB_TOKEN with contents:write + pull-requests:write is enough to
+# enable auto-merge / merge when ruleset requirements are already satisfied
+# (no bypass). If merge starts failing with a permissions / ruleset error,
+# add a PAT (or GitHub App) secret with contents + pull-requests (and checks
+# read) and switch github-token to that secret.
+#
+# Use pull_request_review + workflow_run (not pull_request_target): public
+# repos block pull_request_target unless an Actions event policy allows it.
+on:
+  pull_request_review:
+    types: [submitted]
+  workflow_run:
+    workflows: ["Lint and Test"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  # Prefer PR number; fall back to head SHA / run id when workflow_run has no PR list.
+  group: >-
+    auto-merge-after-approval-${{
+      github.event.pull_request.number ||
+      github.event.workflow_run.head_sha ||
+      github.run_id
+    }}
+  cancel-in-progress: true
+
+jobs:
+  merge-if-ready:
+    runs-on: ubuntu-latest
+    # Review path: only act on approvals. CI path: only when Lint and Test succeeded.
+    if: >
+      (github.event_name == 'pull_request_review' && github.event.review.state == 'approved') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request')
+    steps:
+      - name: Merge bot PR when Yahor approved current head and CI is green
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const APPROVER = "macmaczhl";
+            const TRUSTED_BOT_AUTHORS = new Set([
+              "cursor[bot]",
+              "dependabot[bot]",
+              "dependabot-preview[bot]",
+            ]);
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            const resolvePrNumber = () => {
+              if (context.eventName === "pull_request_review") {
+                return context.payload.pull_request.number;
+              }
+              const prs = context.payload.workflow_run.pull_requests || [];
+              if (prs.length === 1) return prs[0].number;
+              return null;
+            };
+
+            let prNumber = resolvePrNumber();
+            if (!prNumber && context.eventName === "workflow_run") {
+              const headBranch = context.payload.workflow_run.head_branch;
+              const headSha = context.payload.workflow_run.head_sha;
+              const pulls = await github.rest.pulls.list({
+                owner,
+                repo,
+                state: "open",
+                head: `${owner}:${headBranch}`,
+                per_page: 10,
+              });
+              const match = pulls.data.find((p) => p.head.sha === headSha);
+              if (match) prNumber = match.number;
+            }
+
+            if (!prNumber) {
+              core.info("Could not resolve PR number; skipping");
+              return;
+            }
+
+            const pr = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: prNumber,
+            });
+
+            if (pr.data.state !== "open" || pr.data.merged) {
+              core.info(`PR #${prNumber} is not open; skipping`);
+              return;
+            }
+
+            if (!pr.data.head.repo || pr.data.head.repo.full_name !== pr.data.base.repo.full_name) {
+              core.info("PR is from a fork or head repo deleted; skipping");
+              return;
+            }
+
+            const author = pr.data.user.login;
+            const isBotAuthor =
+              TRUSTED_BOT_AUTHORS.has(author) || author.endsWith("[bot]");
+            if (!isBotAuthor) {
+              core.info(`Author ${author} is not a bot/agent; skipping`);
+              return;
+            }
+
+            if (author === APPROVER) {
+              core.info("Author is the approver; skipping for safety");
+              return;
+            }
+
+            const headSha = pr.data.head.sha;
+
+            // Approval must be for the current head SHA (re-block on new commits).
+            const reviews = await github.paginate(github.rest.pulls.listReviews, {
+              owner,
+              repo,
+              pull_number: prNumber,
+              per_page: 100,
+            });
+
+            const approvalForHead = [...reviews]
+              .reverse()
+              .find(
+                (r) =>
+                  r.user &&
+                  r.user.login === APPROVER &&
+                  r.state === "APPROVED" &&
+                  r.commit_id === headSha
+              );
+
+            if (!approvalForHead) {
+              core.info(
+                `No non-stale APPROVED review from ${APPROVER} for head ${headSha}; skipping`
+              );
+              return;
+            }
+
+            // Required CI: Lint and Test jobs (lint, test, e2e) must be success on head.
+            const requiredContexts = new Set(["lint", "test", "e2e"]);
+            const checkRuns = await github.paginate(
+              github.rest.checks.listForRef,
+              { owner, repo, ref: headSha, per_page: 100 }
+            );
+            const byName = new Map();
+            for (const run of checkRuns) {
+              // Prefer the latest run per name (list is reverse chronological).
+              if (!byName.has(run.name)) byName.set(run.name, run);
+            }
+
+            const missing = [];
+            const notGreen = [];
+            for (const name of requiredContexts) {
+              const run = byName.get(name);
+              if (!run) {
+                missing.push(name);
+                continue;
+              }
+              if (run.status !== "completed" || run.conclusion !== "success") {
+                notGreen.push(`${name}(${run.status}/${run.conclusion || "n/a"})`);
+              }
+            }
+
+            if (missing.length || notGreen.length) {
+              core.info(
+                `Required CI not green yet (missing=[${missing.join(", ")}] pending_or_failed=[${notGreen.join(", ")}]); enabling auto-merge if possible`
+              );
+
+              if (pr.data.auto_merge) {
+                core.info("Auto-merge already enabled; waiting for checks");
+                return;
+              }
+
+              try {
+                await github.graphql(
+                  `mutation ($pullRequestId: ID!) {
+                    enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: SQUASH }) {
+                      pullRequest { number }
+                    }
+                  }`,
+                  { pullRequestId: pr.data.node_id }
+                );
+                core.info("Auto-merge enabled (squash); will merge when checks pass");
+              } catch (err) {
+                core.warning("Failed to enable auto-merge: " + err.message);
+              }
+              return;
+            }
+
+            if (pr.data.mergeable === false) {
+              core.info("PR is not mergeable (conflicts?); skipping");
+              return;
+            }
+
+            try {
+              await github.rest.pulls.merge({
+                owner,
+                repo,
+                pull_number: prNumber,
+                merge_method: "squash",
+                sha: headSha,
+              });
+              core.info(`Squash-merged PR #${prNumber} at ${headSha}`);
+            } catch (err) {
+              // Race: another job merged, or ruleset still blocking — try auto-merge.
+              core.warning("Direct merge failed: " + err.message);
+              if (!pr.data.auto_merge) {
+                try {
+                  await github.graphql(
+                    `mutation ($pullRequestId: ID!) {
+                      enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: SQUASH }) {
+                        pullRequest { number }
+                      }
+                    }`,
+                    { pullRequestId: pr.data.node_id }
+                  );
+                  core.info("Fell back to enabling auto-merge (squash)");
+                } catch (enableErr) {
+                  core.setFailed(
+                    "Merge and auto-merge both failed. If this is a token/ruleset permissions issue, use a PAT/App secret with contents + pull-requests. " +
+                      enableErr.message
+                  );
+                }
+              }
+            }
