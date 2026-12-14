@@ -20,17 +20,19 @@ name: "Auto-merge after approval"
 # "Dismiss stale pull request approvals when new commits are pushed"
 # (this repo's Production ruleset already sets dismiss_stale_reviews_on_push).
 #
-# Ruleset companion for path 2: Production ruleset still requires 1 review.
-# GITHUB_TOKEN merge without a review only succeeds if GitHub Actions (or a
-# PAT/App the workflow uses) is a bypass actor on that ruleset, or if you
-# point github-token at a secret that can bypass. Without that, path 2 will
-# fail the merge step with a ruleset/permissions error.
+# Ruleset companion for path 2: Production ruleset still requires 1 review +
+# require_last_push_approval. github-actions[bot] / GITHUB_TOKEN cannot be a
+# ruleset bypass actor (GitHub does not offer it in the Bypass list). For
+# no-approval label merges:
+#   1) Ruleset Bypass list → add Repository role "Admin" (or a GitHub App)
+#      — prefer “For pull requests only” so bypass is merge-only.
+#   2) Create a fine-grained PAT (or App token) for that bypass actor with
+#      Contents + Pull requests (and Checks read); store as repo secret
+#      AUTO_MERGE_TOKEN. This workflow prefers that secret over GITHUB_TOKEN.
+# Without both, path 2 fails with a ruleset/permissions error.
 #
-# Token: GITHUB_TOKEN with contents:write + pull-requests:write is enough when
-# ruleset requirements are already satisfied (path 1) or bypass is configured
-# (path 2). If merge fails with a permissions / ruleset error, add a PAT (or
-# GitHub App) secret with contents + pull-requests (and checks read) and
-# switch github-token to that secret.
+# Token: GITHUB_TOKEN is enough for path 1 when Yahor’s approval already
+# satisfies the ruleset. Path 2 needs AUTO_MERGE_TOKEN (or equivalent).
 #
 # Use pull_request_review + workflow_run + pull_request (not pull_request_target):
 # public repos block pull_request_target unless an Actions event policy allows it.
@@ -72,7 +74,8 @@ jobs:
       - name: Merge when approval or automerge label path is ready
         uses: actions/github-script@v9
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # Prefer AUTO_MERGE_TOKEN (PAT/App in ruleset bypass list) for label path.
+          github-token: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
           script: |
             const APPROVER = "macmaczhl";
             const AUTOMERGE_LABEL = "automerge";
@@ -267,7 +270,7 @@ jobs:
 
               if (labelPath) {
                 core.setFailed(
-                  "Label-path merge failed. Production ruleset requires a review; for no-approval automerge, add GitHub Actions (or a PAT/App secret) as a bypass actor, or point github-token at a bypass-capable secret. " +
+                  "Label-path merge failed. github-actions[bot] cannot bypass rulesets. Add Repository role Admin (or a GitHub App) to the Production ruleset Bypass list, create a PAT/App token for that actor, and set repo secret AUTO_MERGE_TOKEN. " +
                     err.message
                 );
                 return;

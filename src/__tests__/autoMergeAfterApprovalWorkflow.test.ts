@@ -21,12 +21,14 @@ describe("Auto-merge after approval workflow", () => {
     expect(onBlock).not.toMatch(/\bpull_request_target\b/);
   });
 
-  test("declares write scopes for merge / auto-merge via GITHUB_TOKEN", () => {
+  test("declares write scopes and prefers AUTO_MERGE_TOKEN over GITHUB_TOKEN", () => {
     const workflow = readWorkflow();
 
     expect(workflow).toMatch(/contents:\s*write/);
     expect(workflow).toMatch(/pull-requests:\s*write/);
-    expect(workflow).toMatch(/secrets\.GITHUB_TOKEN/);
+    expect(workflow).toMatch(
+      /secrets\.AUTO_MERGE_TOKEN\s*\|\|\s*secrets\.GITHUB_TOKEN/
+    );
   });
 
   test("requires Yahor approval on current head SHA for bot approval path", () => {
@@ -59,9 +61,8 @@ describe("Auto-merge after approval workflow", () => {
     expect(workflow).toMatch(
       /not enabling native auto-merge \(would require reviews\)/
     );
-    expect(workflow).toMatch(
-      /add GitHub Actions \(or a PAT\/App secret\) as a bypass actor/
-    );
+    expect(workflow).toMatch(/AUTO_MERGE_TOKEN/);
+    expect(workflow).toMatch(/github-actions\[bot\] cannot bypass rulesets/);
   });
 
   test("checks only required CI contexts lint test e2e", () => {
