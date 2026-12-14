@@ -48,10 +48,13 @@ describe("wikiVehicleSync chapter maps by category", () => {
 
     const naval = chapterMapFromPack(navalVehiclesPack);
     expect(naval.Submarine).toBe("navalVehicles.ts");
+    expect(naval["Light Submarine"]).toBe("navalVehicles.ts");
     expect(naval["Liquid Transport Ship"]).toBe("navalVehicles.ts");
     expect(naval["Aircraft Carrier"]).toBe("navalVehicles.ts");
     expect(mapWikiTypeToChapter("Aircraft Carrier")).toBe("navalVehicles.ts");
+    expect(mapWikiTypeToChapter("Light Submarine")).toBe("navalVehicles.ts");
     expect(isUnmappedWikiType("Aircraft Carrier")).toBe(false);
+    expect(isUnmappedWikiType("Light Submarine")).toBe(false);
 
     expect(chapterMapFromPack(fighterAircraftsPack)["Fighter Aircraft"]).toBe(
       "aircrafts/fighterAircrafts.ts"

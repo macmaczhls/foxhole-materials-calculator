@@ -34,6 +34,7 @@ export enum NavalVehicles {
   Poseidon = "Poseidon",
   RonanFathomer68A4 = "68A-4 Ronan Fathomer",
   TypeFAbyssTrawler = 'Type F - "Abyss Trawler"',
+  AFePalaemon = 'AF-e "Palaemon"',
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -67,6 +68,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.Poseidon, "LargeshipAircraftCIcon"],
   [NavalVehicles.RonanFathomer68A4, "LightBoatInfantryWVehicleIcon"],
   [NavalVehicles.TypeFAbyssTrawler, "LightBoatSonarCIcon"],
+  [NavalVehicles.AFePalaemon, "SubmarineLightCItemIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -495,6 +497,34 @@ const typeFAbyssTrawlerRecipes: IRecipe[] = [
   ),
 ];
 
+// AF-e "Palaemon" (Colonial Light Submarine) recipes
+const afePalaemonRecipes: IRecipe[] = [
+  // Shipyard production: 125 x Refined Materials → 1 x AF-e "Palaemon"
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 125 }],
+    [{ stuff: NavalVehicles.AFePalaemon, count: 1 }],
+    { productionSite: ProductionSites.Shipyard }
+  ),
+  // Mass Production Factory: 899 x Refined Materials → 3 crates of 3 x AF-e "Palaemon" (9 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 899 }],
+    [{ stuff: NavalVehicles.AFePalaemon, count: 9 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+  // Mass Production Factory: 1124 x Refined Materials → 4 crates of 3 x AF-e "Palaemon" (12 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1124 }],
+    [{ stuff: NavalVehicles.AFePalaemon, count: 12 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+  // Mass Production Factory: 1311 x Refined Materials → 5 crates of 3 x AF-e "Palaemon" (15 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1311 }],
+    [{ stuff: NavalVehicles.AFePalaemon, count: 15 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+];
+
 // Rinnspeir Ornitier-Class Gunship (Warden Gunship) recipes
 const rinnspeirOrnitierRecipes: IRecipe[] = [
   // Shipyard production: 450 x Basic Materials → 1 x Rinnspeir Ornitier-Class Gunship
@@ -710,6 +740,7 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.Poseidon, poseidonRecipes],
   [NavalVehicles.RonanFathomer68A4, ronanFathomer68A4Recipes],
   [NavalVehicles.TypeFAbyssTrawler, typeFAbyssTrawlerRecipes],
+  [NavalVehicles.AFePalaemon, afePalaemonRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
@@ -720,6 +751,7 @@ export const navalVehiclesWikiTypes = [
   "Destroyer",
   "Battleship",
   "Submarine",
+  "Light Submarine",
   "Landing Ship",
   "Base Ship",
   "Infantry Boat",

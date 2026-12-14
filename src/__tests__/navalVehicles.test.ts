@@ -37,6 +37,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Poseidon,
         Vehicles.RonanFathomer68A4,
         Vehicles.TypeFAbyssTrawler,
+        Vehicles.AFePalaemon,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -76,6 +77,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Poseidon,
         Vehicles.RonanFathomer68A4,
         Vehicles.TypeFAbyssTrawler,
+        Vehicles.AFePalaemon,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -120,6 +122,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.Poseidon)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.RonanFathomer68A4)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.TypeFAbyssTrawler)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.AFePalaemon)).toBe(true);
     });
   });
 
@@ -250,6 +253,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Poseidon,
         Vehicles.RonanFathomer68A4,
         Vehicles.TypeFAbyssTrawler,
+        Vehicles.AFePalaemon,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -1059,6 +1063,94 @@ describe("Naval Vehicles", () => {
 
       expect(result.initial).toEqual([
         { stuff: Materials.BasicMaterials, count: 900 },
+      ]);
+    });
+  });
+
+  describe('AF-e "Palaemon" (Colonial Light Submarine)', () => {
+    let palaemonRecipes: IRecipe[];
+    let palaemonRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      palaemonRecipes = RecipiesByStuff.get(Vehicles.AFePalaemon)!;
+      palaemonRecipeTree = {
+        stuff: Vehicles.AFePalaemon,
+        selectedRecipe: palaemonRecipes[0],
+        recipes: palaemonRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct shipyard recipe requirements", () => {
+      const recipe = palaemonRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 125 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.AFePalaemon, count: 1 },
+      ]);
+    });
+
+    test("has mass production recipes", () => {
+      expect(palaemonRecipes.length).toBe(4);
+
+      const shipyardRecipe = palaemonRecipes.find(
+        (r) => r.produced[0].count === 1
+      );
+      expect(shipyardRecipe).toBeDefined();
+      expect(shipyardRecipe!.required[0].stuff).toBe(
+        Materials.RefinedMaterials
+      );
+      expect(shipyardRecipe!.required[0].count).toBe(125);
+
+      const massProduction = palaemonRecipes.filter(
+        (r) => r.produced[0].count > 1
+      );
+      expect(massProduction.length).toBe(3);
+
+      const recipe9 = palaemonRecipes.find((r) => r.produced[0].count === 9);
+      expect(recipe9).toBeDefined();
+      expect(recipe9!.required[0].count).toBe(899);
+
+      const recipe12 = palaemonRecipes.find((r) => r.produced[0].count === 12);
+      expect(recipe12).toBeDefined();
+      expect(recipe12!.required[0].count).toBe(1124);
+
+      const recipe15 = palaemonRecipes.find((r) => r.produced[0].count === 15);
+      expect(recipe15).toBeDefined();
+      expect(recipe15!.required[0].count).toBe(1311);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(palaemonRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 125 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(palaemonRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 375 },
+      ]);
+    });
+
+    test("calculates components correctly for mass production (9 units)", () => {
+      const massProductionRecipe = palaemonRecipes.find(
+        (r) => r.produced[0].count === 9
+      )!;
+      const massProductionTree: RecipeTree = {
+        stuff: Vehicles.AFePalaemon,
+        selectedRecipe: massProductionRecipe,
+        recipes: palaemonRecipes,
+        required: [],
+      };
+      const result = calculateComponents(massProductionTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 899 },
       ]);
     });
   });
