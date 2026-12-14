@@ -1,25 +1,29 @@
 /**
- * Tests for building packs (production + defence).
+ * Tests for building packs (production + defence + facility upgrades).
  */
 import { Materials, RecipeTree, IRecipe, Buildings } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
+import { adjustReport } from "../lib/services/adjustReport";
 import {
   buildingRecipes,
   productionBuildingRecipes,
   defenceBuildingRecipes,
   resourceHarvesterBuildingRecipes,
   shippableBuildingRecipes,
+  facilityUpgradeRecipes,
   ProductionBuildings,
   DefenceBuildings,
   ResourceHarvesterBuildings,
   ShippableBuildings,
+  FacilityUpgrades,
 } from "../lib/buildings";
 
 const PLAYER_PRODUCTION_BUILDINGS = Object.values(ProductionBuildings);
 const DEFENCE_BUILDINGS = Object.values(DefenceBuildings);
 const RESOURCE_HARVESTER_BUILDINGS = Object.values(ResourceHarvesterBuildings);
 const SHIPPABLE_BUILDINGS = Object.values(ShippableBuildings);
+const FACILITY_UPGRADES = Object.values(FacilityUpgrades);
 
 const PRODUCTION_COSTS: Record<string, { material: string; count: number }> = {
   [Buildings.MaterialsFactory]: {
@@ -220,6 +224,173 @@ const SHIPPABLE_RECIPE_COUNTS: Record<string, number> = {
   [Buildings.DAE5bZeal]: 2,
 };
 
+/** Wiki-verified facility upgrade install costs (upgrade materials only). */
+const FACILITY_UPGRADE_COSTS: Record<
+  string,
+  { material: string; count: number }
+> = {
+  [FacilityUpgrades.MaterialsFactoryAssemblyBay]: {
+    material: Materials.BasicMaterials,
+    count: 50,
+  },
+  [FacilityUpgrades.MaterialsFactoryForge]: {
+    material: Materials.ConstructionMaterials,
+    count: 200,
+  },
+  [FacilityUpgrades.MaterialsFactoryMetalPress]: {
+    material: Materials.ConstructionMaterials,
+    count: 25,
+  },
+  [FacilityUpgrades.MaterialsFactorySmelter]: {
+    material: Materials.ConstructionMaterials,
+    count: 25,
+  },
+  [FacilityUpgrades.DieselPowerPlantPetrol]: {
+    material: Materials.ConstructionMaterials,
+    count: 100,
+  },
+  [FacilityUpgrades.DieselPowerPlantCoal]: {
+    material: Materials.ConstructionMaterials,
+    count: 100,
+  },
+  [FacilityUpgrades.MetalworksFactoryRecycler]: {
+    material: Materials.ConstructionMaterials,
+    count: 150,
+  },
+  [FacilityUpgrades.MetalworksFactoryBlastFurnace]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 200,
+  },
+  [FacilityUpgrades.MetalworksFactoryEngineeringStation]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 150,
+  },
+  [FacilityUpgrades.CoalRefineryCokeFurnace]: {
+    material: Materials.ConstructionMaterials,
+    count: 200,
+  },
+  [FacilityUpgrades.CoalRefineryCoalLiquefier]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 20,
+  },
+  [FacilityUpgrades.CoalRefineryAdvancedCoalLiquefier]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 40,
+  },
+  [FacilityUpgrades.OilRefineryReformer]: {
+    material: Materials.ConstructionMaterials,
+    count: 200,
+  },
+  [FacilityUpgrades.OilRefineryCrackingUnit]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 20,
+  },
+  [FacilityUpgrades.OilRefineryPetrochemicalPlant]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 25,
+  },
+  [FacilityUpgrades.PowerStationSulfuricReactor]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 25,
+  },
+  [FacilityUpgrades.AmmunitionFactoryTripodFactory]: {
+    material: Materials.ConstructionMaterials,
+    count: 50,
+  },
+  [FacilityUpgrades.AmmunitionFactoryRocketBatteryWorkshop]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 35,
+  },
+  [FacilityUpgrades.AmmunitionFactoryLargeShellFactory]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 175,
+  },
+  [FacilityUpgrades.InfantryKitFactorySpecialIssueFirearms]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 35,
+  },
+  [FacilityUpgrades.InfantryKitFactorySmallArmsWorkshop]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 175,
+  },
+  [FacilityUpgrades.InfantryKitFactoryHeavyMunitionsFoundry]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 250,
+  },
+  [FacilityUpgrades.SmallAssemblyStationMotorPool]: {
+    material: Materials.ConstructionMaterials,
+    count: 200,
+  },
+  [FacilityUpgrades.SmallAssemblyStationBatteryLine]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 65,
+  },
+  [FacilityUpgrades.SmallAssemblyStationFieldStation]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 25,
+  },
+  [FacilityUpgrades.SmallAssemblyStationTankFactory]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 200,
+  },
+  [FacilityUpgrades.SmallAssemblyStationWeaponsPlatform]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 20,
+  },
+  [FacilityUpgrades.SmallAssemblyStationNavalWorks]: {
+    material: Materials.RareAlloys,
+    count: 10,
+  },
+  [FacilityUpgrades.SmallAssemblyStationAdvancedStructureManufactory]: {
+    material: Materials.RareAlloys,
+    count: 35,
+  },
+  [FacilityUpgrades.LargeAssemblyStationAircraftAssembly]: {
+    material: Materials.ThermalShielding,
+    count: 5,
+  },
+  [FacilityUpgrades.LargeAssemblyStationTrainAssembly]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 150,
+  },
+  [FacilityUpgrades.LargeAssemblyStationHeavyTankAssembly]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 150,
+  },
+  [FacilityUpgrades.AircraftMaintenanceFactoryStrategicHangar]: {
+    material: Materials.RareAlloys,
+    count: 15,
+  },
+  [FacilityUpgrades.OilWellElectric]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 25,
+  },
+  [FacilityUpgrades.OilWellFracker]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 25,
+  },
+  [FacilityUpgrades.WaterPumpPiped]: {
+    material: Materials.ConstructionMaterials,
+    count: 150,
+  },
+  [FacilityUpgrades.StationaryHarvesterCoalExcavator]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 10,
+  },
+  [FacilityUpgrades.StationaryHarvesterComponentsExcavator]: {
+    material: Materials.ProcessedConstructionMaterials,
+    count: 75,
+  },
+  [FacilityUpgrades.StationaryHarvesterSalvageExcavator]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 10,
+  },
+  [FacilityUpgrades.StationaryHarvesterSulfurExcavator]: {
+    material: Materials.SteelConstructionMaterials,
+    count: 20,
+  },
+};
+
 describe("Buildings", () => {
   describe("Recipe availability", () => {
     test("all production buildings have recipes defined", () => {
@@ -327,6 +498,28 @@ describe("Buildings", () => {
         );
         expect(recipe.powerMw).toBe(2);
       });
+    });
+
+    test("all facility upgrades have recipes defined", () => {
+      expect(FACILITY_UPGRADES).toHaveLength(40);
+
+      FACILITY_UPGRADES.forEach((upgrade) => {
+        expect(RecipiesByStuff.has(upgrade)).toBe(true);
+        const recipes = RecipiesByStuff.get(upgrade);
+        expect(recipes).toBeDefined();
+        expect(recipes!.length).toBe(1);
+        expect(facilityUpgradeRecipes.has(upgrade)).toBe(true);
+        expect(buildingRecipes.has(upgrade)).toBe(true);
+      });
+    });
+
+    test("facility upgrade names use wiki Parent [Upgrade] form", () => {
+      expect(FacilityUpgrades.MaterialsFactoryForge).toBe(
+        "Materials Factory [Forge]"
+      );
+      expect(FacilityUpgrades.StationaryHarvesterCoalExcavator).toBe(
+        "Stationary Harvester (Coal) [Excavator]"
+      );
     });
   });
 
@@ -465,6 +658,66 @@ describe("Buildings", () => {
       expect(calculateComponents(recipeTree, 3).initial).toEqual(
         cost.map((req) => ({ stuff: req.stuff, count: req.count * 3 }))
       );
+    });
+  });
+
+  describe.each(FACILITY_UPGRADES)("%s (Facility Upgrade)", (upgradeName) => {
+    let recipes: IRecipe[];
+    let recipeTree: RecipeTree;
+    const cost = FACILITY_UPGRADE_COSTS[upgradeName];
+
+    beforeEach(() => {
+      recipes = RecipiesByStuff.get(upgradeName)!;
+      recipeTree = {
+        stuff: upgradeName,
+        selectedRecipe: recipes[0],
+        recipes,
+        required: [],
+      };
+    });
+
+    test("has correct upgrade recipe requirements", () => {
+      expect(cost).toBeDefined();
+      expect(recipes[0].required).toEqual([
+        { stuff: cost.material, count: cost.count },
+      ]);
+      expect(recipes[0].produced).toEqual([{ stuff: upgradeName, count: 1 }]);
+    });
+
+    test("calculates components for count 1 and 3", () => {
+      expect(calculateComponents(recipeTree, 1).initial).toEqual([
+        { stuff: cost.material, count: cost.count },
+      ]);
+      expect(calculateComponents(recipeTree, 3).initial).toEqual([
+        { stuff: cost.material, count: cost.count * 3 },
+      ]);
+    });
+  });
+
+  describe("facility upgrade report smoke", () => {
+    test("Materials Factory [Forge] count folds through adjustReport", () => {
+      const recipes = RecipiesByStuff.get(
+        FacilityUpgrades.MaterialsFactoryForge
+      )!;
+      const recipeTree: RecipeTree = {
+        stuff: FacilityUpgrades.MaterialsFactoryForge,
+        selectedRecipe: recipes[0],
+        recipes,
+        required: [],
+      };
+
+      const unadjusted = adjustReport([{ count: 2, recipeTree }], []);
+      expect(unadjusted.initial).toEqual([
+        { stuff: Materials.ConstructionMaterials, count: 400 },
+      ]);
+
+      const adjusted = adjustReport(
+        [{ count: 2, recipeTree }],
+        [{ stuffName: Materials.ConstructionMaterials, count: 50 }]
+      );
+      expect(adjusted.initial).toEqual([
+        { stuff: Materials.ConstructionMaterials, count: 350 },
+      ]);
     });
   });
 });

@@ -62,3 +62,9 @@ export {
   shippableBuildingRecipes,
   shippableBuildingsPack,
 } from "./shippables";
+export {
+  FacilityUpgrades,
+  facilityUpgradeIcons,
+  facilityUpgradeRecipes,
+  facilityUpgradesPack,
+} from "./facilityUpgrades";

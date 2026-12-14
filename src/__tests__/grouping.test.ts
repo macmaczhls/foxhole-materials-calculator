@@ -63,6 +63,10 @@ describe("Item Grouping", () => {
       expect(getItemGroup(Buildings.ShippingContainer)).toBe(
         ItemGroup.Building
       );
+      expect(getItemGroup(Buildings.MaterialsFactoryForge)).toBe(
+        ItemGroup.Building
+      );
+      expect(getItemGroup(Buildings.OilWellElectric)).toBe(ItemGroup.Building);
     });
 
     test("categorizes raw resources correctly", () => {
@@ -165,6 +169,15 @@ describe("Item Grouping", () => {
       expect(buildingNames).toContain(Buildings.MaterialPallet);
       expect(buildingNames).toContain(Buildings.ResourceContainer);
       expect(buildingNames).toContain(Buildings.ShippingContainer);
+      expect(buildingNames).toContain(Buildings.MaterialsFactoryForge);
+      expect(buildingNames).toContain(Buildings.MetalworksFactoryBlastFurnace);
+      expect(buildingNames).toContain(
+        Buildings.LargeAssemblyStationAircraftAssembly
+      );
+      expect(buildingNames).toContain(Buildings.OilWellElectric);
+      expect(buildingNames).toContain(
+        Buildings.StationaryHarvesterCoalExcavator
+      );
     });
 
     test("vehicle group contains only vehicles", () => {
