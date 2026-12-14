@@ -58,6 +58,9 @@ describe("IconService", () => {
       expect(IconService.getIconName(Vehicles.R12bSalvaFlameTruck)).toBe(
         "AmbulanceFlameC.png"
       );
+      expect(IconService.getIconName(Vehicles.FloodVeilcleaveMkX)).toBe(
+        "BattleTankAAw.png"
+      );
     });
 
     it("should return null for non-existent items", () => {

@@ -8,6 +8,7 @@ export enum BattleTanks {
   FloodMkI = "Flood Mk. I",
   FloodJuggernautMkVII = "Flood Juggernaut Mk. VII",
   FloodMkIXStain = "Flood Mk. IX Stain",
+  FloodVeilcleaveMkX = "Flood Veilcleave Mk. X",
   Lance25Hasta = 'Lance-25 "Hasta"',
   Lance36 = "Lance-36",
   Lance46Sarissa = 'Lance-46 "Sarissa"',
@@ -18,6 +19,7 @@ export const battleTanksIcons: ReadonlyArray<readonly [string, string]> = [
   [BattleTanks.FloodMkI, "BattleTankWar"],
   [BattleTanks.FloodJuggernautMkVII, "BattleTankWarDefensiveVehicleIcon"],
   [BattleTanks.FloodMkIXStain, "BattleTankHeavyArtilleryWIcon"],
+  [BattleTanks.FloodVeilcleaveMkX, "BattleTankAAw"],
   [BattleTanks.Lance25Hasta, "BattleTankATCIcon"],
   [BattleTanks.Lance36, "BattleTank"],
   [BattleTanks.Lance46Sarissa, "BattleTankHeavyArtilleryCIcon"],
@@ -66,6 +68,21 @@ const floodMkIXStainRecipes: IRecipe[] = [
       { stuff: Materials.AssemblyMaterialsV, count: 85 },
     ],
     [{ stuff: BattleTanks.FloodMkIXStain, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
+  ),
+];
+
+// Flood Veilcleave Mk. X Battle Tank recipes
+const floodVeilcleaveMkXRecipes: IRecipe[] = [
+  // Large Assembly Station (Heavy Tank Assembly): 75 x Steel Construction Materials + 80 x Assembly Materials III + 65 x Assembly Materials IV + 70 x Assembly Materials V → 1 x Flood Veilcleave Mk. X
+  createRecipe(
+    [
+      { stuff: Materials.SteelConstructionMaterials, count: 75 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 80 },
+      { stuff: Materials.AssemblyMaterialsIV, count: 65 },
+      { stuff: Materials.AssemblyMaterialsV, count: 70 },
+    ],
+    [{ stuff: BattleTanks.FloodVeilcleaveMkX, count: 1 }],
     { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
   ),
 ];
@@ -120,6 +137,7 @@ export const battleTankRecipes = new Map<string, IRecipe[]>([
   [BattleTanks.FloodMkI, floodMkIRecipes],
   [BattleTanks.FloodJuggernautMkVII, floodJuggernautMkVIIRecipes],
   [BattleTanks.FloodMkIXStain, floodMkIXStainRecipes],
+  [BattleTanks.FloodVeilcleaveMkX, floodVeilcleaveMkXRecipes],
   [BattleTanks.Lance25Hasta, lance25HastaRecipes],
   [BattleTanks.Lance36, lance36Recipes],
   [BattleTanks.Lance46Sarissa, lance46SarissaRecipes],
