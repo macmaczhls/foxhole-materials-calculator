@@ -28,6 +28,7 @@ describe("split vehicle registries", () => {
     expect(Vehicles.Mercy).toBe(NavalVehicles.Mercy);
     expect(Vehicles.Poseidon).toBe(NavalVehicles.Poseidon);
     expect(Vehicles.RonanFathomer68A4).toBe(NavalVehicles.RonanFathomer68A4);
+    expect(Vehicles.TypeFAbyssTrawler).toBe(NavalVehicles.TypeFAbyssTrawler);
     expect(Vehicles.HA1Sagaris).toBe(LightTanks.HA1Sagaris);
     expect(Vehicles.SharkeyDevittBirdeaterMkI).toBe(
       LightTanks.SharkeyDevittBirdeaterMkI
