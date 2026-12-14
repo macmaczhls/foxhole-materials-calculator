@@ -38,6 +38,7 @@ describe("Naval Vehicles", () => {
         Vehicles.RonanFathomer68A4,
         Vehicles.TypeFAbyssTrawler,
         Vehicles.AFePalaemon,
+        Vehicles.Hodari,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -78,6 +79,7 @@ describe("Naval Vehicles", () => {
         Vehicles.RonanFathomer68A4,
         Vehicles.TypeFAbyssTrawler,
         Vehicles.AFePalaemon,
+        Vehicles.Hodari,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -123,6 +125,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.RonanFathomer68A4)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.TypeFAbyssTrawler)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.AFePalaemon)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.Hodari)).toBe(true);
     });
   });
 
@@ -254,6 +257,7 @@ describe("Naval Vehicles", () => {
         Vehicles.RonanFathomer68A4,
         Vehicles.TypeFAbyssTrawler,
         Vehicles.AFePalaemon,
+        Vehicles.Hodari,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -1145,6 +1149,92 @@ describe("Naval Vehicles", () => {
         stuff: Vehicles.AFePalaemon,
         selectedRecipe: massProductionRecipe,
         recipes: palaemonRecipes,
+        required: [],
+      };
+      const result = calculateComponents(massProductionTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 899 },
+      ]);
+    });
+  });
+
+  describe("Hodari (Warden Light Submarine)", () => {
+    let hodariRecipes: IRecipe[];
+    let hodariRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      hodariRecipes = RecipiesByStuff.get(Vehicles.Hodari)!;
+      hodariRecipeTree = {
+        stuff: Vehicles.Hodari,
+        selectedRecipe: hodariRecipes[0],
+        recipes: hodariRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct shipyard recipe requirements", () => {
+      const recipe = hodariRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 125 },
+      ]);
+      expect(recipe.produced).toEqual([{ stuff: Vehicles.Hodari, count: 1 }]);
+    });
+
+    test("has mass production recipes", () => {
+      expect(hodariRecipes.length).toBe(4);
+
+      const shipyardRecipe = hodariRecipes.find(
+        (r) => r.produced[0].count === 1
+      );
+      expect(shipyardRecipe).toBeDefined();
+      expect(shipyardRecipe!.required[0].stuff).toBe(
+        Materials.RefinedMaterials
+      );
+      expect(shipyardRecipe!.required[0].count).toBe(125);
+
+      const massProduction = hodariRecipes.filter(
+        (r) => r.produced[0].count > 1
+      );
+      expect(massProduction.length).toBe(3);
+
+      const recipe9 = hodariRecipes.find((r) => r.produced[0].count === 9);
+      expect(recipe9).toBeDefined();
+      expect(recipe9!.required[0].count).toBe(899);
+
+      const recipe12 = hodariRecipes.find((r) => r.produced[0].count === 12);
+      expect(recipe12).toBeDefined();
+      expect(recipe12!.required[0].count).toBe(1124);
+
+      const recipe15 = hodariRecipes.find((r) => r.produced[0].count === 15);
+      expect(recipe15).toBeDefined();
+      expect(recipe15!.required[0].count).toBe(1311);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(hodariRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 125 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(hodariRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 375 },
+      ]);
+    });
+
+    test("calculates components correctly for mass production (9 units)", () => {
+      const massProductionRecipe = hodariRecipes.find(
+        (r) => r.produced[0].count === 9
+      )!;
+      const massProductionTree: RecipeTree = {
+        stuff: Vehicles.Hodari,
+        selectedRecipe: massProductionRecipe,
+        recipes: hodariRecipes,
         required: [],
       };
       const result = calculateComponents(massProductionTree, 1);
