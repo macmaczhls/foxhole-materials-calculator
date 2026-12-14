@@ -92,9 +92,9 @@ describe("wikiStructureSync chapter map", () => {
     expect(mapWikiTypeToChapter("Resource Harvester")).toBe(
       "resourceHarvesters.ts"
     );
-    expect(isUnmappedWikiType("Player Manned Defense")).toBe(true);
+    expect(mapWikiTypeToChapter("Player Manned Defense")).toBe("shippables.ts");
+    expect(isUnmappedWikiType("Player Manned Defense")).toBe(false);
     expect(isUnmappedWikiType("Utility")).toBe(true);
-    expect(mapWikiTypeToChapter("Player Manned Defense")).toBeNull();
   });
 });
 

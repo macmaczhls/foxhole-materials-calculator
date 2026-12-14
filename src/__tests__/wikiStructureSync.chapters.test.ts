@@ -25,9 +25,10 @@ describe("wikiStructureSync chapter maps by category", () => {
   });
 
   test("unmapped map marks deferred structure types", () => {
-    expect(unmappedChapterMap["Player Manned Defense"]).toBe("unmapped");
+    expect(unmappedChapterMap["Player Manned Defense"]).toBeUndefined();
     expect(unmappedChapterMap.Utility).toBe("unmapped");
-    expect(isUnmappedWikiType("Player Manned Defense")).toBe(true);
+    expect(isUnmappedWikiType("Player Manned Defense")).toBe(false);
+    expect(mapWikiTypeToChapter("Player Manned Defense")).toBe("shippables.ts");
     expect(mapWikiTypeToChapter("Bridge")).toBeNull();
   });
 });
