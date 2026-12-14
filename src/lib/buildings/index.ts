@@ -56,3 +56,9 @@ export {
   resourceHarvesterBuildingRecipes,
   resourceHarvesterBuildingsPack,
 } from "./resourceHarvesters";
+export {
+  ShippableBuildings,
+  shippableBuildingsIcons,
+  shippableBuildingRecipes,
+  shippableBuildingsPack,
+} from "./shippables";

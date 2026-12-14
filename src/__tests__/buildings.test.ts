@@ -9,14 +9,17 @@ import {
   productionBuildingRecipes,
   defenceBuildingRecipes,
   resourceHarvesterBuildingRecipes,
+  shippableBuildingRecipes,
   ProductionBuildings,
   DefenceBuildings,
   ResourceHarvesterBuildings,
+  ShippableBuildings,
 } from "../lib/buildings";
 
 const PLAYER_PRODUCTION_BUILDINGS = Object.values(ProductionBuildings);
 const DEFENCE_BUILDINGS = Object.values(DefenceBuildings);
 const RESOURCE_HARVESTER_BUILDINGS = Object.values(ResourceHarvesterBuildings);
+const SHIPPABLE_BUILDINGS = Object.values(ShippableBuildings);
 
 const PRODUCTION_COSTS: Record<string, { material: string; count: number }> = {
   [Buildings.MaterialsFactory]: {
@@ -153,6 +156,70 @@ const HARVESTER_COSTS: Record<string, { material: string; count: number }> = {
   },
 };
 
+/** Primary (recipe[0]) costs for shippables — single-material CY or multi SAS. */
+const SHIPPABLE_PRIMARY_COSTS: Record<
+  string,
+  ReadonlyArray<{ stuff: string; count: number }>
+> = {
+  [Buildings.LearySnareTrap20]: [
+    { stuff: Materials.BasicMaterials, count: 75 },
+  ],
+  [Buildings.DAE1b2Serra]: [{ stuff: Materials.BasicMaterials, count: 100 }],
+  [Buildings.LearyShellbore68mm]: [
+    { stuff: Materials.BasicMaterials, count: 150 },
+  ],
+  [Buildings.DAE1o3Polybolos]: [
+    { stuff: Materials.BasicMaterials, count: 125 },
+  ],
+  [Buildings.HuberLariat120mm]: [
+    { stuff: Materials.RefinedMaterials, count: 35 },
+  ],
+  [Buildings.HuberExalt150mm]: [
+    { stuff: Materials.RefinedMaterials, count: 175 },
+  ],
+  [Buildings.ThunderboltCannon]: [
+    { stuff: Materials.RefinedMaterials, count: 195 },
+  ],
+  [Buildings.LearyAA70Bolas]: [
+    { stuff: Materials.RefinedMaterials, count: 175 },
+  ],
+  [Buildings.DAE5bZeal]: [{ stuff: Materials.RefinedMaterials, count: 175 }],
+  [Buildings.HuberStarbreaker945mm]: [
+    { stuff: Materials.ProcessedConstructionMaterials, count: 135 },
+    { stuff: Materials.AssemblyMaterialsI, count: 10 },
+    { stuff: Materials.AssemblyMaterialsIV, count: 15 },
+  ],
+  [Buildings.DAE2a1Ruptura]: [
+    { stuff: Materials.ProcessedConstructionMaterials, count: 135 },
+    { stuff: Materials.AssemblyMaterialsI, count: 10 },
+    { stuff: Materials.AssemblyMaterialsIV, count: 15 },
+  ],
+  [Buildings.DAE3b2HadesNet]: [
+    { stuff: Materials.ProcessedConstructionMaterials, count: 20 },
+    { stuff: Materials.AssemblyMaterialsII, count: 15 },
+    { stuff: Materials.AssemblyMaterialsIV, count: 3 },
+  ],
+  [Buildings.ConcreteMixer]: [{ stuff: Materials.RefinedMaterials, count: 75 }],
+  [Buildings.ConstructionEquipment]: [
+    { stuff: Materials.RefinedMaterials, count: 50 },
+  ],
+  [Buildings.LiquidContainer]: [
+    { stuff: Materials.BasicMaterials, count: 100 },
+  ],
+  [Buildings.MaterialPallet]: [{ stuff: Materials.BasicMaterials, count: 25 }],
+  [Buildings.ResourceContainer]: [
+    { stuff: Materials.BasicMaterials, count: 50 },
+  ],
+  [Buildings.ShippingContainer]: [
+    { stuff: Materials.BasicMaterials, count: 100 },
+  ],
+};
+
+const SHIPPABLE_RECIPE_COUNTS: Record<string, number> = {
+  [Buildings.LearyAA70Bolas]: 2,
+  [Buildings.DAE5bZeal]: 2,
+};
+
 describe("Buildings", () => {
   describe("Recipe availability", () => {
     test("all production buildings have recipes defined", () => {
@@ -233,6 +300,48 @@ describe("Buildings", () => {
         expect(recipes!.length).toBe(1);
         expect(resourceHarvesterBuildingRecipes.has(building)).toBe(true);
         expect(buildingRecipes.has(building)).toBe(true);
+      });
+    });
+
+    test("all shippable buildings have recipes defined", () => {
+      expect(SHIPPABLE_BUILDINGS).toHaveLength(18);
+
+      SHIPPABLE_BUILDINGS.forEach((building) => {
+        expect(RecipiesByStuff.has(building)).toBe(true);
+        const recipes = RecipiesByStuff.get(building);
+        expect(recipes).toBeDefined();
+        const expectedCount = SHIPPABLE_RECIPE_COUNTS[building] ?? 1;
+        expect(recipes!.length).toBe(expectedCount);
+        expect(shippableBuildingRecipes.has(building)).toBe(true);
+        expect(buildingRecipes.has(building)).toBe(true);
+      });
+    });
+
+    test("shippable Construction Yard crafts expose productionSite", () => {
+      const yardCrafts = [
+        Buildings.LearySnareTrap20,
+        Buildings.ConcreteMixer,
+        Buildings.ShippingContainer,
+      ];
+      yardCrafts.forEach((building) => {
+        expect(RecipiesByStuff.get(building)![0].productionSite).toBe(
+          ProductionBuildings.ConstructionYard
+        );
+      });
+    });
+
+    test("advanced emplacements craft at Small Assembly Station", () => {
+      const sasOnly = [
+        Buildings.HuberStarbreaker945mm,
+        Buildings.DAE2a1Ruptura,
+        Buildings.DAE3b2HadesNet,
+      ];
+      sasOnly.forEach((building) => {
+        const recipe = RecipiesByStuff.get(building)![0];
+        expect(recipe.productionSite).toBe(
+          ProductionBuildings.SmallAssemblyStation
+        );
+        expect(recipe.powerMw).toBe(2);
       });
     });
   });
@@ -345,4 +454,33 @@ describe("Buildings", () => {
       });
     }
   );
+
+  describe.each(SHIPPABLE_BUILDINGS)("%s (Shippable)", (buildingName) => {
+    let recipes: IRecipe[];
+    let recipeTree: RecipeTree;
+    const cost = SHIPPABLE_PRIMARY_COSTS[buildingName];
+
+    beforeEach(() => {
+      recipes = RecipiesByStuff.get(buildingName)!;
+      recipeTree = {
+        stuff: buildingName,
+        selectedRecipe: recipes[0],
+        recipes,
+        required: [],
+      };
+    });
+
+    test("has correct primary craft recipe requirements", () => {
+      expect(cost).toBeDefined();
+      expect(recipes[0].required).toEqual([...cost]);
+      expect(recipes[0].produced).toEqual([{ stuff: buildingName, count: 1 }]);
+    });
+
+    test("calculates components for count 1 and 3", () => {
+      expect(calculateComponents(recipeTree, 1).initial).toEqual([...cost]);
+      expect(calculateComponents(recipeTree, 3).initial).toEqual(
+        cost.map((req) => ({ stuff: req.stuff, count: req.count * 3 }))
+      );
+    });
+  });
 });
