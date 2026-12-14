@@ -35,6 +35,7 @@ export enum NavalVehicles {
   RonanFathomer68A4 = "68A-4 Ronan Fathomer",
   TypeFAbyssTrawler = 'Type F - "Abyss Trawler"',
   AFePalaemon = 'AF-e "Palaemon"',
+  Hodari = "Hodari",
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -69,6 +70,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.RonanFathomer68A4, "LightBoatInfantryWVehicleIcon"],
   [NavalVehicles.TypeFAbyssTrawler, "LightBoatSonarCIcon"],
   [NavalVehicles.AFePalaemon, "SubmarineLightCItemIcon"],
+  [NavalVehicles.Hodari, "SubmarineLightWItemIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -525,6 +527,34 @@ const afePalaemonRecipes: IRecipe[] = [
   ),
 ];
 
+// Hodari (Warden Light Submarine) recipes
+const hodariRecipes: IRecipe[] = [
+  // Shipyard production: 125 x Refined Materials → 1 x Hodari
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 125 }],
+    [{ stuff: NavalVehicles.Hodari, count: 1 }],
+    { productionSite: ProductionSites.Shipyard }
+  ),
+  // Mass Production Factory: 899 x Refined Materials → 3 crates of 3 x Hodari (9 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 899 }],
+    [{ stuff: NavalVehicles.Hodari, count: 9 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+  // Mass Production Factory: 1124 x Refined Materials → 4 crates of 3 x Hodari (12 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1124 }],
+    [{ stuff: NavalVehicles.Hodari, count: 12 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+  // Mass Production Factory: 1311 x Refined Materials → 5 crates of 3 x Hodari (15 total)
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 1311 }],
+    [{ stuff: NavalVehicles.Hodari, count: 15 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+];
+
 // Rinnspeir Ornitier-Class Gunship (Warden Gunship) recipes
 const rinnspeirOrnitierRecipes: IRecipe[] = [
   // Shipyard production: 450 x Basic Materials → 1 x Rinnspeir Ornitier-Class Gunship
@@ -741,6 +771,7 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.RonanFathomer68A4, ronanFathomer68A4Recipes],
   [NavalVehicles.TypeFAbyssTrawler, typeFAbyssTrawlerRecipes],
   [NavalVehicles.AFePalaemon, afePalaemonRecipes],
+  [NavalVehicles.Hodari, hodariRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
