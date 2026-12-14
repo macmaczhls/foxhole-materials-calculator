@@ -85,6 +85,17 @@ npm run compare:wiki-vehicles -- --fixture   # offline sample fixtures
 npm run compare:wiki-vehicles -- --offline   # reuse tmp/ cache from a prior run
 ```
 
+### Wiki ↔ calculator structure sync
+
+Read-only CLI that compares Cargo `structures` data to the local `Buildings` catalog (no recipe auto-writes):
+
+```bash
+npm run compare:wiki-structures
+npm run compare:wiki-structures -- --include-relic --include-unavailable --out tmp/wiki-structures.md
+npm run compare:wiki-structures -- --fixture   # offline sample fixtures
+npm run compare:wiki-structures -- --offline   # reuse tmp/ cache from a prior run
+```
+
 ## Usage Examples
 
 ### Basic Material Calculation

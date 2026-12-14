@@ -72,7 +72,7 @@ The ordered `vehicleCategoryPacks` list in `src/lib/vehicles/packs.ts`. New cate
 _Avoid_: Teaching vehicles, recipes, and chapters barrels the same category
 
 **Pack wiki types**:
-Wiki `vehicles.type` strings owned by a vehicle category pack (`wikiTypes`). The collector derives chapter paths (`{pack.id}.ts`) into `WIKI_TYPE_CHAPTER_MAP`; packs do not export parallel `*ChapterMap` objects.
+Wiki `vehicles.type` / `structures.type` strings owned by a vehicle or building category pack (`wikiTypes`). The collector derives chapter paths (`{pack.id}.ts`) into `WIKI_TYPE_CHAPTER_MAP` (vehicles: `wikiVehicleSync`; buildings: `wikiStructureSync`); packs do not export parallel `*ChapterMap` objects.
 _Avoid_: Per-pack `*ChapterMap` compat exports, third chapters filesystem tree
 
 **Available vehicle materials**:

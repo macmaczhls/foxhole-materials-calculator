@@ -15,15 +15,15 @@ Each pack owns:
 - **names** — category enum of display names
 - **icons** — `[name, wikiIconName]` entries
 - **recipes** — `Map` of Stuff → recipe list (use `createRecipe` from `src/lib/recipes/base.ts`)
-- **wikiTypes** — wiki `vehicles.type` values for this chapter
+- **wikiTypes** — wiki `vehicles.type` / `structures.type` values for this chapter
 
-Stuff-list entries are derived once by the pack collector (`materialsFromNames` over pack names → `availableVehicleMaterials`). Do **not** add a per-category `*Materials` array. Wiki chapter paths come from pack `wikiTypes` (collector builds `WIKI_TYPE_CHAPTER_MAP` via `chapterMapFromPack`). Do **not** export a per-pack `*ChapterMap` constant.
+Stuff-list entries are derived once by the pack collector (`materialsFromNames` over pack names → `availableVehicleMaterials` / `availableBuildingMaterials`). Do **not** add a per-category `*Materials` array. Wiki chapter paths come from pack `wikiTypes` (collector builds `WIKI_TYPE_CHAPTER_MAP` via `chapterMapFromPack`). Do **not** export a per-pack `*ChapterMap` constant.
 
 ## Registering a new category
 
-1. Create the pack module under `src/lib/vehicles/` (names, icons, recipes, wikiTypes).
-2. Append the pack to `vehicleCategoryPacks` in `src/lib/vehicles/packs.ts` — that is the **only** registration seam.
-3. Do **not** edit `src/lib/recipes/vehicles.ts` or `src/lib/wikiVehicleSync/chapters/index.ts` for new categories; they read collector outputs.
+1. Create the pack module under `src/lib/vehicles/` or `src/lib/buildings/` (names, icons, recipes, wikiTypes).
+2. Append the pack to `vehicleCategoryPacks` / `buildingCategoryPacks` in the matching `packs.ts` — that is the **only** registration seam.
+3. Do **not** edit `src/lib/recipes/vehicles.ts`, `src/lib/wikiVehicleSync/chapters/index.ts`, or `src/lib/wikiStructureSync/chapters/index.ts` for new categories; they read collector outputs.
 
 Import category-specific symbols from the pack module path (e.g. `src/lib/vehicles/navalVehicles.ts`), not by teaching extra barrels.
 
