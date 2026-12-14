@@ -38,6 +38,12 @@ describe("wikiVehicleSync chapter maps by category", () => {
       "motorcycles.ts"
     );
     expect(mapWikiTypeToChapter("Motorcycle")).toBe("motorcycles.ts");
+    expect(chapterMapFromPack(motorcyclesPack)["Half-Track Motorcycle"]).toBe(
+      "motorcycles.ts"
+    );
+    expect(mapWikiTypeToChapter("Half-Track Motorcycle")).toBe(
+      "motorcycles.ts"
+    );
 
     const naval = chapterMapFromPack(navalVehiclesPack);
     expect(naval.Submarine).toBe("navalVehicles.ts");
