@@ -21,14 +21,19 @@ describe("Auto-merge after approval workflow", () => {
     expect(onBlock).not.toMatch(/\bpull_request_target\b/);
   });
 
-  test("declares write scopes and prefers AUTO_MERGE_TOKEN over GITHUB_TOKEN", () => {
+  test("declares write scopes; GITHUB_TOKEN reads checks, MERGE_TOKEN merges", () => {
     const workflow = readWorkflow();
 
     expect(workflow).toMatch(/contents:\s*write/);
     expect(workflow).toMatch(/pull-requests:\s*write/);
+    expect(workflow).toMatch(/checks:\s*read/);
     expect(workflow).toMatch(
-      /secrets\.AUTO_MERGE_TOKEN\s*\|\|\s*secrets\.GITHUB_TOKEN/
+      /MERGE_TOKEN:\s*\$\{\{\s*secrets\.AUTO_MERGE_TOKEN\s*\}\}/
     );
+    expect(workflow).toMatch(
+      /github-token:\s*\$\{\{\s*secrets\.GITHUB_TOKEN\s*\}\}/
+    );
+    expect(workflow).toContain('require("@actions/github")');
   });
 
   test("requires Yahor approval on current head SHA for bot approval path", () => {
@@ -62,6 +67,7 @@ describe("Auto-merge after approval workflow", () => {
       /not enabling native auto-merge \(would require reviews\)/
     );
     expect(workflow).toMatch(/AUTO_MERGE_TOKEN/);
+    expect(workflow).toMatch(/Checks permission is not required/);
     expect(workflow).toMatch(/Label-path merge blocked by ruleset/);
     expect(workflow).toContain("core.warning(");
   });

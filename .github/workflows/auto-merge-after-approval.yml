@@ -27,12 +27,13 @@ name: "Auto-merge after approval"
 #   1) Ruleset Bypass list → add Repository role "Admin" (or a GitHub App)
 #      — prefer “For pull requests only” so bypass is merge-only.
 #   2) Create a fine-grained PAT (or App token) for that bypass actor with
-#      Contents + Pull requests (and Checks read); store as repo secret
-#      AUTO_MERGE_TOKEN. This workflow prefers that secret over GITHUB_TOKEN.
-# Without both, path 2 fails with a ruleset/permissions error.
+#      Contents: Read and write + Pull requests: Read and write only
+#      (Checks is optional/not required — this workflow reads checks via
+#      GITHUB_TOKEN). Store as repo secret AUTO_MERGE_TOKEN.
+# Without both, path 2 warns and skips merge.
 #
-# Token: GITHUB_TOKEN is enough for path 1 when Yahor’s approval already
-# satisfies the ruleset. Path 2 needs AUTO_MERGE_TOKEN (or equivalent).
+# Token: GITHUB_TOKEN reads checks / reviews and merges path 1 when Yahor’s
+# approval already satisfies the ruleset. Path 2 merges with AUTO_MERGE_TOKEN.
 #
 # Use pull_request_review + workflow_run + pull_request (not pull_request_target):
 # public repos block pull_request_target unless an Actions event policy allows it.
@@ -73,9 +74,12 @@ jobs:
     steps:
       - name: Merge when approval or automerge label path is ready
         uses: actions/github-script@v9
+        env:
+          # PAT/App in ruleset bypass list — Contents + Pull requests only (no Checks).
+          MERGE_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
         with:
-          # Prefer AUTO_MERGE_TOKEN (PAT/App in ruleset bypass list) for label path.
-          github-token: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
+          # GITHUB_TOKEN: read checks/reviews. MERGE_TOKEN: label-path merge bypass.
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const APPROVER = "macmaczhl";
             const AUTOMERGE_LABEL = "automerge";
@@ -87,6 +91,12 @@ jobs:
 
             const owner = context.repo.owner;
             const repo = context.repo.repo;
+
+            // Merge/auto-merge mutations: use AUTO_MERGE_TOKEN when set (label path bypass).
+            const { getOctokit } = require("@actions/github");
+            const mergeGithub = process.env.MERGE_TOKEN
+              ? getOctokit(process.env.MERGE_TOKEN)
+              : github;
 
             const resolvePrNumber = () => {
               if (
@@ -233,7 +243,7 @@ jobs:
               }
 
               try {
-                await github.graphql(
+                await mergeGithub.graphql(
                   `mutation ($pullRequestId: ID!) {
                     enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: SQUASH }) {
                       pullRequest { number }
@@ -253,8 +263,15 @@ jobs:
               return;
             }
 
+            if (labelPath && !process.env.MERGE_TOKEN) {
+              core.warning(
+                "Label path needs repo secret AUTO_MERGE_TOKEN (fine-grained PAT: Contents R/W + Pull requests R/W). Checks permission is not required."
+              );
+              return;
+            }
+
             try {
-              await github.rest.pulls.merge({
+              await mergeGithub.rest.pulls.merge({
                 owner,
                 repo,
                 pull_number: prNumber,
@@ -271,7 +288,7 @@ jobs:
               if (labelPath) {
                 // Setup incomplete (no Admin bypass / AUTO_MERGE_TOKEN yet): warn, do not fail the check.
                 core.warning(
-                  "Label-path merge blocked by ruleset. Add Repository role Admin to the Production Bypass list (For pull requests only), create a fine-grained PAT, set repo secret AUTO_MERGE_TOKEN, then re-apply the automerge label. " +
+                  "Label-path merge blocked by ruleset. Add Repository role Admin to the Production Bypass list (For pull requests only), create a fine-grained PAT (Contents + Pull requests only), set repo secret AUTO_MERGE_TOKEN, then re-apply the automerge label. " +
                     err.message
                 );
                 return;
@@ -279,7 +296,7 @@ jobs:
 
               if (!pr.data.auto_merge) {
                 try {
-                  await github.graphql(
+                  await mergeGithub.graphql(
                     `mutation ($pullRequestId: ID!) {
                       enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: SQUASH }) {
                         pullRequest { number }
