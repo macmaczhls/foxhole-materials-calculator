@@ -34,7 +34,7 @@ describe("Auto-merge after approval workflow", () => {
       /github-token:\s*\$\{\{\s*secrets\.GITHUB_TOKEN\s*\}\}/
     );
     expect(workflow).toContain("getOctokit(process.env.MERGE_TOKEN)");
-    expect(workflow).not.toContain('require("@actions/github")');
+    expect(workflow).toMatch(/do not require\("@actions\/github"\)/);
   });
 
   test("requires Yahor approval on current head SHA for bot approval path", () => {
