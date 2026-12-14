@@ -1,6 +1,7 @@
 import { Materials, RecipeTree, IRecipe, Vehicles } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
+import { ProductionSites } from "../lib/productionSites";
 
 describe("Battle Tanks", () => {
   describe("Recipe availability", () => {
@@ -21,6 +22,13 @@ describe("Battle Tanks", () => {
     test("Flood Mk. IX Stain has recipes defined", () => {
       expect(RecipiesByStuff.has(Vehicles.FloodMkIXStain)).toBe(true);
       const recipes = RecipiesByStuff.get(Vehicles.FloodMkIXStain);
+      expect(recipes).toBeDefined();
+      expect(recipes!.length).toBe(1); // Only Large Assembly Station recipe
+    });
+
+    test("Flood Veilcleave Mk. X has recipes defined", () => {
+      expect(RecipiesByStuff.has(Vehicles.FloodVeilcleaveMkX)).toBe(true);
+      const recipes = RecipiesByStuff.get(Vehicles.FloodVeilcleaveMkX);
       expect(recipes).toBeDefined();
       expect(recipes!.length).toBe(1); // Only Large Assembly Station recipe
     });
@@ -525,6 +533,105 @@ describe("Battle Tanks", () => {
     });
   });
 
+  describe("Flood Veilcleave Mk. X", () => {
+    let recipes: IRecipe[];
+
+    beforeEach(() => {
+      recipes = RecipiesByStuff.get(Vehicles.FloodVeilcleaveMkX)!;
+    });
+
+    test("Large Assembly Station recipe requires correct materials", () => {
+      const assemblyRecipe = recipes[0];
+      expect(assemblyRecipe).toBeDefined();
+      expect(assemblyRecipe.required).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 75 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 80 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 65 },
+        { stuff: Materials.AssemblyMaterialsV, count: 70 },
+      ]);
+      expect(assemblyRecipe.produced).toEqual([
+        { stuff: Vehicles.FloodVeilcleaveMkX, count: 1 },
+      ]);
+      expect(assemblyRecipe.productionSite).toBe(
+        ProductionSites.LargeAssemblyStation
+      );
+      expect(assemblyRecipe.powerMw).toBe(8);
+    });
+
+    test("does not require another vehicle as prerequisite", () => {
+      recipes.forEach((recipe) => {
+        const hasVehicleRequirement = recipe.required.some((req) =>
+          Object.values(Vehicles).includes(req.stuff as Vehicles)
+        );
+        expect(hasVehicleRequirement).toBe(false);
+      });
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const assemblyRecipe = recipes[0];
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.FloodVeilcleaveMkX,
+        selectedRecipe: assemblyRecipe,
+        recipes: recipes,
+        required: [],
+      };
+
+      const result = calculateComponents(recipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 75 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 80 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 65 },
+        { stuff: Materials.AssemblyMaterialsV, count: 70 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const assemblyRecipe = recipes[0];
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.FloodVeilcleaveMkX,
+        selectedRecipe: assemblyRecipe,
+        recipes: recipes,
+        required: [],
+      };
+
+      const result = calculateComponents(recipeTree, 2);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 150 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 160 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 130 },
+        { stuff: Materials.AssemblyMaterialsV, count: 140 },
+      ]);
+    });
+
+    test("all recipes produce Flood Veilcleave Mk. X", () => {
+      recipes.forEach((recipe) => {
+        expect(recipe.produced.length).toBe(1);
+        expect(recipe.produced[0].stuff).toBe(Vehicles.FloodVeilcleaveMkX);
+      });
+    });
+
+    test("Flood Veilcleave Mk. X can be calculated without errors", () => {
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.FloodVeilcleaveMkX,
+        selectedRecipe: recipes[0],
+        recipes: recipes,
+        required: [],
+      };
+
+      expect(() => {
+        const result = calculateComponents(recipeTree, 1);
+        expect(result.initial.length).toBeGreaterThan(0);
+      }).not.toThrow();
+    });
+
+    test("Large Assembly Station is the only production method", () => {
+      expect(recipes.length).toBe(1);
+      expect(recipes[0].produced[0].count).toBe(1);
+    });
+  });
+
   describe("Recipe integration", () => {
     test("Flood Mk. I is correctly integrated into recipe system", () => {
       const recipes = RecipiesByStuff.get(Vehicles.FloodMkI)!;
@@ -574,6 +681,22 @@ describe("Battle Tanks", () => {
       }).not.toThrow();
     });
 
+    test("Flood Veilcleave Mk. X is correctly integrated into recipe system", () => {
+      const recipes = RecipiesByStuff.get(Vehicles.FloodVeilcleaveMkX)!;
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.FloodVeilcleaveMkX,
+        selectedRecipe: recipes[0],
+        recipes: recipes,
+        required: [],
+      };
+
+      expect(() => {
+        const result = calculateComponents(recipeTree, 1);
+        expect(result.initial.length).toBeGreaterThan(0);
+        expect(result.initial.length).toBe(4); // Should have exactly 4 material types
+      }).not.toThrow();
+    });
+
     test("Large Assembly Station is the only production method for Flood Mk. I", () => {
       const recipes = RecipiesByStuff.get(Vehicles.FloodMkI)!;
 
@@ -594,6 +717,15 @@ describe("Battle Tanks", () => {
 
     test("Large Assembly Station is the only production method for Flood Mk. IX Stain", () => {
       const recipes = RecipiesByStuff.get(Vehicles.FloodMkIXStain)!;
+
+      // Battle tanks can only be produced at Large Assembly Station
+      // No garage or mass production factory recipes
+      expect(recipes.length).toBe(1);
+      expect(recipes[0].produced[0].count).toBe(1);
+    });
+
+    test("Large Assembly Station is the only production method for Flood Veilcleave Mk. X", () => {
+      const recipes = RecipiesByStuff.get(Vehicles.FloodVeilcleaveMkX)!;
 
       // Battle tanks can only be produced at Large Assembly Station
       // No garage or mass production factory recipes
