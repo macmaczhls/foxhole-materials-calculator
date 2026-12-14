@@ -34,6 +34,7 @@ import { amphibiousFighterAircraftsPack } from "./aircrafts/amphibiousFighterAir
 import { heavyBomberAircraftsPack } from "./aircrafts/heavyBomberAircrafts";
 import { torpedoBomberAircraftsPack } from "./aircrafts/torpedoBomberAircrafts";
 import { diveBomberAircraftsPack } from "./aircrafts/diveBomberAircrafts";
+import { rocketArmedAircraftsPack } from "./aircrafts/rocketArmedAircrafts";
 import { transportAircraftsPack } from "./aircrafts/transportAircrafts";
 import { scoutVehiclesPack } from "./scoutVehicles";
 
@@ -66,6 +67,7 @@ export const vehicleCategoryPacks: readonly VehicleCategoryPack[] = [
   heavyBomberAircraftsPack,
   torpedoBomberAircraftsPack,
   diveBomberAircraftsPack,
+  rocketArmedAircraftsPack,
   transportAircraftsPack,
   scoutVehiclesPack,
 ];

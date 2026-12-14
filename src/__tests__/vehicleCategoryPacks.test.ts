@@ -37,13 +37,18 @@ describe("VehicleCategoryPack collector", () => {
   });
 
   test("collector derives vehicle materials from pack names only", () => {
-    const collected = collectVehicleCategories([ambulancesPack, navalVehiclesPack]);
+    const collected = collectVehicleCategories([
+      ambulancesPack,
+      navalVehiclesPack,
+    ]);
     expect(collected.availableVehicleMaterials).toEqual([
       ...materialsFromNames(ambulancesPack.names),
       ...materialsFromNames(navalVehiclesPack.names),
     ]);
     // Co-located non-vehicle recipe keys stay out of the vehicle materials list.
-    const materialNames = collected.availableVehicleMaterials.map((s) => s.name);
+    const materialNames = collected.availableVehicleMaterials.map(
+      (s) => s.name
+    );
     expect(materialNames).not.toContain("Naval Hull Segments");
     expect(collected.vehicleRecipes.has("Naval Hull Segments")).toBe(true);
   });
@@ -58,7 +63,10 @@ describe("VehicleCategoryPack collector", () => {
   });
 
   test("collectVehicleCategories merges packs into stable surfaces", () => {
-    const collected = collectVehicleCategories([ambulancesPack, navalVehiclesPack]);
+    const collected = collectVehicleCategories([
+      ambulancesPack,
+      navalVehiclesPack,
+    ]);
     expect(collected.Vehicles.DunneResponder3e).toBe("Dunne Responder 3e");
     expect(collected.Vehicles.BMSBluefin).toBe("BMS - Bluefin");
     expect(collected.availableVehicleMaterials.map((s) => s.name)).toEqual(
@@ -78,9 +86,7 @@ describe("VehicleCategoryPack collector", () => {
       expect(names).toContain(name);
       expect(ICONS_MAP.get(name)).toBe(icon);
     }
-    const materialNames = new Set(
-      availableMaterials.map((s) => s.name)
-    );
+    const materialNames = new Set(availableMaterials.map((s) => s.name));
     for (const name of names) {
       expect(materialNames.has(name)).toBe(true);
       expect(vehicleRecipes.has(name)).toBe(true);
@@ -105,13 +111,14 @@ describe("VehicleCategoryPack collector", () => {
         "ambulances",
         "trains/infantryCars",
         "aircrafts/diveBomberAircrafts",
+        "aircrafts/rocketArmedAircrafts",
         "aircrafts/transportAircrafts",
       ])
     );
     // Empty placeholder packs stay registered without Vehicles entries.
-    expect(vehicleCategoryPacks.some((pack) => pack.id === "scoutVehicles")).toBe(
-      true
-    );
+    expect(
+      vehicleCategoryPacks.some((pack) => pack.id === "scoutVehicles")
+    ).toBe(true);
   });
 
   test("chapters barrel exposes only the merged map and unmapped extras", () => {
@@ -122,12 +129,12 @@ describe("VehicleCategoryPack collector", () => {
   });
 
   test("pack recipes match category recipe maps for spot-check vehicles", () => {
-    expect(ambulancesPack.recipes.get("Dunne Responder 3e")?.length).toBeGreaterThan(
-      0
-    );
-    expect(navalVehiclesPack.recipes.get("BMS - Bluefin")?.length).toBeGreaterThan(
-      0
-    );
+    expect(
+      ambulancesPack.recipes.get("Dunne Responder 3e")?.length
+    ).toBeGreaterThan(0);
+    expect(
+      navalVehiclesPack.recipes.get("BMS - Bluefin")?.length
+    ).toBeGreaterThan(0);
     expect(
       infantryCarsPack.recipes.get("Aegis Steelbreaker K5a")?.length
     ).toBeGreaterThan(0);

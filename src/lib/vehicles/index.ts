@@ -201,6 +201,12 @@ export {
   diveBomberAircraftsPack,
 } from "./aircrafts/diveBomberAircrafts";
 export {
+  RocketArmedAircrafts,
+  rocketArmedAircraftsIcons,
+  rocketArmedAircraftRecipes,
+  rocketArmedAircraftsPack,
+} from "./aircrafts/rocketArmedAircrafts";
+export {
   TransportAircrafts,
   transportAircraftsIcons,
   transportAircraftRecipes,
