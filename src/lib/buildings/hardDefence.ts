@@ -197,8 +197,8 @@ export const hardDefenceBuildingRecipes = new Map<string, IRecipe[]>([
 ]);
 
 /**
- * Hard defence is Cargo `Passive Defense` like field defence; chapter map for
- * that type stays on the field `defence` pack to avoid overwriting it.
+ * Hard defence is Cargo `Passive Defense` like field defence. Leave wikiTypes
+ * empty so the collector keeps that type mapped to `defence.ts` (field pack).
  */
 export const hardDefenceBuildingsWikiTypes = [] as const;
 

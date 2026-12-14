@@ -93,6 +93,9 @@ describe("split building registries", () => {
     expect(Object.values(HardDefenceBuildings)).toHaveLength(18);
     expect(hardDefenceModule.hardDefenceBuildingsIcons).toHaveLength(18);
     expect(hardDefenceModule.hardDefenceBuildingRecipes.size).toBe(18);
+    // Shares Cargo Passive Defense with field defence — does not claim wikiTypes
+    expect(hardDefenceModule.hardDefenceBuildingsWikiTypes).toEqual([]);
+    expect(buildingWikiTypeChapterMap["Passive Defense"]).toBe("defence.ts");
   });
 
   test("resource harvester pack covers player-built harvesters", () => {
