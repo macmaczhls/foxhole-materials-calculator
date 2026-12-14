@@ -88,7 +88,7 @@ export function Report() {
               ) : null}
               {plannedPeakMw > 0 && plannedSupplyMw > 0 ? (
                 <p className="mt-1 text-sm text-muted-200">
-                  Balance: {powerBalanceMw} MW
+                  Balance: {Math.abs(powerBalanceMw)} MW
                   {powerBalanceMw >= 0 ? " surplus" : " shortfall"}
                 </p>
               ) : null}
@@ -96,8 +96,8 @@ export function Report() {
                 Demand is the sum of per-site peaks if each production site type
                 runs on its own powered line. Multiple queues on one building
                 only draw the highest queue. Supply is desired generators ×
-                selected (or default) output MW. Facility power networks cap at
-                30 MW — this report does not simulate networks.
+                rated plant output MW. Facility power networks cap at 30 MW —
+                this report does not simulate networks.
               </p>
             </div>
           ) : null}

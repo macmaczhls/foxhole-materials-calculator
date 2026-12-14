@@ -6,12 +6,10 @@ import desiredReducer, {
   addRow,
   changeCount,
   changeStuff,
-  selectTreeRecipe,
 } from "@/lib/features/desiredSlice";
 import existingReducer from "@/lib/features/existingSlice";
-import { Materials } from "@/lib/models";
+import { Materials, Vehicles } from "@/lib/models";
 import { ProductionBuildings } from "@/lib/buildings/production";
-import { RecipiesByStuff } from "@/lib/recipes";
 
 jest.mock("next/image", () => ({
   __esModule: true,
@@ -108,28 +106,27 @@ describe("Report", () => {
     expect(screen.getByText("Balance: 8 MW surplus")).toBeTruthy();
   });
 
-  it("uses selected fuel recipe output for generator supply", () => {
+  it("shows absolute shortfall without a negative MW figure", () => {
     renderReport((store) => {
-      const rowId = store.getState().desired.rows[0].id;
+      const vehicleRowId = store.getState().desired.rows[0].id;
+      store.dispatch(
+        changeStuff({ rowId: vehicleRowId, value: Vehicles.FloodMkI })
+      );
+      store.dispatch(changeCount({ rowId: vehicleRowId, value: "1" }));
+      store.dispatch(addRow());
+      const generatorRowId = store.getState().desired.rows[1].id;
       store.dispatch(
         changeStuff({
-          rowId,
+          rowId: generatorRowId,
           value: ProductionBuildings.DieselPowerPlant,
         })
       );
-      store.dispatch(changeCount({ rowId, value: "1" }));
-      const petrolRecipe = RecipiesByStuff.get(
-        ProductionBuildings.DieselPowerPlant
-      )![2];
-      store.dispatch(
-        selectTreeRecipe({
-          rowId,
-          treePath: [ProductionBuildings.DieselPowerPlant],
-          recipe: petrolRecipe,
-        })
-      );
+      store.dispatch(changeCount({ rowId: generatorRowId, value: "1" }));
     });
 
-    expect(screen.getByText("Generator supply: 12 MW")).toBeTruthy();
+    // Nested powered crafts make demand > 5 MW; 1 Diesel Power Plant = 5 MW supply
+    expect(screen.getByText("Generator supply: 5 MW")).toBeTruthy();
+    expect(screen.getByText("Balance: 21 MW shortfall")).toBeTruthy();
+    expect(screen.queryByText(/-\d+ MW/)).toBeNull();
   });
 });

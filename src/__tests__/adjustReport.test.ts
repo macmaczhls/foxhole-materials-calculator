@@ -1,4 +1,5 @@
 import { Materials, RawResources } from "../lib/models";
+import { ProductionBuildings } from "../lib/buildings/production";
 import { RecipiesByStuff } from "../lib/recipes";
 import { buildRecipeTree, selectRecipeAtPath } from "../lib/recipeTree";
 import { adjustReport } from "../lib/services/adjustReport";
@@ -123,6 +124,35 @@ describe("adjustReport", () => {
     expect(
       result.raw.find((e) => e.stuff === RawResources.Salvage)?.count
     ).toBe(salvageBefore - 50);
+  });
+
+  test("credits owned Diesel Power Plant via construction BOM, not fuel", () => {
+    const plant = ProductionBuildings.DieselPowerPlant;
+    const tree = mustBuild(plant);
+    expect(tree.selectedRecipe.required).toEqual([
+      { stuff: Materials.BasicMaterials, count: 150 },
+    ]);
+    expect(
+      RecipiesByStuff.get(plant)!.every((r) => r.outputPowerMw == null)
+    ).toBe(true);
+
+    const unadjusted = calculateComponents(tree, 2);
+    // Basic Materials expand to Salvage in the raw BOM.
+    expect(unadjusted.raw).toEqual([
+      { stuff: RawResources.Salvage, count: 600 },
+    ]);
+
+    const result = adjustReport(
+      [{ count: 2, recipeTree: tree }],
+      [{ stuffName: plant, count: 1 }]
+    );
+
+    // Owned plant credits one construction batch via the plant recipe graph
+    // (Salvage via Basic Materials), never a Diesel fuel cycle.
+    expect(result.raw).toEqual([
+      { stuff: RawResources.Salvage, count: 300 },
+    ]);
+    expect(result.raw.find((e) => e.stuff === "Diesel")).toBeUndefined();
   });
 
   test("credits owned Processed Construction Materials via recipe graph", () => {

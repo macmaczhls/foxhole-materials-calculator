@@ -44,7 +44,7 @@ describe("collectPowerSupply", () => {
     ).toBe(0);
   });
 
-  test("uses default rated MW for construction recipes", () => {
+  test("uses rated MW for desired generator construction rows", () => {
     const construction = createRecipe(
       [{ stuff: Materials.BasicMaterials, count: 150 }],
       [{ stuff: ProductionBuildings.DieselPowerPlant, count: 1 }]
@@ -59,30 +59,44 @@ describe("collectPowerSupply", () => {
     ).toBe(10);
   });
 
-  test("uses selected fuel recipe outputPowerMw when set", () => {
-    const petrol = createRecipe(
+  test("ignores outputPowerMw on a mis-tagged recipe for a generator building", () => {
+    const fakeFuelCraft = createRecipe(
       [{ stuff: Liquids.Petrol, count: 50 }],
       [{ stuff: ProductionBuildings.DieselPowerPlant, count: 1 }],
       { outputPowerMw: 12 }
     );
-    const oil = createRecipe(
-      [{ stuff: Liquids.Oil, count: 50 }],
-      [{ stuff: ProductionBuildings.PowerStation, count: 1 }],
-      { outputPowerMw: 10 }
+    expect(
+      collectPowerSupply([
+        {
+          count: 1,
+          recipeTree: tree(ProductionBuildings.DieselPowerPlant, fakeFuelCraft),
+        },
+      ])
+    ).toBe(5);
+  });
+
+  test("sums multiple generator types by rated output", () => {
+    const diesel = createRecipe(
+      [{ stuff: Materials.BasicMaterials, count: 150 }],
+      [{ stuff: ProductionBuildings.DieselPowerPlant, count: 1 }]
+    );
+    const station = createRecipe(
+      [{ stuff: Materials.ProcessedConstructionMaterials, count: 25 }],
+      [{ stuff: ProductionBuildings.PowerStation, count: 1 }]
     );
 
     expect(
       collectPowerSupply([
         {
           count: 1,
-          recipeTree: tree(ProductionBuildings.DieselPowerPlant, petrol),
+          recipeTree: tree(ProductionBuildings.DieselPowerPlant, diesel),
         },
         {
           count: 2,
-          recipeTree: tree(ProductionBuildings.PowerStation, oil),
+          recipeTree: tree(ProductionBuildings.PowerStation, station),
         },
       ])
-    ).toBe(32);
+    ).toBe(25);
   });
 
   test("ignores zero-count and missing trees", () => {

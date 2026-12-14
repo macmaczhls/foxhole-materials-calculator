@@ -33,12 +33,12 @@ Peak **Facility power (MW)** per **Production site** on selected **RecipeTree** 
 _Avoid_: Summing MW across queues on the same building; treating planned peak as network topology
 
 **Generator output (MW)**:
-Power **supplied** by a Diesel Power Plant or Power Station fuel **Recipe** while it runs, stored as `outputPowerMw`. Construction recipes omit this field; the calculator then uses the plant’s default rated output (5 MW / 10 MW).
-_Avoid_: Treating construction cost as generation; modeling Facility Power as stackable **Stuff**
+Rated power a Diesel Power Plant or Power Station supplies while running (wiki base fuel line: 5 MW / 10 MW), keyed in `GENERATOR_DEFAULT_OUTPUT_MW`. Building **Recipe**s for those plants are construction-only — fuel lines are reference data in `generators.ts`, not alternate crafts of the building.
+_Avoid_: Fuel cycles as alternate building recipes; modeling Facility Power as stackable **Stuff**
 
 **Power supply**:
-Sum over desired generator rows of count × selected (or default) **Generator output (MW)** (`collectPowerSupply`). Compared to **Power demand** on the report as surplus or shortfall — still not a full network simulation.
-_Avoid_: Crediting MW from inventory; auto-counting how many plants a queue needs for throughput
+Sum over desired generator rows of count × rated **Generator output (MW)** (`collectPowerSupply`). Compared to **Power demand** on the report as surplus or shortfall — still not a full network simulation.
+_Avoid_: Crediting MW from inventory; auto-counting how many plants a queue needs for throughput; double-counting supply from a fuel row plus a construction row
 
 **RecipeTree**:
 A rooted selection of **Recipe**s for desired **Stuff** and each nested input, recording which recipe is chosen at every level. Construction and path selection live in `src/lib/recipeTree.ts` (`buildRecipeTree`, `selectRecipeAtPath`); callers store or traverse trees without reimplementing that graph walk.
