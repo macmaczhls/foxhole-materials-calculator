@@ -1,24 +1,47 @@
 name: "Auto-merge after approval"
 
-# Merges bot/agent PRs after @macmaczhl approves the current head and required
-# CI is green. Prefer squash (repo allow_squash_merge / ruleset default).
+# Two merge paths (same-repo heads only; squash only):
 #
-# Stale approvals: this workflow refuses to merge unless an APPROVED review from
+# 1) Bot/agent PRs after @macmaczhl approves the current head and required CI
+#    is green (lint, test, e2e — Production ruleset contexts, not “all checks”).
+#
+# 2) Author PRs by @macmaczhl with the `automerge` label: merge when those
+#    required checks are green. No approval required on this path (Yahor cannot
+#    approve his own PRs). Apply the label after review while CI is still
+#    running; this workflow re-checks on label / synchronize / Lint-and-Test
+#    success and merges once required CI is green.
+#
+# Label: reuse existing `automerge` (also used by Dependabot’s enable-auto-merge
+# workflow, which still waits for approvals via native auto-merge). This path
+# only acts when the PR author is macmaczhl.
+#
+# Stale approvals (path 1): refuses to merge unless an APPROVED review from
 # macmaczhl targets the current PR head SHA. Branch rules should also enable
 # "Dismiss stale pull request approvals when new commits are pushed"
 # (this repo's Production ruleset already sets dismiss_stale_reviews_on_push).
 #
-# Token: GITHUB_TOKEN with contents:write + pull-requests:write is enough to
-# enable auto-merge / merge when ruleset requirements are already satisfied
-# (no bypass). If merge starts failing with a permissions / ruleset error,
-# add a PAT (or GitHub App) secret with contents + pull-requests (and checks
-# read) and switch github-token to that secret.
+# Ruleset companion for path 2: Production ruleset still requires 1 review +
+# require_last_push_approval. github-actions[bot] / GITHUB_TOKEN cannot be a
+# ruleset bypass actor (GitHub does not offer it in the Bypass list). For
+# no-approval label merges:
+#   1) Ruleset Bypass list → add Repository role "Admin" (or a GitHub App)
+#      — prefer “For pull requests only” so bypass is merge-only.
+#   2) Create a fine-grained PAT (or App token) for that bypass actor with
+#      Contents: Read and write + Pull requests: Read and write only
+#      (Checks is optional/not required — this workflow reads checks via
+#      GITHUB_TOKEN). Store as repo secret AUTO_MERGE_TOKEN.
+# Without both, path 2 warns and skips merge.
 #
-# Use pull_request_review + workflow_run (not pull_request_target): public
-# repos block pull_request_target unless an Actions event policy allows it.
+# Token: GITHUB_TOKEN reads checks / reviews and merges path 1 when Yahor’s
+# approval already satisfies the ruleset. Path 2 merges with AUTO_MERGE_TOKEN.
+#
+# Use pull_request_review + workflow_run + pull_request (not pull_request_target):
+# public repos block pull_request_target unless an Actions event policy allows it.
 on:
   pull_request_review:
     types: [submitted]
+  pull_request:
+    types: [labeled, synchronize, reopened]
   workflow_run:
     workflows: ["Lint and Test"]
     types: [completed]
@@ -41,17 +64,25 @@ concurrency:
 jobs:
   merge-if-ready:
     runs-on: ubuntu-latest
-    # Review path: only act on approvals. CI path: only when Lint and Test succeeded.
+    # Review path: only act on approvals.
+    # Label path: labeled / synchronize / reopened (script gates on automerge + author).
+    # CI path: only when Lint and Test succeeded for a pull_request.
     if: >
       (github.event_name == 'pull_request_review' && github.event.review.state == 'approved') ||
+      (github.event_name == 'pull_request') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request')
     steps:
-      - name: Merge bot PR when Yahor approved current head and CI is green
+      - name: Merge when approval or automerge label path is ready
         uses: actions/github-script@v9
+        env:
+          # PAT/App in ruleset bypass list — Contents + Pull requests only (no Checks).
+          MERGE_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
         with:
+          # GITHUB_TOKEN: read checks/reviews. MERGE_TOKEN: label-path merge bypass.
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const APPROVER = "macmaczhl";
+            const AUTOMERGE_LABEL = "automerge";
             const TRUSTED_BOT_AUTHORS = new Set([
               "cursor[bot]",
               "dependabot[bot]",
@@ -61,8 +92,17 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
 
+            // Merge/auto-merge mutations: use AUTO_MERGE_TOKEN when set (label path bypass).
+            // github-script v9 injects getOctokit; do not require("@actions/github").
+            const mergeGithub = process.env.MERGE_TOKEN
+              ? getOctokit(process.env.MERGE_TOKEN)
+              : github;
+
             const resolvePrNumber = () => {
-              if (context.eventName === "pull_request_review") {
+              if (
+                context.eventName === "pull_request_review" ||
+                context.eventName === "pull_request"
+              ) {
                 return context.payload.pull_request.number;
               }
               const prs = context.payload.workflow_run.pull_requests || [];
@@ -107,43 +147,54 @@ jobs:
             }
 
             const author = pr.data.user.login;
+            const labels = (pr.data.labels || []).map((l) => l.name);
+            const hasAutomergeLabel = labels.includes(AUTOMERGE_LABEL);
             const isBotAuthor =
               TRUSTED_BOT_AUTHORS.has(author) || author.endsWith("[bot]");
-            if (!isBotAuthor) {
-              core.info(`Author ${author} is not a bot/agent; skipping`);
-              return;
-            }
 
-            if (author === APPROVER) {
-              core.info("Author is the approver; skipping for safety");
+            // Path 2: macmaczhl-authored PR with automerge label — no approval.
+            const labelPath = hasAutomergeLabel && author === APPROVER;
+            // Path 1: bot/agent PR after Yahor approval (existing).
+            const approvalPath = isBotAuthor && author !== APPROVER;
+
+            if (!labelPath && !approvalPath) {
+              core.info(
+                `No merge path for author=${author} labels=[${labels.join(", ")}]; skipping`
+              );
               return;
             }
 
             const headSha = pr.data.head.sha;
 
-            // Approval must be for the current head SHA (re-block on new commits).
-            const reviews = await github.paginate(github.rest.pulls.listReviews, {
-              owner,
-              repo,
-              pull_number: prNumber,
-              per_page: 100,
-            });
+            if (approvalPath) {
+              // Approval must be for the current head SHA (re-block on new commits).
+              const reviews = await github.paginate(github.rest.pulls.listReviews, {
+                owner,
+                repo,
+                pull_number: prNumber,
+                per_page: 100,
+              });
 
-            const approvalForHead = [...reviews]
-              .reverse()
-              .find(
-                (r) =>
-                  r.user &&
-                  r.user.login === APPROVER &&
-                  r.state === "APPROVED" &&
-                  r.commit_id === headSha
-              );
+              const approvalForHead = [...reviews]
+                .reverse()
+                .find(
+                  (r) =>
+                    r.user &&
+                    r.user.login === APPROVER &&
+                    r.state === "APPROVED" &&
+                    r.commit_id === headSha
+                );
 
-            if (!approvalForHead) {
+              if (!approvalForHead) {
+                core.info(
+                  `No non-stale APPROVED review from ${APPROVER} for head ${headSha}; skipping`
+                );
+                return;
+              }
+            } else {
               core.info(
-                `No non-stale APPROVED review from ${APPROVER} for head ${headSha}; skipping`
+                `Label path: author ${author} has ${AUTOMERGE_LABEL}; skipping approval gate`
               );
-              return;
             }
 
             // Required CI: Lint and Test jobs (lint, test, e2e) must be success on head.
@@ -173,8 +224,18 @@ jobs:
 
             if (missing.length || notGreen.length) {
               core.info(
-                `Required CI not green yet (missing=[${missing.join(", ")}] pending_or_failed=[${notGreen.join(", ")}]); enabling auto-merge if possible`
+                `Required CI not green yet (missing=[${missing.join(", ")}] pending_or_failed=[${notGreen.join(", ")}])`
               );
+
+              // Approval path: native auto-merge can wait for checks (approval already present).
+              // Label path: native auto-merge would also wait for required reviews — do not
+              // enable it; workflow_run will re-enter once Lint and Test succeeds.
+              if (labelPath) {
+                core.info(
+                  "Label path waiting for required CI; not enabling native auto-merge (would require reviews)"
+                );
+                return;
+              }
 
               if (pr.data.auto_merge) {
                 core.info("Auto-merge already enabled; waiting for checks");
@@ -182,7 +243,7 @@ jobs:
               }
 
               try {
-                await github.graphql(
+                await mergeGithub.graphql(
                   `mutation ($pullRequestId: ID!) {
                     enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: SQUASH }) {
                       pullRequest { number }
@@ -202,21 +263,40 @@ jobs:
               return;
             }
 
+            if (labelPath && !process.env.MERGE_TOKEN) {
+              core.warning(
+                "Label path needs repo secret AUTO_MERGE_TOKEN (fine-grained PAT: Contents R/W + Pull requests R/W). Checks permission is not required."
+              );
+              return;
+            }
+
             try {
-              await github.rest.pulls.merge({
+              await mergeGithub.rest.pulls.merge({
                 owner,
                 repo,
                 pull_number: prNumber,
                 merge_method: "squash",
                 sha: headSha,
               });
-              core.info(`Squash-merged PR #${prNumber} at ${headSha}`);
+              core.info(
+                `Squash-merged PR #${prNumber} at ${headSha} via ${labelPath ? "label" : "approval"} path`
+              );
             } catch (err) {
-              // Race: another job merged, or ruleset still blocking — try auto-merge.
+              // Race: another job merged, or ruleset still blocking.
               core.warning("Direct merge failed: " + err.message);
+
+              if (labelPath) {
+                // Setup incomplete (no Admin bypass / AUTO_MERGE_TOKEN yet): warn, do not fail the check.
+                core.warning(
+                  "Label-path merge blocked by ruleset. Add Repository role Admin to the Production Bypass list (For pull requests only), create a fine-grained PAT (Contents + Pull requests only), set repo secret AUTO_MERGE_TOKEN, then re-apply the automerge label. " +
+                    err.message
+                );
+                return;
+              }
+
               if (!pr.data.auto_merge) {
                 try {
-                  await github.graphql(
+                  await mergeGithub.graphql(
                     `mutation ($pullRequestId: ID!) {
                       enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: SQUASH }) {
                         pullRequest { number }
