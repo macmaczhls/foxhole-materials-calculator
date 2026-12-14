@@ -12,6 +12,7 @@ export enum BattleTanks {
   Lance25Hasta = 'Lance-25 "Hasta"',
   Lance36 = "Lance-36",
   Lance46Sarissa = 'Lance-46 "Sarissa"',
+  Lance50Lampades = 'Lance-50 "Lampades"',
 }
 
 /** Icon map entries for battleTanks vehicles. */
@@ -23,6 +24,7 @@ export const battleTanksIcons: ReadonlyArray<readonly [string, string]> = [
   [BattleTanks.Lance25Hasta, "BattleTankATCIcon"],
   [BattleTanks.Lance36, "BattleTank"],
   [BattleTanks.Lance46Sarissa, "BattleTankHeavyArtilleryCIcon"],
+  [BattleTanks.Lance50Lampades, "BattleTankAAC"],
 ];
 
 // ===== BATTLE TANKS =====
@@ -132,6 +134,21 @@ const lance46SarissaRecipes: IRecipe[] = [
   ),
 ];
 
+// Lance-50 "Lampades" Battle Tank recipes
+const lance50LampadesRecipes: IRecipe[] = [
+  // Large Assembly Station (Heavy Tank Assembly): 75 x Steel Construction Materials + 80 x Assembly Materials III + 65 x Assembly Materials IV + 70 x Assembly Materials V → 1 x Lance-50 "Lampades"
+  createRecipe(
+    [
+      { stuff: Materials.SteelConstructionMaterials, count: 75 },
+      { stuff: Materials.AssemblyMaterialsIII, count: 80 },
+      { stuff: Materials.AssemblyMaterialsIV, count: 65 },
+      { stuff: Materials.AssemblyMaterialsV, count: 70 },
+    ],
+    [{ stuff: BattleTanks.Lance50Lampades, count: 1 }],
+    { productionSite: ProductionSites.LargeAssemblyStation, powerMw: 8 }
+  ),
+];
+
 export const battleTankRecipes = new Map<string, IRecipe[]>([
   // Battle Tanks
   [BattleTanks.FloodMkI, floodMkIRecipes],
@@ -141,6 +158,7 @@ export const battleTankRecipes = new Map<string, IRecipe[]>([
   [BattleTanks.Lance25Hasta, lance25HastaRecipes],
   [BattleTanks.Lance36, lance36Recipes],
   [BattleTanks.Lance46Sarissa, lance46SarissaRecipes],
+  [BattleTanks.Lance50Lampades, lance50LampadesRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */

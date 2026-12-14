@@ -33,6 +33,13 @@ describe("Battle Tanks", () => {
       expect(recipes!.length).toBe(1); // Only Large Assembly Station recipe
     });
 
+    test('Lance-50 "Lampades" has recipes defined', () => {
+      expect(RecipiesByStuff.has(Vehicles.Lance50Lampades)).toBe(true);
+      const recipes = RecipiesByStuff.get(Vehicles.Lance50Lampades);
+      expect(recipes).toBeDefined();
+      expect(recipes!.length).toBe(1); // Only Large Assembly Station recipe
+    });
+
     test("Cullen Predator Mk. III has recipes defined", () => {
       expect(RecipiesByStuff.has(Vehicles.CullenPredatorMkIII)).toBe(true);
       const recipes = RecipiesByStuff.get(Vehicles.CullenPredatorMkIII);
@@ -632,6 +639,105 @@ describe("Battle Tanks", () => {
     });
   });
 
+  describe('Lance-50 "Lampades"', () => {
+    let recipes: IRecipe[];
+
+    beforeEach(() => {
+      recipes = RecipiesByStuff.get(Vehicles.Lance50Lampades)!;
+    });
+
+    test("Large Assembly Station recipe requires correct materials", () => {
+      const assemblyRecipe = recipes[0];
+      expect(assemblyRecipe).toBeDefined();
+      expect(assemblyRecipe.required).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 75 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 80 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 65 },
+        { stuff: Materials.AssemblyMaterialsV, count: 70 },
+      ]);
+      expect(assemblyRecipe.produced).toEqual([
+        { stuff: Vehicles.Lance50Lampades, count: 1 },
+      ]);
+      expect(assemblyRecipe.productionSite).toBe(
+        ProductionSites.LargeAssemblyStation
+      );
+      expect(assemblyRecipe.powerMw).toBe(8);
+    });
+
+    test("does not require another vehicle as prerequisite", () => {
+      recipes.forEach((recipe) => {
+        const hasVehicleRequirement = recipe.required.some((req) =>
+          Object.values(Vehicles).includes(req.stuff as Vehicles)
+        );
+        expect(hasVehicleRequirement).toBe(false);
+      });
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const assemblyRecipe = recipes[0];
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.Lance50Lampades,
+        selectedRecipe: assemblyRecipe,
+        recipes: recipes,
+        required: [],
+      };
+
+      const result = calculateComponents(recipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 75 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 80 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 65 },
+        { stuff: Materials.AssemblyMaterialsV, count: 70 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const assemblyRecipe = recipes[0];
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.Lance50Lampades,
+        selectedRecipe: assemblyRecipe,
+        recipes: recipes,
+        required: [],
+      };
+
+      const result = calculateComponents(recipeTree, 2);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.SteelConstructionMaterials, count: 150 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 160 },
+        { stuff: Materials.AssemblyMaterialsIV, count: 130 },
+        { stuff: Materials.AssemblyMaterialsV, count: 140 },
+      ]);
+    });
+
+    test('all recipes produce Lance-50 "Lampades"', () => {
+      recipes.forEach((recipe) => {
+        expect(recipe.produced.length).toBe(1);
+        expect(recipe.produced[0].stuff).toBe(Vehicles.Lance50Lampades);
+      });
+    });
+
+    test('Lance-50 "Lampades" can be calculated without errors', () => {
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.Lance50Lampades,
+        selectedRecipe: recipes[0],
+        recipes: recipes,
+        required: [],
+      };
+
+      expect(() => {
+        const result = calculateComponents(recipeTree, 1);
+        expect(result.initial.length).toBeGreaterThan(0);
+      }).not.toThrow();
+    });
+
+    test("Large Assembly Station is the only production method", () => {
+      expect(recipes.length).toBe(1);
+      expect(recipes[0].produced[0].count).toBe(1);
+    });
+  });
+
   describe("Recipe integration", () => {
     test("Flood Mk. I is correctly integrated into recipe system", () => {
       const recipes = RecipiesByStuff.get(Vehicles.FloodMkI)!;
@@ -697,6 +803,22 @@ describe("Battle Tanks", () => {
       }).not.toThrow();
     });
 
+    test('Lance-50 "Lampades" is correctly integrated into recipe system', () => {
+      const recipes = RecipiesByStuff.get(Vehicles.Lance50Lampades)!;
+      const recipeTree: RecipeTree = {
+        stuff: Vehicles.Lance50Lampades,
+        selectedRecipe: recipes[0],
+        recipes: recipes,
+        required: [],
+      };
+
+      expect(() => {
+        const result = calculateComponents(recipeTree, 1);
+        expect(result.initial.length).toBeGreaterThan(0);
+        expect(result.initial.length).toBe(4); // Should have exactly 4 material types
+      }).not.toThrow();
+    });
+
     test("Large Assembly Station is the only production method for Flood Mk. I", () => {
       const recipes = RecipiesByStuff.get(Vehicles.FloodMkI)!;
 
@@ -726,6 +848,15 @@ describe("Battle Tanks", () => {
 
     test("Large Assembly Station is the only production method for Flood Veilcleave Mk. X", () => {
       const recipes = RecipiesByStuff.get(Vehicles.FloodVeilcleaveMkX)!;
+
+      // Battle tanks can only be produced at Large Assembly Station
+      // No garage or mass production factory recipes
+      expect(recipes.length).toBe(1);
+      expect(recipes[0].produced[0].count).toBe(1);
+    });
+
+    test('Large Assembly Station is the only production method for Lance-50 "Lampades"', () => {
+      const recipes = RecipiesByStuff.get(Vehicles.Lance50Lampades)!;
 
       // Battle tanks can only be produced at Large Assembly Station
       // No garage or mass production factory recipes
