@@ -93,9 +93,9 @@ jobs:
             const repo = context.repo.repo;
 
             // Merge/auto-merge mutations: use AUTO_MERGE_TOKEN when set (label path bypass).
-            const { getOctokit } = require("@actions/github");
+            // github-script already binds getOctokit; call via require to avoid redeclare.
             const mergeGithub = process.env.MERGE_TOKEN
-              ? getOctokit(process.env.MERGE_TOKEN)
+              ? require("@actions/github").getOctokit(process.env.MERGE_TOKEN)
               : github;
 
             const resolvePrNumber = () => {
