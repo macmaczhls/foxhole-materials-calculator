@@ -5,8 +5,21 @@ import { PlusIcon } from "@heroicons/react/24/solid";
 import { AddItemForm } from "./AddItemForm";
 import { ExistingItemsList } from "./ExistingItemsList";
 
-export function ExistingItems() {
-  const [showAddForm, setShowAddForm] = useState(false);
+interface ExistingItemsProps {
+  initialShowAddForm?: boolean;
+  onAddFormClose?: () => void;
+}
+
+export function ExistingItems({
+  initialShowAddForm = false,
+  onAddFormClose,
+}: ExistingItemsProps) {
+  const [showAddForm, setShowAddForm] = useState(initialShowAddForm);
+
+  const closeAddForm = () => {
+    setShowAddForm(false);
+    onAddFormClose?.();
+  };
 
   return (
     <div className="panel m-6">
@@ -22,7 +35,7 @@ export function ExistingItems() {
         )}
       </div>
 
-      {showAddForm && <AddItemForm onClose={() => setShowAddForm(false)} />}
+      {showAddForm && <AddItemForm onClose={closeAddForm} />}
 
       <ExistingItemsList />
     </div>
