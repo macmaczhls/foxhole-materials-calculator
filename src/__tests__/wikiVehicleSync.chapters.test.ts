@@ -17,6 +17,7 @@ import { diveBomberAircraftsPack } from "../lib/vehicles/aircrafts/diveBomberAir
 import { fighterAircraftsPack } from "../lib/vehicles/aircrafts/fighterAircrafts";
 import { heavyBomberAircraftsPack } from "../lib/vehicles/aircrafts/heavyBomberAircrafts";
 import { rocketArmedAircraftsPack } from "../lib/vehicles/aircrafts/rocketArmedAircrafts";
+import { scoutAircraftsPack } from "../lib/vehicles/aircrafts/scoutAircrafts";
 import { torpedoBomberAircraftsPack } from "../lib/vehicles/aircrafts/torpedoBomberAircrafts";
 import { transportAircraftsPack } from "../lib/vehicles/aircrafts/transportAircrafts";
 import { lightTanksPack } from "../lib/vehicles/lightTanks";
@@ -90,6 +91,13 @@ describe("wikiVehicleSync chapter maps by category", () => {
         "Amphibious Scout Aircraft"
       ]
     ).toBe("aircrafts/amphibiousScoutAircrafts.ts");
+    expect(chapterMapFromPack(scoutAircraftsPack)["Scout Aircraft"]).toBe(
+      "aircrafts/scoutAircrafts.ts"
+    );
+    expect(mapWikiTypeToChapter("Scout Aircraft")).toBe(
+      "aircrafts/scoutAircrafts.ts"
+    );
+    expect(isUnmappedWikiType("Scout Aircraft")).toBe(false);
   });
 
   test("collector merges every pack wikiType into wikiTypeChapterMapFromPacks", () => {

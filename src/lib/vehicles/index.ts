@@ -171,6 +171,12 @@ export {
   amphibiousScoutAircraftsPack,
 } from "./aircrafts/amphibiousScoutAircrafts";
 export {
+  ScoutAircrafts,
+  scoutAircraftsIcons,
+  scoutAircraftRecipes,
+  scoutAircraftsPack,
+} from "./aircrafts/scoutAircrafts";
+export {
   FighterAircrafts,
   fighterAircraftsIcons,
   fighterAircraftRecipes,

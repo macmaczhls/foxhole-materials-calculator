@@ -47,7 +47,6 @@ export const amphibiousScoutAircraftRecipes = new Map<string, IRecipe[]>([
 /** Wiki types owned by this category pack. */
 export const amphibiousScoutAircraftsWikiTypes = [
   "Amphibious Scout Aircraft",
-  "Scout Aircraft",
 ] as const;
 
 export const amphibiousScoutAircraftsPack: VehicleCategoryPack = {

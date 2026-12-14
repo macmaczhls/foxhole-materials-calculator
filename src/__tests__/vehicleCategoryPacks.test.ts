@@ -113,6 +113,7 @@ describe("VehicleCategoryPack collector", () => {
         "aircrafts/diveBomberAircrafts",
         "aircrafts/rocketArmedAircrafts",
         "aircrafts/transportAircrafts",
+        "aircrafts/scoutAircrafts",
       ])
     );
     // Empty placeholder packs stay registered without Vehicles entries.

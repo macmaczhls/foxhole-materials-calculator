@@ -29,6 +29,7 @@ import { largeCranesPack } from "./trains/largeCranes";
 import { infantryCarsPack } from "./trains/infantryCars";
 import { flatbedCarsPack } from "./trains/flatbedCars";
 import { amphibiousScoutAircraftsPack } from "./aircrafts/amphibiousScoutAircrafts";
+import { scoutAircraftsPack } from "./aircrafts/scoutAircrafts";
 import { fighterAircraftsPack } from "./aircrafts/fighterAircrafts";
 import { amphibiousFighterAircraftsPack } from "./aircrafts/amphibiousFighterAircrafts";
 import { heavyBomberAircraftsPack } from "./aircrafts/heavyBomberAircrafts";
@@ -62,6 +63,7 @@ export const vehicleCategoryPacks: readonly VehicleCategoryPack[] = [
   infantryCarsPack,
   flatbedCarsPack,
   amphibiousScoutAircraftsPack,
+  scoutAircraftsPack,
   fighterAircraftsPack,
   amphibiousFighterAircraftsPack,
   heavyBomberAircraftsPack,
