@@ -51,6 +51,12 @@ export {
   defenceBuildingsPack,
 } from "./defence";
 export {
+  HardDefenceBuildings,
+  hardDefenceBuildingsIcons,
+  hardDefenceBuildingRecipes,
+  hardDefenceBuildingsPack,
+} from "./hardDefence";
+export {
   ResourceHarvesterBuildings,
   resourceHarvesterBuildingsIcons,
   resourceHarvesterBuildingRecipes,

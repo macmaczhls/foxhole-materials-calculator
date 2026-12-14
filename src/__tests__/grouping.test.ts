@@ -50,6 +50,8 @@ describe("Item Grouping", () => {
       expect(getItemGroup(Buildings.GateTier2)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.SandbagCover)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.RiflePillbox)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.BunkerTier2)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.TrenchTier3)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.OilWell)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.WaterPump)).toBe(ItemGroup.Building);
       expect(getItemGroup(Buildings.StationaryHarvesterCoal)).toBe(
@@ -145,6 +147,16 @@ describe("Item Grouping", () => {
       expect(buildingNames).toContain(Buildings.MachineGunPillbox);
       expect(buildingNames).toContain(Buildings.AntiTankRiflePillbox);
       expect(buildingNames).toContain(Buildings.InfantrySupportGunPillbox);
+      expect(buildingNames).toContain(Buildings.BunkerTier1);
+      expect(buildingNames).toContain(Buildings.BunkerTier2);
+      expect(buildingNames).toContain(Buildings.BunkerTier3);
+      expect(buildingNames).toContain(Buildings.BunkerCornerTier1);
+      expect(buildingNames).toContain(Buildings.TrenchTier1);
+      expect(buildingNames).toContain(Buildings.TrenchTier2);
+      expect(buildingNames).toContain(Buildings.TrenchTier3);
+      expect(buildingNames).toContain(Buildings.TrenchConnectorTier2);
+      expect(buildingNames).toContain(Buildings.TrenchEmplacementTier3);
+      expect(buildingNames).toContain(Buildings.TrenchIntersectionTier1);
       expect(buildingNames).toContain(Buildings.OilWell);
       expect(buildingNames).toContain(Buildings.WaterPump);
       expect(buildingNames).toContain(Buildings.StationaryHarvesterCoal);

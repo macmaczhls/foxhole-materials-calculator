@@ -1,5 +1,6 @@
 /**
- * Tests for building packs (production + defence + facility upgrades).
+ * Tests for building packs (production, defence, hard defence, shippables,
+ * facility upgrades).
  */
 import { Materials, RecipeTree, IRecipe, Buildings } from "../lib/models";
 import { calculateComponents } from "../lib/services/calculateComponents";
@@ -9,11 +10,13 @@ import {
   buildingRecipes,
   productionBuildingRecipes,
   defenceBuildingRecipes,
+  hardDefenceBuildingRecipes,
   resourceHarvesterBuildingRecipes,
   shippableBuildingRecipes,
   facilityUpgradeRecipes,
   ProductionBuildings,
   DefenceBuildings,
+  HardDefenceBuildings,
   ResourceHarvesterBuildings,
   ShippableBuildings,
   FacilityUpgrades,
@@ -21,6 +24,7 @@ import {
 
 const PLAYER_PRODUCTION_BUILDINGS = Object.values(ProductionBuildings);
 const DEFENCE_BUILDINGS = Object.values(DefenceBuildings);
+const HARD_DEFENCE_BUILDINGS = Object.values(HardDefenceBuildings);
 const RESOURCE_HARVESTER_BUILDINGS = Object.values(ResourceHarvesterBuildings);
 const SHIPPABLE_BUILDINGS = Object.values(ShippableBuildings);
 const FACILITY_UPGRADES = Object.values(FacilityUpgrades);
@@ -130,6 +134,61 @@ const DEFENCE_COSTS: Record<string, { material: string; count: number }> = {
   [Buildings.InfantrySupportGunPillbox]: {
     material: Materials.BasicMaterials,
     count: 85,
+  },
+};
+
+/** Flat hard-defence costs. T1 shovel digs have no materials (`null`). */
+const HARD_DEFENCE_COSTS: Record<
+  string,
+  { material: string; count: number } | null
+> = {
+  [Buildings.BunkerTier1]: null,
+  [Buildings.BunkerTier2]: { material: Materials.BasicMaterials, count: 75 },
+  [Buildings.BunkerTier3]: {
+    material: Materials.ConcreteMaterials,
+    count: 15,
+  },
+  [Buildings.BunkerCornerTier1]: null,
+  [Buildings.BunkerCornerTier2]: {
+    material: Materials.BasicMaterials,
+    count: 75,
+  },
+  [Buildings.BunkerCornerTier3]: {
+    material: Materials.ConcreteMaterials,
+    count: 15,
+  },
+  [Buildings.TrenchTier1]: null,
+  [Buildings.TrenchTier2]: { material: Materials.BasicMaterials, count: 50 },
+  [Buildings.TrenchTier3]: {
+    material: Materials.ConcreteMaterials,
+    count: 10,
+  },
+  [Buildings.TrenchConnectorTier1]: null,
+  [Buildings.TrenchConnectorTier2]: {
+    material: Materials.BasicMaterials,
+    count: 60,
+  },
+  [Buildings.TrenchConnectorTier3]: {
+    material: Materials.ConcreteMaterials,
+    count: 15,
+  },
+  [Buildings.TrenchEmplacementTier1]: null,
+  [Buildings.TrenchEmplacementTier2]: {
+    material: Materials.BasicMaterials,
+    count: 50,
+  },
+  [Buildings.TrenchEmplacementTier3]: {
+    material: Materials.ConcreteMaterials,
+    count: 10,
+  },
+  [Buildings.TrenchIntersectionTier1]: null,
+  [Buildings.TrenchIntersectionTier2]: {
+    material: Materials.BasicMaterials,
+    count: 50,
+  },
+  [Buildings.TrenchIntersectionTier3]: {
+    material: Materials.ConcreteMaterials,
+    count: 10,
   },
 };
 
@@ -445,6 +504,25 @@ describe("Buildings", () => {
       expect(Materials.BarbedWire).toBe("Barbed Wire");
     });
 
+    test("all hard defence buildings have flat standalone recipes", () => {
+      expect(HARD_DEFENCE_BUILDINGS).toHaveLength(18);
+
+      HARD_DEFENCE_BUILDINGS.forEach((building) => {
+        expect(RecipiesByStuff.has(building)).toBe(true);
+        const recipes = RecipiesByStuff.get(building);
+        expect(recipes).toBeDefined();
+        expect(recipes!.length).toBe(1);
+        expect(hardDefenceBuildingRecipes.has(building)).toBe(true);
+        expect(buildingRecipes.has(building)).toBe(true);
+        // Flat only: no lower-tier structure as a recipe input
+        expect(
+          recipes![0].required.every(
+            (req) => !HARD_DEFENCE_BUILDINGS.includes(req.stuff)
+          )
+        ).toBe(true);
+      });
+    });
+
     test("all player resource harvesters have recipes defined", () => {
       expect(RESOURCE_HARVESTER_BUILDINGS).toHaveLength(6);
 
@@ -591,6 +669,48 @@ describe("Buildings", () => {
       expect(calculateComponents(recipeTree, 3).initial).toEqual([
         { stuff: cost.material, count: cost.count * 3 },
       ]);
+    });
+  });
+
+  describe.each(HARD_DEFENCE_BUILDINGS)("%s (Hard Defence)", (buildingName) => {
+    let recipes: IRecipe[];
+    let recipeTree: RecipeTree;
+    const cost = HARD_DEFENCE_COSTS[buildingName];
+
+    beforeEach(() => {
+      recipes = RecipiesByStuff.get(buildingName)!;
+      recipeTree = {
+        stuff: buildingName,
+        selectedRecipe: recipes[0],
+        recipes,
+        required: [],
+      };
+    });
+
+    test("has correct construction recipe requirements", () => {
+      expect(cost !== undefined).toBe(true);
+      expect(recipes[0].produced).toEqual([{ stuff: buildingName, count: 1 }]);
+      if (cost === null) {
+        expect(recipes[0].required).toEqual([]);
+      } else {
+        expect(recipes[0].required).toEqual([
+          { stuff: cost.material, count: cost.count },
+        ]);
+      }
+    });
+
+    test("calculates components for count 1 and 3", () => {
+      if (cost === null) {
+        expect(calculateComponents(recipeTree, 1).initial).toEqual([]);
+        expect(calculateComponents(recipeTree, 3).initial).toEqual([]);
+      } else {
+        expect(calculateComponents(recipeTree, 1).initial).toEqual([
+          { stuff: cost.material, count: cost.count },
+        ]);
+        expect(calculateComponents(recipeTree, 3).initial).toEqual([
+          { stuff: cost.material, count: cost.count * 3 },
+        ]);
+      }
     });
   });
 

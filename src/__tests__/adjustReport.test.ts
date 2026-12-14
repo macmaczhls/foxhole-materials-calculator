@@ -1,5 +1,6 @@
 import { Materials, RawResources } from "../lib/models";
 import { ProductionBuildings } from "../lib/buildings/production";
+import { HardDefenceBuildings } from "../lib/buildings/hardDefence";
 import { RecipiesByStuff } from "../lib/recipes";
 import { buildRecipeTree, selectRecipeAtPath } from "../lib/recipeTree";
 import { adjustReport } from "../lib/services/adjustReport";
@@ -149,10 +150,34 @@ describe("adjustReport", () => {
 
     // Owned plant credits one construction batch via the plant recipe graph
     // (Salvage via Basic Materials), never a Diesel fuel cycle.
-    expect(result.raw).toEqual([
+    expect(result.raw).toEqual([{ stuff: RawResources.Salvage, count: 300 }]);
+    expect(result.raw.find((e) => e.stuff === "Diesel")).toBeUndefined();
+  });
+
+  test("credits owned Bunker (Tier 2) via flat construction BOM", () => {
+    const bunker = HardDefenceBuildings.BunkerTier2;
+    const tree = mustBuild(bunker);
+    expect(tree.selectedRecipe.required).toEqual([
+      { stuff: Materials.BasicMaterials, count: 75 },
+    ]);
+    // Flat recipe: no lower-tier bunker as an input
+    expect(
+      tree.selectedRecipe.required.some((r) =>
+        r.stuff.startsWith("Bunker (Tier")
+      )
+    ).toBe(false);
+
+    const unadjusted = calculateComponents(tree, 2);
+    expect(unadjusted.raw).toEqual([
       { stuff: RawResources.Salvage, count: 300 },
     ]);
-    expect(result.raw.find((e) => e.stuff === "Diesel")).toBeUndefined();
+
+    const result = adjustReport(
+      [{ count: 2, recipeTree: tree }],
+      [{ stuffName: bunker, count: 1 }]
+    );
+
+    expect(result.raw).toEqual([{ stuff: RawResources.Salvage, count: 150 }]);
   });
 
   test("credits owned Processed Construction Materials via recipe graph", () => {
