@@ -1,0 +1,496 @@
+{
+  "cargoquery": [
+    {
+      "title": {
+        "name": "50-500 “Thunderbolt” Cannon",
+        "type": "Player Manned Defense",
+        "construction type": "Shippable",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "HeavyArtilleryCIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "A0E-9 Rocket",
+        "type": "Utility",
+        "construction type": "Player Structure",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Rocket.jpg",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "A0E-9 Rocket Body",
+        "type": "Rocket Part",
+        "construction type": "Shippable",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "RocketPartCenterIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "A0E-9 Rocket Platform",
+        "type": "Production",
+        "construction type": "Player Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Rare Alloys",
+        "build amount": "100",
+        "image": "RocketSiteIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Abisme AT-99 Minefield",
+        "type": "Passive Defense",
+        "construction type": "Player Structure",
+        "built with": "Abisme AT-99 Mine",
+        "build material": "Abisme AT-99 Mine",
+        "build amount": "10",
+        "image": "AntiTankMineSplineIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Advanced Ammunition Factory",
+        "type": "Neutral structures",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Advanced Ammo Factory.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Aircraft Depot",
+        "type": "Storage",
+        "construction type": "World Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Basic Materials",
+        "build amount": "400",
+        "image": "AircraftDepotIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Anti-Air Gun",
+        "type": "Automated Defense",
+        "construction type": "World Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Basic Materials",
+        "build amount": "200",
+        "image": "Colonial Anti-Air Gun Front Squared.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Anti-Tank Rifle Pillbox",
+        "type": "Automated Defense",
+        "construction type": "Player Structure",
+        "built with": "Hammer",
+        "build material": "Basic Materials",
+        "build amount": "75",
+        "image": "ATPillboxIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Barbed Wire Fence",
+        "type": "Passive Defense",
+        "construction type": "Player Structure",
+        "built with": "Barbed Wire",
+        "build material": "Barbed Wire",
+        "build amount": "3",
+        "image": "BarbedWireFenceStructureIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Barracks",
+        "type": "",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Appearance Selection Barracks Squared.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Border Base",
+        "type": "Home Base",
+        "construction type": "World Structure",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Foxhole-Border-Base.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Bunker Base (Tier 1)",
+        "type": "Forward Base",
+        "construction type": "Bunker Modification",
+        "built with": "Construction Vehicle",
+        "build material": "Basic Materials",
+        "build amount": "300",
+        "image": "FortT1BaseIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Campsite",
+        "type": "Spawn",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "CampsiteStructureIcon.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Coal Field",
+        "type": "Resource Field",
+        "construction type": "World Structure",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Coal Field Image.jpg",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Coastal Gun",
+        "type": "Automated Defense",
+        "construction type": "World Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Basic Materials",
+        "build amount": "200",
+        "image": "Coastal Gun Image.jpg",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Component Mine",
+        "type": "Resource Harvester",
+        "construction type": "World Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Basic Materials",
+        "build amount": "200",
+        "image": "ComponentMineIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Concrete Bridge",
+        "type": "Bridge",
+        "construction type": "World Structure",
+        "built with": "Hammer",
+        "build material": "Basic Materials",
+        "build amount": "300",
+        "image": "StoneBridgeSquared.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Concrete Mixer",
+        "type": "Production",
+        "construction type": "Shippable",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "ConcreteMixerIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Construction Equipment",
+        "type": "Shippable Construction Equipment",
+        "construction type": "Shippable",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "ConstructionEquipment.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Construction Parts",
+        "type": "Large Structure Part",
+        "construction type": "Shippable",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "ConstructionPartsShippableIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Deployed Alligator Charge",
+        "type": "Deployed Charge",
+        "construction type": "Deployed Structure",
+        "built with": "Alligator Charge",
+        "build material": "Alligator Charge",
+        "build amount": "1",
+        "image": "DeployedAlligatorCharge.jpg",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Diesel Power Plant",
+        "type": "Production",
+        "construction type": "Player Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Basic Materials",
+        "build amount": "150",
+        "image": "DiesePowerPlanetBaseIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Field Base",
+        "type": "Spawn & Storage",
+        "construction type": "",
+        "built with": "Construction Vehicle",
+        "build material": "",
+        "build amount": "",
+        "image": "Icon Field Base.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Field Hospital",
+        "type": "Medical Base",
+        "construction type": "Player Structure",
+        "built with": "Hammer",
+        "build material": "Basic Materials",
+        "build amount": "200",
+        "image": "FieldHospitalIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Font of Balor",
+        "type": "Production",
+        "construction type": "World Structure",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Foxhole-Font-of-Balor-squared.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Fort",
+        "type": "Spawn and Storage",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "FortStructureIcon.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Garage",
+        "type": "Production",
+        "construction type": "World Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Basic Materials",
+        "build amount": "400",
+        "image": "Garage2022.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Gun Nest",
+        "type": "Defenses",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Gun Nest.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Gun Turret",
+        "type": "Defense",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Anti-tank-turret.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Mass Production Factory",
+        "type": "Production",
+        "construction type": "World Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Basic Materials",
+        "build amount": "400",
+        "image": "MPF2.jpg",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Materials Factory",
+        "type": "Production",
+        "construction type": "Player Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Basic Materials",
+        "build amount": "200",
+        "image": "MetalworksFactoryBase.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Medical Lab",
+        "type": "Production Building",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "TempIcon.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Naval Hull Segments",
+        "type": "Ship Part",
+        "construction type": "Shippable",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "ShipPart1.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Oil Well",
+        "type": "Resource Harvester",
+        "construction type": "Player Structure",
+        "built with": "Construction Vehicle",
+        "build material": "Construction Materials",
+        "build amount": "35",
+        "image": "OilWellMineIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Relic Vault",
+        "type": "Relic Stockpile",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Relic Bunker Squared.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Rifle Pillbox",
+        "type": "Automated Defense",
+        "construction type": "Player Structure",
+        "built with": "Hammer",
+        "build material": "Basic Materials",
+        "build amount": "60",
+        "image": "RiflePillboxIcon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Supply Station",
+        "type": "Neutral structure",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Img Supply Station Square.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Technology Center",
+        "type": "World Structure",
+        "construction type": "",
+        "built with": "",
+        "build material": "",
+        "build amount": "",
+        "image": "Img Tech Center.png",
+        "status": "Unavailable"
+      }
+    },
+    {
+      "title": {
+        "name": "Wall (Tier 1)",
+        "type": "Passive Defense",
+        "construction type": "Player Structure",
+        "built with": "Hammer",
+        "build material": "Basic Materials",
+        "build amount": "15",
+        "image": "Wall-T1Icon.png",
+        "status": ""
+      }
+    },
+    {
+      "title": {
+        "name": "Watch Tower",
+        "type": "Automated Defense",
+        "construction type": "Player Structure",
+        "built with": "Hammer",
+        "build material": "Basic Materials",
+        "build amount": "60",
+        "image": "WatchTowerStructureIcon.png",
+        "status": ""
+      }
+    }
+  ]
+}
