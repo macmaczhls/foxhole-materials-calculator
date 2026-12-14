@@ -9,6 +9,7 @@ export enum Motorcycles {
   O0MSStinger = '00MS "Stinger"',
   KivelaPowerWheel801 = "Kivela Power Wheel 80-1",
   FadenAndCoAugurRelayBike = "Faden & Co. Augur Relay Bike",
+  Kb12Oracle = 'Kb-12 "Oracle"',
 }
 
 /** Icon map entries for motorcycles vehicles. */
@@ -17,6 +18,7 @@ export const motorcyclesIcons: ReadonlyArray<readonly [string, string]> = [
   [Motorcycles.O0MSStinger, "MotorcycleOffensiveVehicleIcon"],
   [Motorcycles.KivelaPowerWheel801, "MotorcycleWIcon"],
   [Motorcycles.FadenAndCoAugurRelayBike, "Motorcycle2IntelWVehicleIcon"],
+  [Motorcycles.Kb12Oracle, "Motorcycle2IntelCVehicleIcon"],
 ];
 
 // ===== MOTORCYCLES =====
@@ -103,12 +105,26 @@ const fadenAndCoAugurRelayBikeRecipes: IRecipe[] = [
   ),
 ];
 
+// Kb-12 "Oracle" (Colonial Half-Track Motorcycle) recipes
+const kb12OracleRecipes: IRecipe[] = [
+  // Small Assembly Station [Field Station]: 30 x Processed Construction Materials + 3 x Assembly Materials I → 1 x Kb-12 "Oracle"
+  createRecipe(
+    [
+      { stuff: Materials.ProcessedConstructionMaterials, count: 30 },
+      { stuff: Materials.AssemblyMaterialsI, count: 3 },
+    ],
+    [{ stuff: Motorcycles.Kb12Oracle, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
+  ),
+];
+
 export const motorcycleRecipes = new Map<string, IRecipe[]>([
   // Motorcycles
   [Motorcycles.O3MMCaster, o3mmCasterRecipes],
   [Motorcycles.O0MSStinger, o0msStingerRecipes],
   [Motorcycles.KivelaPowerWheel801, kivelaPowerWheel801Recipes],
   [Motorcycles.FadenAndCoAugurRelayBike, fadenAndCoAugurRelayBikeRecipes],
+  [Motorcycles.Kb12Oracle, kb12OracleRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
