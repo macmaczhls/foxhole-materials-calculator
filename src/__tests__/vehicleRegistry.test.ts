@@ -29,6 +29,7 @@ describe("split vehicle registries", () => {
     expect(Vehicles.Poseidon).toBe(NavalVehicles.Poseidon);
     expect(Vehicles.RonanFathomer68A4).toBe(NavalVehicles.RonanFathomer68A4);
     expect(Vehicles.TypeFAbyssTrawler).toBe(NavalVehicles.TypeFAbyssTrawler);
+    expect(Vehicles.AFePalaemon).toBe(NavalVehicles.AFePalaemon);
     expect(Vehicles.HA1Sagaris).toBe(LightTanks.HA1Sagaris);
     expect(Vehicles.SharkeyDevittBirdeaterMkI).toBe(
       LightTanks.SharkeyDevittBirdeaterMkI
@@ -75,6 +76,7 @@ describe("split vehicle registries", () => {
 
   test("pack wikiTypes contribute to merged WIKI_TYPE_CHAPTER_MAP", () => {
     expect(WIKI_TYPE_CHAPTER_MAP.Submarine).toBe("navalVehicles.ts");
+    expect(WIKI_TYPE_CHAPTER_MAP["Light Submarine"]).toBe("navalVehicles.ts");
     expect(WIKI_TYPE_CHAPTER_MAP["Combat Car"]).toBe("trains/infantryCars.ts");
     expect(WIKI_TYPE_CHAPTER_MAP["Storage Ship"]).toBe("navalVehicles.ts");
     expect(WIKI_TYPE_CHAPTER_MAP["Transport Aircraft"]).toBe(
