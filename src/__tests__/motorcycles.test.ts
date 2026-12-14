@@ -2,16 +2,22 @@
  * Tests for Motorcycles
  */
 import { Materials, RecipeTree, IRecipe, Vehicles } from "../lib/models";
+import { ProductionSites } from "../lib/productionSites";
 import { calculateComponents } from "../lib/services/calculateComponents";
 import { RecipiesByStuff } from "../lib/recipes";
 import { motorcycleRecipes } from "../lib/vehicles/motorcycles";
 
+const allMotorcycles = [
+  Vehicles.O3MMCaster,
+  Vehicles.O0MSStinger,
+  Vehicles.KivelaPowerWheel801,
+  Vehicles.FadenAndCoAugurRelayBike,
+];
+
 describe("Motorcycles", () => {
   describe("Recipe availability", () => {
     test("all motorcycles have recipes defined", () => {
-      const motorcycles = [Vehicles.O3MMCaster, Vehicles.O0MSStinger, Vehicles.KivelaPowerWheel801];
-
-      motorcycles.forEach((vehicle) => {
+      allMotorcycles.forEach((vehicle) => {
         expect(RecipiesByStuff.has(vehicle)).toBe(true);
         const recipes = RecipiesByStuff.get(vehicle);
         expect(recipes).toBeDefined();
@@ -20,9 +26,7 @@ describe("Motorcycles", () => {
     });
 
     test("all motorcycle recipes have valid requirements", () => {
-      const motorcycles = [Vehicles.O3MMCaster, Vehicles.O0MSStinger, Vehicles.KivelaPowerWheel801];
-
-      motorcycles.forEach((vehicle) => {
+      allMotorcycles.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;
         recipes.forEach((recipe) => {
           expect(recipe.required.length).toBeGreaterThan(0);
@@ -36,7 +40,10 @@ describe("Motorcycles", () => {
       expect(motorcycleRecipes.has(Vehicles.O3MMCaster)).toBe(true);
       expect(motorcycleRecipes.has(Vehicles.O0MSStinger)).toBe(true);
       expect(motorcycleRecipes.has(Vehicles.KivelaPowerWheel801)).toBe(true);
-      expect(motorcycleRecipes.size).toBe(3);
+      expect(motorcycleRecipes.has(Vehicles.FadenAndCoAugurRelayBike)).toBe(
+        true
+      );
+      expect(motorcycleRecipes.size).toBe(4);
     });
   });
 
@@ -112,9 +119,7 @@ describe("Motorcycles", () => {
 
   describe("Recipe calculation integration", () => {
     test("all motorcycles can be calculated without errors", () => {
-      const motorcycles = [Vehicles.O3MMCaster, Vehicles.O0MSStinger, Vehicles.KivelaPowerWheel801];
-
-      motorcycles.forEach((vehicle) => {
+      allMotorcycles.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;
         const recipeTree: RecipeTree = {
           stuff: vehicle,
@@ -180,12 +185,14 @@ describe("Motorcycles", () => {
     });
   });
 
-  describe('Kivela Power Wheel 80-1 (Warden Motorcycle)', () => {
+  describe("Kivela Power Wheel 80-1 (Warden Motorcycle)", () => {
     let kivelaPowerWheel801Recipes: IRecipe[];
     let kivelaPowerWheel801RecipeTree: RecipeTree;
 
     beforeEach(() => {
-      kivelaPowerWheel801Recipes = RecipiesByStuff.get(Vehicles.KivelaPowerWheel801)!;
+      kivelaPowerWheel801Recipes = RecipiesByStuff.get(
+        Vehicles.KivelaPowerWheel801
+      )!;
       kivelaPowerWheel801RecipeTree = {
         stuff: Vehicles.KivelaPowerWheel801,
         selectedRecipe: kivelaPowerWheel801Recipes[0],
@@ -208,7 +215,9 @@ describe("Motorcycles", () => {
       expect(kivelaPowerWheel801Recipes.length).toBe(4);
 
       // Check basic recipe (85 → 1)
-      const basicRecipe = kivelaPowerWheel801Recipes.find((r) => r.produced[0].count === 1);
+      const basicRecipe = kivelaPowerWheel801Recipes.find(
+        (r) => r.produced[0].count === 1
+      );
       expect(basicRecipe).toBeDefined();
       expect(basicRecipe!.required[0].stuff).toBe(Materials.BasicMaterials);
       expect(basicRecipe!.required[0].count).toBe(85);
@@ -220,15 +229,21 @@ describe("Motorcycles", () => {
       expect(massProduction.length).toBe(3);
 
       // Verify mass production recipe quantities
-      const recipe9 = kivelaPowerWheel801Recipes.find((r) => r.produced[0].count === 9);
+      const recipe9 = kivelaPowerWheel801Recipes.find(
+        (r) => r.produced[0].count === 9
+      );
       expect(recipe9).toBeDefined();
       expect(recipe9!.required[0].count).toBe(611);
 
-      const recipe12 = kivelaPowerWheel801Recipes.find((r) => r.produced[0].count === 12);
+      const recipe12 = kivelaPowerWheel801Recipes.find(
+        (r) => r.produced[0].count === 12
+      );
       expect(recipe12).toBeDefined();
       expect(recipe12!.required[0].count).toBe(764);
 
-      const recipe15 = kivelaPowerWheel801Recipes.find((r) => r.produced[0].count === 15);
+      const recipe15 = kivelaPowerWheel801Recipes.find(
+        (r) => r.produced[0].count === 15
+      );
       expect(recipe15).toBeDefined();
       expect(recipe15!.required[0].count).toBe(891);
     });
@@ -246,6 +261,58 @@ describe("Motorcycles", () => {
 
       expect(result.initial).toEqual([
         { stuff: Materials.BasicMaterials, count: 255 },
+      ]);
+    });
+  });
+
+  describe("Faden & Co. Augur Relay Bike (Warden Half-Track Motorcycle)", () => {
+    let augurRecipes: IRecipe[];
+    let augurRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      augurRecipes = RecipiesByStuff.get(Vehicles.FadenAndCoAugurRelayBike)!;
+      augurRecipeTree = {
+        stuff: Vehicles.FadenAndCoAugurRelayBike,
+        selectedRecipe: augurRecipes[0],
+        recipes: augurRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct Small Assembly Station Field Station recipe", () => {
+      const assemblyRecipe = augurRecipes[0];
+      expect(assemblyRecipe.required).toEqual([
+        { stuff: Materials.ProcessedConstructionMaterials, count: 30 },
+        { stuff: Materials.AssemblyMaterialsI, count: 3 },
+      ]);
+      expect(assemblyRecipe.produced).toEqual([
+        { stuff: Vehicles.FadenAndCoAugurRelayBike, count: 1 },
+      ]);
+      expect(assemblyRecipe.productionSite).toBe(
+        ProductionSites.SmallAssemblyStation
+      );
+      expect(assemblyRecipe.powerMw).toBe(2);
+    });
+
+    test("has only one recipe (Field Station assembly)", () => {
+      expect(augurRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(augurRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.ProcessedConstructionMaterials, count: 30 },
+        { stuff: Materials.AssemblyMaterialsI, count: 3 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(augurRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.ProcessedConstructionMaterials, count: 90 },
+        { stuff: Materials.AssemblyMaterialsI, count: 9 },
       ]);
     });
   });

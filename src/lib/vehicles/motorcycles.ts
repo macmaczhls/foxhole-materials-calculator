@@ -8,6 +8,7 @@ export enum Motorcycles {
   O3MMCaster = '03MM "Caster"',
   O0MSStinger = '00MS "Stinger"',
   KivelaPowerWheel801 = "Kivela Power Wheel 80-1",
+  FadenAndCoAugurRelayBike = "Faden & Co. Augur Relay Bike",
 }
 
 /** Icon map entries for motorcycles vehicles. */
@@ -15,6 +16,7 @@ export const motorcyclesIcons: ReadonlyArray<readonly [string, string]> = [
   [Motorcycles.O3MMCaster, "MotorcycleVehicleIcon"],
   [Motorcycles.O0MSStinger, "MotorcycleOffensiveVehicleIcon"],
   [Motorcycles.KivelaPowerWheel801, "MotorcycleWIcon"],
+  [Motorcycles.FadenAndCoAugurRelayBike, "Motorcycle2IntelWVehicleIcon"],
 ];
 
 // ===== MOTORCYCLES =====
@@ -88,15 +90,33 @@ const kivelaPowerWheel801Recipes: IRecipe[] = [
   ),
 ];
 
+// Faden & Co. Augur Relay Bike (Warden Half-Track Motorcycle) recipes
+const fadenAndCoAugurRelayBikeRecipes: IRecipe[] = [
+  // Small Assembly Station [Field Station]: 30 x Processed Construction Materials + 3 x Assembly Materials I → 1 x Faden & Co. Augur Relay Bike
+  createRecipe(
+    [
+      { stuff: Materials.ProcessedConstructionMaterials, count: 30 },
+      { stuff: Materials.AssemblyMaterialsI, count: 3 },
+    ],
+    [{ stuff: Motorcycles.FadenAndCoAugurRelayBike, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
+  ),
+];
+
 export const motorcycleRecipes = new Map<string, IRecipe[]>([
   // Motorcycles
   [Motorcycles.O3MMCaster, o3mmCasterRecipes],
   [Motorcycles.O0MSStinger, o0msStingerRecipes],
   [Motorcycles.KivelaPowerWheel801, kivelaPowerWheel801Recipes],
+  [Motorcycles.FadenAndCoAugurRelayBike, fadenAndCoAugurRelayBikeRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
-export const motorcyclesWikiTypes = ["Motorcycle", "Bicycle"] as const;
+export const motorcyclesWikiTypes = [
+  "Motorcycle",
+  "Bicycle",
+  "Half-Track Motorcycle",
+] as const;
 
 export const motorcyclesPack: VehicleCategoryPack = {
   id: "motorcycles",
