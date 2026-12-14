@@ -36,6 +36,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Mercy,
         Vehicles.Poseidon,
         Vehicles.RonanFathomer68A4,
+        Vehicles.TypeFAbyssTrawler,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -74,6 +75,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Mercy,
         Vehicles.Poseidon,
         Vehicles.RonanFathomer68A4,
+        Vehicles.TypeFAbyssTrawler,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -117,6 +119,7 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.Mercy)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.Poseidon)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.RonanFathomer68A4)).toBe(true);
+      expect(navalVehicleRecipes.has(Vehicles.TypeFAbyssTrawler)).toBe(true);
     });
   });
 
@@ -246,6 +249,7 @@ describe("Naval Vehicles", () => {
         Vehicles.Mercy,
         Vehicles.Poseidon,
         Vehicles.RonanFathomer68A4,
+        Vehicles.TypeFAbyssTrawler,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -563,9 +567,7 @@ describe("Naval Vehicles", () => {
     test("has mass production recipes", () => {
       expect(dasKrokodilRecipes.length).toBe(4);
       // Check for 9-vehicle batch
-      const batch9 = dasKrokodilRecipes.find(
-        (r) => r.produced[0].count === 9
-      );
+      const batch9 = dasKrokodilRecipes.find((r) => r.produced[0].count === 9);
       expect(batch9).toBeDefined();
       expect(batch9!.required).toEqual([
         { stuff: Materials.BasicMaterials, count: 720 },
@@ -631,9 +633,7 @@ describe("Naval Vehicles", () => {
         { stuff: Materials.NavalShellPlating, count: 20 },
         { stuff: Materials.NavalTurbineComponents, count: 4 },
       ]);
-      expect(recipe.produced).toEqual([
-        { stuff: Vehicles.Callahan, count: 1 },
-      ]);
+      expect(recipe.produced).toEqual([{ stuff: Vehicles.Callahan, count: 1 }]);
     });
 
     test("has only dry dock recipe (no mass production)", () => {
@@ -736,9 +736,7 @@ describe("Naval Vehicles", () => {
 
     test("has mass production recipes", () => {
       expect(typeBLucianRecipes.length).toBe(4);
-      const batch9 = typeBLucianRecipes.find(
-        (r) => r.produced[0].count === 9
-      );
+      const batch9 = typeBLucianRecipes.find((r) => r.produced[0].count === 9);
       expect(batch9).toBeDefined();
       expect(batch9!.required).toEqual([
         { stuff: Materials.RefinedMaterials, count: 720 },
@@ -802,9 +800,7 @@ describe("Naval Vehicles", () => {
       expect(recipe.required).toEqual([
         { stuff: Materials.BasicMaterials, count: 500 },
       ]);
-      expect(recipe.produced).toEqual([
-        { stuff: Vehicles.Strider, count: 1 },
-      ]);
+      expect(recipe.produced).toEqual([{ stuff: Vehicles.Strider, count: 1 }]);
     });
 
     test("has mass production recipes", () => {
@@ -992,6 +988,77 @@ describe("Naval Vehicles", () => {
 
       expect(result.initial).toEqual([
         { stuff: Materials.BasicMaterials, count: 750 },
+      ]);
+    });
+  });
+
+  describe('Type F - "Abyss Trawler" (Colonial Light Boat)', () => {
+    let abyssTrawlerRecipes: IRecipe[];
+    let abyssTrawlerRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      abyssTrawlerRecipes = RecipiesByStuff.get(Vehicles.TypeFAbyssTrawler)!;
+      abyssTrawlerRecipeTree = {
+        stuff: Vehicles.TypeFAbyssTrawler,
+        selectedRecipe: abyssTrawlerRecipes[0],
+        recipes: abyssTrawlerRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct shipyard recipe requirements", () => {
+      const recipe = abyssTrawlerRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.BasicMaterials, count: 300 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.TypeFAbyssTrawler, count: 1 },
+      ]);
+    });
+
+    test("has mass production recipes", () => {
+      expect(abyssTrawlerRecipes.length).toBe(4);
+      const batch9 = abyssTrawlerRecipes.find((r) => r.produced[0].count === 9);
+      expect(batch9).toBeDefined();
+      expect(batch9!.required).toEqual([
+        { stuff: Materials.BasicMaterials, count: 2160 },
+      ]);
+    });
+
+    test("has all mass production batch recipes", () => {
+      // Check 12-vehicle batch
+      expect(
+        abyssTrawlerRecipes.some(
+          (r) =>
+            r.produced[0].count === 12 &&
+            r.required[0].count === 2700 &&
+            r.required[0].stuff === Materials.BasicMaterials
+        )
+      ).toBe(true);
+      // Check 15-vehicle batch
+      expect(
+        abyssTrawlerRecipes.some(
+          (r) =>
+            r.produced[0].count === 15 &&
+            r.required[0].count === 3150 &&
+            r.required[0].stuff === Materials.BasicMaterials
+        )
+      ).toBe(true);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(abyssTrawlerRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.BasicMaterials, count: 300 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(abyssTrawlerRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.BasicMaterials, count: 900 },
       ]);
     });
   });
@@ -1488,9 +1555,7 @@ describe("Naval Vehicles", () => {
         { stuff: Materials.NavalHullSegments, count: 16 },
         { stuff: Materials.NavalShellPlating, count: 20 },
       ]);
-      expect(recipe.produced).toEqual([
-        { stuff: Vehicles.Mercy, count: 1 },
-      ]);
+      expect(recipe.produced).toEqual([{ stuff: Vehicles.Mercy, count: 1 }]);
     });
 
     test("has only dry dock recipe (no mass production)", () => {
@@ -1536,9 +1601,7 @@ describe("Naval Vehicles", () => {
         { stuff: Materials.NavalHullSegments, count: 16 },
         { stuff: Materials.NavalShellPlating, count: 20 },
       ]);
-      expect(recipe.produced).toEqual([
-        { stuff: Vehicles.Poseidon, count: 1 },
-      ]);
+      expect(recipe.produced).toEqual([{ stuff: Vehicles.Poseidon, count: 1 }]);
     });
 
     test("has only dry dock recipe (no mass production)", () => {

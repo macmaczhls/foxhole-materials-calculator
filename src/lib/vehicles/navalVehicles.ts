@@ -33,6 +33,7 @@ export enum NavalVehicles {
   Mercy = "Mercy",
   Poseidon = "Poseidon",
   RonanFathomer68A4 = "68A-4 Ronan Fathomer",
+  TypeFAbyssTrawler = 'Type F - "Abyss Trawler"',
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -65,6 +66,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.Mercy, "LargeShipBattleshipAircraftWIcon"],
   [NavalVehicles.Poseidon, "LargeshipAircraftCIcon"],
   [NavalVehicles.RonanFathomer68A4, "LightBoatInfantryWVehicleIcon"],
+  [NavalVehicles.TypeFAbyssTrawler, "LightBoatSonarCIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -465,6 +467,34 @@ const ronanFathomer68A4Recipes: IRecipe[] = [
   ),
 ];
 
+// Type F - "Abyss Trawler" (Colonial Light Boat) recipes
+const typeFAbyssTrawlerRecipes: IRecipe[] = [
+  // Shipyard production: 300 x Basic Materials → 1 x Type F - "Abyss Trawler"
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 300 }],
+    [{ stuff: NavalVehicles.TypeFAbyssTrawler, count: 1 }],
+    { productionSite: ProductionSites.Shipyard }
+  ),
+  // Mass Production Factory: 2160 x Basic Materials → 3 crates of 3 x Type F - "Abyss Trawler" (9 total)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 2160 }],
+    [{ stuff: NavalVehicles.TypeFAbyssTrawler, count: 9 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+  // Mass Production Factory: 2700 x Basic Materials → 4 crates of 3 x Type F - "Abyss Trawler" (12 total)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 2700 }],
+    [{ stuff: NavalVehicles.TypeFAbyssTrawler, count: 12 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+  // Mass Production Factory: 3150 x Basic Materials → 5 crates of 3 x Type F - "Abyss Trawler" (15 total)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 3150 }],
+    [{ stuff: NavalVehicles.TypeFAbyssTrawler, count: 15 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+];
+
 // Rinnspeir Ornitier-Class Gunship (Warden Gunship) recipes
 const rinnspeirOrnitierRecipes: IRecipe[] = [
   // Shipyard production: 450 x Basic Materials → 1 x Rinnspeir Ornitier-Class Gunship
@@ -679,6 +709,7 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.Mercy, mercyRecipes],
   [NavalVehicles.Poseidon, poseidonRecipes],
   [NavalVehicles.RonanFathomer68A4, ronanFathomer68A4Recipes],
+  [NavalVehicles.TypeFAbyssTrawler, typeFAbyssTrawlerRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
