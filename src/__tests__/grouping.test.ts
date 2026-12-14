@@ -55,6 +55,14 @@ describe("Item Grouping", () => {
       expect(getItemGroup(Buildings.StationaryHarvesterCoal)).toBe(
         ItemGroup.Building
       );
+      expect(getItemGroup(Buildings.LearySnareTrap20)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.ConcreteMixer)).toBe(ItemGroup.Building);
+      expect(getItemGroup(Buildings.HuberStarbreaker945mm)).toBe(
+        ItemGroup.Building
+      );
+      expect(getItemGroup(Buildings.ShippingContainer)).toBe(
+        ItemGroup.Building
+      );
     });
 
     test("categorizes raw resources correctly", () => {
@@ -139,6 +147,24 @@ describe("Item Grouping", () => {
       expect(buildingNames).toContain(Buildings.StationaryHarvesterComponents);
       expect(buildingNames).toContain(Buildings.StationaryHarvesterSalvage);
       expect(buildingNames).toContain(Buildings.StationaryHarvesterSulfur);
+      expect(buildingNames).toContain(Buildings.LearySnareTrap20);
+      expect(buildingNames).toContain(Buildings.DAE1b2Serra);
+      expect(buildingNames).toContain(Buildings.LearyShellbore68mm);
+      expect(buildingNames).toContain(Buildings.DAE1o3Polybolos);
+      expect(buildingNames).toContain(Buildings.HuberLariat120mm);
+      expect(buildingNames).toContain(Buildings.HuberExalt150mm);
+      expect(buildingNames).toContain(Buildings.ThunderboltCannon);
+      expect(buildingNames).toContain(Buildings.LearyAA70Bolas);
+      expect(buildingNames).toContain(Buildings.DAE5bZeal);
+      expect(buildingNames).toContain(Buildings.HuberStarbreaker945mm);
+      expect(buildingNames).toContain(Buildings.DAE2a1Ruptura);
+      expect(buildingNames).toContain(Buildings.DAE3b2HadesNet);
+      expect(buildingNames).toContain(Buildings.ConcreteMixer);
+      expect(buildingNames).toContain(Buildings.ConstructionEquipment);
+      expect(buildingNames).toContain(Buildings.LiquidContainer);
+      expect(buildingNames).toContain(Buildings.MaterialPallet);
+      expect(buildingNames).toContain(Buildings.ResourceContainer);
+      expect(buildingNames).toContain(Buildings.ShippingContainer);
     });
 
     test("vehicle group contains only vehicles", () => {

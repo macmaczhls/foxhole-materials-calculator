@@ -14,10 +14,12 @@ import {
   DefenceBuildings,
   ProductionBuildings,
   ResourceHarvesterBuildings,
+  ShippableBuildings,
 } from "../lib/buildings";
 import * as productionModule from "../lib/buildings/production";
 import * as defenceModule from "../lib/buildings/defence";
 import * as resourceHarvestersModule from "../lib/buildings/resourceHarvesters";
+import * as shippablesModule from "../lib/buildings/shippables";
 
 describe("split building registries", () => {
   test("Buildings re-export includes category enum members", () => {
@@ -47,6 +49,16 @@ describe("split building registries", () => {
     expect(Buildings.StationaryHarvesterCoal).toBe(
       ResourceHarvesterBuildings.StationaryHarvesterCoal
     );
+    expect(Buildings.LearySnareTrap20).toBe(
+      ShippableBuildings.LearySnareTrap20
+    );
+    expect(Buildings.ConcreteMixer).toBe(ShippableBuildings.ConcreteMixer);
+    expect(Buildings.ShippingContainer).toBe(
+      ShippableBuildings.ShippingContainer
+    );
+    expect(Buildings.HuberStarbreaker945mm).toBe(
+      ShippableBuildings.HuberStarbreaker945mm
+    );
   });
 
   test("production pack covers player facilities and world rebuilds", () => {
@@ -67,9 +79,15 @@ describe("split building registries", () => {
     expect(
       resourceHarvestersModule.resourceHarvesterBuildingsIcons
     ).toHaveLength(6);
-    expect(
-      resourceHarvestersModule.resourceHarvesterBuildingRecipes.size
-    ).toBe(6);
+    expect(resourceHarvestersModule.resourceHarvesterBuildingRecipes.size).toBe(
+      6
+    );
+  });
+
+  test("shippable pack covers emplacements and Construction Yard outputs", () => {
+    expect(Object.values(ShippableBuildings)).toHaveLength(18);
+    expect(shippablesModule.shippableBuildingsIcons).toHaveLength(18);
+    expect(shippablesModule.shippableBuildingRecipes.size).toBe(18);
   });
 
   test("availableBuildingMaterials is derived from pack names", () => {
@@ -94,6 +112,9 @@ describe("split building registries", () => {
         key.endsWith("Materials")
       )
     ).toBe(false);
+    expect(
+      Object.keys(shippablesModule).some((key) => key.endsWith("Materials"))
+    ).toBe(false);
   });
 
   test("availableMaterials includes all building materials", () => {
@@ -117,6 +138,9 @@ describe("split building registries", () => {
     expect(buildingWikiTypeChapterMap["Passive Defense"]).toBe("defence.ts");
     expect(buildingWikiTypeChapterMap["Resource Harvester"]).toBe(
       "resourceHarvesters.ts"
+    );
+    expect(buildingWikiTypeChapterMap["Player Manned Defense"]).toBe(
+      "shippables.ts"
     );
   });
 });
