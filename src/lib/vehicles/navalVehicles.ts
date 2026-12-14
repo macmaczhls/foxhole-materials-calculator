@@ -36,6 +36,7 @@ export enum NavalVehicles {
   TypeFAbyssTrawler = 'Type F - "Abyss Trawler"',
   AFePalaemon = 'AF-e "Palaemon"',
   Hodari = "Hodari",
+  RinnspeirReefwardPatrolBoat = "Rinnspeir Reefward Patrol Boat",
 }
 
 /** Icon map entries for navalVehicles vehicles. */
@@ -71,6 +72,7 @@ export const navalVehiclesIcons: ReadonlyArray<readonly [string, string]> = [
   [NavalVehicles.TypeFAbyssTrawler, "LightBoatSonarCIcon"],
   [NavalVehicles.AFePalaemon, "SubmarineLightCItemIcon"],
   [NavalVehicles.Hodari, "SubmarineLightWItemIcon"],
+  [NavalVehicles.RinnspeirReefwardPatrolBoat, "LightBoatSonarWIcon"],
 ];
 
 // ===== NAVAL MATERIALS =====
@@ -555,6 +557,34 @@ const hodariRecipes: IRecipe[] = [
   ),
 ];
 
+// Rinnspeir Reefward Patrol Boat (Warden Light Boat) recipes
+const rinnspeirReefwardPatrolBoatRecipes: IRecipe[] = [
+  // Shipyard production: 300 x Basic Materials → 1 x Rinnspeir Reefward Patrol Boat
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 300 }],
+    [{ stuff: NavalVehicles.RinnspeirReefwardPatrolBoat, count: 1 }],
+    { productionSite: ProductionSites.Shipyard }
+  ),
+  // Mass Production Factory: 2160 x Basic Materials → 3 crates of 3 x Rinnspeir Reefward Patrol Boat (9 total)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 2160 }],
+    [{ stuff: NavalVehicles.RinnspeirReefwardPatrolBoat, count: 9 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+  // Mass Production Factory: 2700 x Basic Materials → 4 crates of 3 x Rinnspeir Reefward Patrol Boat (12 total)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 2700 }],
+    [{ stuff: NavalVehicles.RinnspeirReefwardPatrolBoat, count: 12 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+  // Mass Production Factory: 3150 x Basic Materials → 5 crates of 3 x Rinnspeir Reefward Patrol Boat (15 total)
+  createRecipe(
+    [{ stuff: Materials.BasicMaterials, count: 3150 }],
+    [{ stuff: NavalVehicles.RinnspeirReefwardPatrolBoat, count: 15 }],
+    { productionSite: ProductionSites.MassProductionFactory }
+  ),
+];
+
 // Rinnspeir Ornitier-Class Gunship (Warden Gunship) recipes
 const rinnspeirOrnitierRecipes: IRecipe[] = [
   // Shipyard production: 450 x Basic Materials → 1 x Rinnspeir Ornitier-Class Gunship
@@ -772,6 +802,10 @@ export const navalVehicleRecipes = new Map<string, IRecipe[]>([
   [NavalVehicles.TypeFAbyssTrawler, typeFAbyssTrawlerRecipes],
   [NavalVehicles.AFePalaemon, afePalaemonRecipes],
   [NavalVehicles.Hodari, hodariRecipes],
+  [
+    NavalVehicles.RinnspeirReefwardPatrolBoat,
+    rinnspeirReefwardPatrolBoatRecipes,
+  ],
 ]);
 
 /** Wiki types owned by this category pack. */
