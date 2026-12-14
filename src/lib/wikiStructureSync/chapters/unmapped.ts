@@ -1,7 +1,9 @@
 /**
  * Wiki `structures.type` values without a dedicated local building pack.
- * Deferred slices (bunker graphs, utilities, …) stay here until a pack
- * claims them via `wikiTypes` — then remove the entry from this map.
+ * Deferred slices (utilities, bunker mods, …) stay here until a pack claims
+ * them via `wikiTypes` — then remove the entry from this map. Do not list
+ * types already owned by a building pack (e.g. Player Manned Defense →
+ * shippables, Passive Defense → defence).
  */
 export const unmappedChapterMap: Record<string, string> = {
   Utility: "unmapped",

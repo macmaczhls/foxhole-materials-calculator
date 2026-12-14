@@ -12,6 +12,7 @@ import {
   buildingWikiTypeChapterMap,
   materialsFromNames,
   DefenceBuildings,
+  HardDefenceBuildings,
   ProductionBuildings,
   ResourceHarvesterBuildings,
   ShippableBuildings,
@@ -19,6 +20,7 @@ import {
 } from "../lib/buildings";
 import * as productionModule from "../lib/buildings/production";
 import * as defenceModule from "../lib/buildings/defence";
+import * as hardDefenceModule from "../lib/buildings/hardDefence";
 import * as resourceHarvestersModule from "../lib/buildings/resourceHarvesters";
 import * as shippablesModule from "../lib/buildings/shippables";
 import * as facilityUpgradesModule from "../lib/buildings/facilityUpgrades";
@@ -47,6 +49,11 @@ describe("split building registries", () => {
     expect(Buildings.WallTier1).toBe(DefenceBuildings.WallTier1);
     expect(Buildings.RiflePillbox).toBe(DefenceBuildings.RiflePillbox);
     expect(Buildings.BarbedWireFence).toBe(DefenceBuildings.BarbedWireFence);
+    expect(Buildings.BunkerTier1).toBe(HardDefenceBuildings.BunkerTier1);
+    expect(Buildings.TrenchTier2).toBe(HardDefenceBuildings.TrenchTier2);
+    expect(Buildings.TrenchIntersectionTier3).toBe(
+      HardDefenceBuildings.TrenchIntersectionTier3
+    );
     expect(Buildings.OilWell).toBe(ResourceHarvesterBuildings.OilWell);
     expect(Buildings.StationaryHarvesterCoal).toBe(
       ResourceHarvesterBuildings.StationaryHarvesterCoal
@@ -80,6 +87,15 @@ describe("split building registries", () => {
     expect(Object.values(DefenceBuildings)).toHaveLength(16);
     expect(defenceModule.defenceBuildingsIcons).toHaveLength(16);
     expect(defenceModule.defenceBuildingRecipes.size).toBe(16);
+  });
+
+  test("hard defence pack covers bunker and trench tiers", () => {
+    expect(Object.values(HardDefenceBuildings)).toHaveLength(18);
+    expect(hardDefenceModule.hardDefenceBuildingsIcons).toHaveLength(18);
+    expect(hardDefenceModule.hardDefenceBuildingRecipes.size).toBe(18);
+    // Shares Cargo Passive Defense with field defence — does not claim wikiTypes
+    expect(hardDefenceModule.hardDefenceBuildingsWikiTypes).toEqual([]);
+    expect(buildingWikiTypeChapterMap["Passive Defense"]).toBe("defence.ts");
   });
 
   test("resource harvester pack covers player-built harvesters", () => {
@@ -120,6 +136,9 @@ describe("split building registries", () => {
     ).toBe(false);
     expect(
       Object.keys(defenceModule).some((key) => key.endsWith("Materials"))
+    ).toBe(false);
+    expect(
+      Object.keys(hardDefenceModule).some((key) => key.endsWith("Materials"))
     ).toBe(false);
     expect(
       Object.keys(resourceHarvestersModule).some((key) =>

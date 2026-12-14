@@ -9,6 +9,7 @@ import { unmappedChapterMap } from "./unmapped";
 
 export { unmappedChapterMap } from "./unmapped";
 
+/** Pack-owned wikiTypes win over the deferred unmapped list. */
 export const WIKI_TYPE_CHAPTER_MAP: Record<string, string> = {
   ...unmappedChapterMap,
   ...buildingWikiTypeChapterMap,

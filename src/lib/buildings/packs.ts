@@ -9,6 +9,7 @@ import type { BuildingCategoryPack } from "./pack";
 
 import { productionBuildingsPack } from "./production";
 import { defenceBuildingsPack } from "./defence";
+import { hardDefenceBuildingsPack } from "./hardDefence";
 import { resourceHarvesterBuildingsPack } from "./resourceHarvesters";
 import { shippableBuildingsPack } from "./shippables";
 import { facilityUpgradesPack } from "./facilityUpgrades";
@@ -17,6 +18,7 @@ import { facilityUpgradesPack } from "./facilityUpgrades";
 export const buildingCategoryPacks: readonly BuildingCategoryPack[] = [
   productionBuildingsPack,
   defenceBuildingsPack,
+  hardDefenceBuildingsPack,
   resourceHarvesterBuildingsPack,
   shippableBuildingsPack,
   facilityUpgradesPack,

@@ -6,7 +6,7 @@ Leaf PRs edit one pack module (e.g. `navalVehicles.ts` or `trains/infantryCars.t
 # Adding buildings and icons
 
 Building categories are **Building category packs** under `src/lib/buildings/`.
-Leaf PRs edit one pack module (e.g. `production.ts`, `defence.ts`, or `shippables.ts`) and append it to `buildingCategoryPacks` in `src/lib/buildings/packs.ts`. Do **not** add buildings into vehicle packs. Icons go on the pack's icons array; `constants.ts` spreads `buildingIcons` from the collector. Stuff-list entries are derived via `materialsFromNames` — no per-category `*Materials` arrays.
+Leaf PRs edit one pack module (e.g. `production.ts`, `defence.ts`, `hardDefence.ts`, or `shippables.ts`) and append it to `buildingCategoryPacks` in `src/lib/buildings/packs.ts`. Do **not** add buildings into vehicle packs. Icons go on the pack's icons array; `constants.ts` spreads `buildingIcons` from the collector. Stuff-list entries are derived via `materialsFromNames` — no per-category `*Materials` arrays.
 
 ## Pack contents
 
