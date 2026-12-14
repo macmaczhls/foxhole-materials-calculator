@@ -17,7 +17,9 @@ test.describe("StuffCombobox wheel listener (GitHub #48)", () => {
 
     await page.goto("/");
 
-    const combobox = page.getByPlaceholder("Search...").first();
+    // First-run empty state uses the Desired search CTA placeholder;
+    // after a selection the Desired table uses "Search...".
+    const combobox = page.getByRole("combobox").first();
     await expect(combobox).toBeVisible();
     await combobox.click();
 
