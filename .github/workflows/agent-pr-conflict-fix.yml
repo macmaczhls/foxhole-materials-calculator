@@ -1,0 +1,381 @@
+name: "Agent PR conflict fix"
+
+# When main moves (or a PR is labeled needs-rebase), rebase dirty agent PRs onto
+# main. Clean rebases are pushed by this workflow; conflicted rebases notify the
+# owning Cursor cloud agent (API follow-up when CURSOR_API_KEY is set, else an
+# @cursor PR comment). Does not merge — pair with auto-merge-after-approval.yml
+# (FRC-90) after re-approval.
+#
+# Stale approvals: a successful rebase pushes new commits, so keep
+# "Dismiss stale pull request approvals when new commits are pushed" enabled
+# (this repo's Production ruleset already sets dismiss_stale_reviews_on_push).
+# FRC-90 then requires a fresh APPROVED review on the new head SHA.
+#
+# Cursor resume: Cloud Agents API POST /v1/agents/{id}/runs is the reliable
+# wake path (optional secret CURSOR_API_KEY). There is no GitHub-native
+# "resume agent" event; @cursor comments are the practical fallback when the
+# secret is unset. Project coordinators can also watch the needs-rebase label.
+#
+# Use pull_request labeled + push + workflow_dispatch (not pull_request_target):
+# public repos block pull_request_target unless an Actions event policy allows it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [labeled]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Optional PR number to rebase (default: scan open agent PRs)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: agent-pr-conflict-fix-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  find-dirty:
+    runs-on: ubuntu-latest
+    # Labeled path: only act when needs-rebase is added.
+    if: >
+      github.event_name != 'pull_request' ||
+      github.event.label.name == 'needs-rebase'
+    outputs:
+      prs: ${{ steps.find.outputs.prs }}
+    steps:
+      - name: Find dirty agent PRs
+        id: find
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const NEEDS_REBASE = "needs-rebase";
+            const SKIP_AUTHORS = new Set([
+              "dependabot[bot]",
+              "dependabot-preview[bot]",
+            ]);
+
+            const isAgentPr = (pr) => {
+              const author = pr.user && pr.user.login;
+              if (!author) return false;
+              if (SKIP_AUTHORS.has(author)) return false;
+              if (author === "cursor[bot]" || author.endsWith("[bot]")) return true;
+              const head = pr.head && pr.head.ref;
+              return typeof head === "string" && head.startsWith("cursor/");
+            };
+
+            const isSameRepo = (pr) =>
+              pr.head.repo &&
+              pr.head.repo.full_name === pr.base.repo.full_name;
+
+            const waitForMergeable = async (prNumber) => {
+              // GitHub computes mergeability asynchronously after base moves.
+              for (let i = 0; i < 8; i++) {
+                const { data: pr } = await github.rest.pulls.get({
+                  owner,
+                  repo,
+                  pull_number: prNumber,
+                });
+                if (pr.mergeable !== null) return pr;
+                await new Promise((r) => setTimeout(r, 3000));
+              }
+              const { data: pr } = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: prNumber,
+              });
+              return pr;
+            };
+
+            const candidates = [];
+
+            if (context.eventName === "pull_request") {
+              candidates.push(context.payload.pull_request.number);
+            } else if (
+              context.eventName === "workflow_dispatch" &&
+              context.payload.inputs &&
+              context.payload.inputs.pr_number
+            ) {
+              const n = parseInt(context.payload.inputs.pr_number, 10);
+              if (!Number.isFinite(n)) {
+                core.setFailed("pr_number must be an integer");
+                return;
+              }
+              candidates.push(n);
+            } else {
+              const pulls = await github.paginate(github.rest.pulls.list, {
+                owner,
+                repo,
+                state: "open",
+                base: "main",
+                per_page: 100,
+              });
+              for (const pr of pulls) {
+                if (isAgentPr(pr) && isSameRepo(pr)) candidates.push(pr.number);
+              }
+            }
+
+            const dirty = [];
+            for (const prNumber of candidates) {
+              const pr = await waitForMergeable(prNumber);
+              if (pr.state !== "open" || pr.merged) {
+                core.info(`PR #${prNumber} not open; skipping`);
+                continue;
+              }
+              if (!isSameRepo(pr)) {
+                core.info(`PR #${prNumber} is a fork; skipping`);
+                continue;
+              }
+              if (!isAgentPr(pr)) {
+                core.info(`PR #${prNumber} is not an agent PR; skipping`);
+                continue;
+              }
+
+              const forceLabeled =
+                context.eventName === "pull_request" &&
+                context.payload.label &&
+                context.payload.label.name === NEEDS_REBASE;
+              const forceDispatch =
+                context.eventName === "workflow_dispatch" &&
+                context.payload.inputs &&
+                context.payload.inputs.pr_number;
+
+              // On push-to-main, only act when GitHub reports a conflict.
+              // Label / explicit dispatch always attempt a rebase.
+              const dirty =
+                pr.mergeable === false || pr.mergeable_state === "dirty";
+              if (!forceLabeled && !forceDispatch && !dirty) {
+                core.info(
+                  `PR #${prNumber} mergeable=${pr.mergeable} state=${pr.mergeable_state}; skipping`
+                );
+                continue;
+              }
+
+              dirty.push({
+                number: pr.number,
+                head_ref: pr.head.ref,
+                head_sha: pr.head.sha,
+                html_url: pr.html_url,
+              });
+            }
+
+            core.info(`Dirty agent PRs: ${JSON.stringify(dirty)}`);
+            core.setOutput("prs", JSON.stringify(dirty));
+
+  rebase:
+    needs: find-dirty
+    if: needs.find-dirty.outputs.prs != '[]' && needs.find-dirty.outputs.prs != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pr: ${{ fromJson(needs.find-dirty.outputs.prs) }}
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.pr.head_ref }}
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Rebase onto main
+        id: rebase
+        env:
+          PR_NUMBER: ${{ matrix.pr.number }}
+          PR_URL: ${{ matrix.pr.html_url }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          if git rebase origin/main; then
+            echo "clean=true" >> "$GITHUB_OUTPUT"
+            git push --force-with-lease origin "HEAD:${{ matrix.pr.head_ref }}"
+            echo "Rebased and pushed PR #${PR_NUMBER}"
+          else
+            git rebase --abort || true
+            echo "clean=false" >> "$GITHUB_OUTPUT"
+            echo "Rebase conflicted for PR #${PR_NUMBER}"
+          fi
+
+      - name: Comment after clean rebase
+        if: steps.rebase.outputs.clean == 'true'
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const prNumber = ${{ matrix.pr.number }};
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: prNumber,
+              body: [
+                "♻️ Automatically rebased onto `main` (clean rebase).",
+                "",
+                "CI will re-run on the new head. Approvals were dismissed if",
+                "**Dismiss stale pull request approvals when new commits are pushed**",
+                "is enabled (required companion to auto-merge-after-approval).",
+                "Re-approve when checks are green.",
+              ].join("\n"),
+            });
+            try {
+              await github.rest.issues.removeLabel({
+                owner,
+                repo,
+                issue_number: prNumber,
+                name: "needs-rebase",
+              });
+            } catch (err) {
+              // Label may not exist on this PR.
+              core.info("Could not remove needs-rebase: " + err.message);
+            }
+
+      - name: Notify owning agent on conflict
+        if: steps.rebase.outputs.clean == 'false'
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          PR_NUMBER: ${{ matrix.pr.number }}
+          PR_URL: ${{ matrix.pr.html_url }}
+          HEAD_REF: ${{ matrix.pr.head_ref }}
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const prNumber = Number(process.env.PR_NUMBER);
+            const prUrl = process.env.PR_URL;
+            const headRef = process.env.HEAD_REF;
+            const promptText = [
+              `PR #${prNumber} (${prUrl}) is conflicted with main after an automatic rebase attempt failed.`,
+              `Branch: ${headRef}.`,
+              "Please rebase onto latest main, resolve conflicts, push the PR branch, then re-watch CI until lint/test/e2e are green.",
+              "Do not merge; wait for human re-approval (stale approvals are dismissed on push).",
+            ].join(" ");
+
+            // Ensure needs-rebase is present for Project coordinator hooks.
+            try {
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number: prNumber,
+                labels: ["needs-rebase"],
+              });
+            } catch (err) {
+              core.warning("Could not add needs-rebase label: " + err.message);
+            }
+
+            let apiNotified = false;
+            const apiKey = process.env.CURSOR_API_KEY;
+            if (apiKey) {
+              try {
+                const listUrl =
+                  "https://api.cursor.com/v1/agents?prUrl=" +
+                  encodeURIComponent(prUrl) +
+                  "&limit=5&includeArchived=false";
+                const listResp = await fetch(listUrl, {
+                  headers: {
+                    Authorization: "Bearer " + apiKey,
+                    Accept: "application/json",
+                  },
+                });
+                if (!listResp.ok) {
+                  throw new Error(
+                    "list agents HTTP " + listResp.status + ": " + (await listResp.text())
+                  );
+                }
+                const listBody = await listResp.json();
+                const items = listBody.items || [];
+                if (items.length === 0) {
+                  core.info("No Cursor agent found for prUrl; falling back to @cursor comment");
+                } else {
+                  const agent = items[0];
+                  const runResp = await fetch(
+                    "https://api.cursor.com/v1/agents/" + agent.id + "/runs",
+                    {
+                      method: "POST",
+                      headers: {
+                        Authorization: "Bearer " + apiKey,
+                        Accept: "application/json",
+                        "Content-Type": "application/json",
+                      },
+                      body: JSON.stringify({
+                        prompt: { text: promptText },
+                        delivery: "steer",
+                      }),
+                    }
+                  );
+                  if (!runResp.ok && runResp.status !== 202) {
+                    // Steer may 403 if unavailable — retry as ordinary follow-up.
+                    const followResp = await fetch(
+                      "https://api.cursor.com/v1/agents/" + agent.id + "/runs",
+                      {
+                        method: "POST",
+                        headers: {
+                          Authorization: "Bearer " + apiKey,
+                          Accept: "application/json",
+                          "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                          prompt: { text: promptText },
+                        }),
+                      }
+                    );
+                    if (!followResp.ok && followResp.status !== 202) {
+                      throw new Error(
+                        "follow-up HTTP " +
+                          followResp.status +
+                          ": " +
+                          (await followResp.text())
+                      );
+                    }
+                  }
+                  apiNotified = true;
+                  core.info("Notified Cursor agent " + agent.id + " via Cloud Agents API");
+                }
+              } catch (err) {
+                core.warning("Cursor API notify failed: " + err.message);
+              }
+            } else {
+              core.info("CURSOR_API_KEY not set; using @cursor comment fallback");
+            }
+
+            const body = [
+              "⚠️ Automatic rebase onto `main` **failed** (conflicts).",
+              "",
+              apiNotified
+                ? "Notified the owning Cursor cloud agent via Cloud Agents API (`POST /v1/agents/{id}/runs`)."
+                : [
+                    "@cursor Please rebase this PR onto latest `main`, resolve conflicts,",
+                    "push, and re-watch CI (lint / test / e2e). Do not merge — wait for",
+                    "re-approval after dismiss-stale-reviews.",
+                  ].join(" "),
+              "",
+              "Label `needs-rebase` applied for Project coordinator hooks.",
+              "",
+              "<details><summary>Resume limitations</summary>",
+              "",
+              "- Reliable wake: repo secret `CURSOR_API_KEY` → Cloud Agents API",
+              "  `GET /v1/agents?prUrl=` then `POST /v1/agents/{id}/runs` (steer or follow-up).",
+              "- Fallback: `@cursor` PR comment (GitHub integration follow-up / launch).",
+              "- No GitHub-native mergeability webhook that resumes a Cursor agent by id.",
+              "",
+              "</details>",
+            ].join("\n");
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: prNumber,
+              body,
+            });
