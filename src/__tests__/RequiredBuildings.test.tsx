@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { RequiredBuildings } from "../app/components/RequiredBuildings";
 import desiredReducer, {
@@ -57,13 +57,15 @@ describe("RequiredBuildings", () => {
     const mpfRecipe = recipes.find(
       (r) => r.productionSite === ProductionSites.MassProductionFactory
     )!;
-    store.dispatch(
-      selectTreeRecipe({
-        rowId,
-        recipe: mpfRecipe,
-        treePath: [Vehicles.R1Hauler],
-      })
-    );
+    act(() => {
+      store.dispatch(
+        selectTreeRecipe({
+          rowId,
+          recipe: mpfRecipe,
+          treePath: [Vehicles.R1Hauler],
+        })
+      );
+    });
 
     rerender(
       <Provider store={store}>
