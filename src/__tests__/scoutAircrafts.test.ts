@@ -10,7 +10,10 @@ import { ProductionSites } from "../lib/productionSites";
 describe("Scout Aircraft", () => {
   describe("Recipe availability", () => {
     test("all scout aircraft have recipes defined", () => {
-      const aircraftVehicles = [Vehicles.A59VentiPerdix];
+      const aircraftVehicles = [
+        Vehicles.A59VentiPerdix,
+        Vehicles.LuminaryMkVIEmissary,
+      ];
 
       aircraftVehicles.forEach((vehicle) => {
         expect(RecipiesByStuff.has(vehicle)).toBe(true);
@@ -21,7 +24,10 @@ describe("Scout Aircraft", () => {
     });
 
     test("all scout aircraft recipes have valid requirements", () => {
-      const aircraftVehicles = [Vehicles.A59VentiPerdix];
+      const aircraftVehicles = [
+        Vehicles.A59VentiPerdix,
+        Vehicles.LuminaryMkVIEmissary,
+      ];
 
       aircraftVehicles.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;
@@ -35,7 +41,10 @@ describe("Scout Aircraft", () => {
 
     test("scout aircraft are in the recipe map", () => {
       expect(scoutAircraftRecipes.has(Vehicles.A59VentiPerdix)).toBe(true);
-      expect(scoutAircraftRecipes.size).toBe(1);
+      expect(scoutAircraftRecipes.has(Vehicles.LuminaryMkVIEmissary)).toBe(
+        true
+      );
+      expect(scoutAircraftRecipes.size).toBe(2);
     });
   });
 
@@ -86,9 +95,59 @@ describe("Scout Aircraft", () => {
     });
   });
 
+  describe("Luminary Mk. VI Emissary (Warden Scout Aircraft)", () => {
+    let emissaryRecipes: IRecipe[];
+    let emissaryRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      emissaryRecipes = RecipiesByStuff.get(Vehicles.LuminaryMkVIEmissary)!;
+      emissaryRecipeTree = {
+        stuff: Vehicles.LuminaryMkVIEmissary,
+        selectedRecipe: emissaryRecipes[0],
+        recipes: emissaryRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct aircraft hangar recipe requirements", () => {
+      const recipe = emissaryRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 100 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.LuminaryMkVIEmissary, count: 1 },
+      ]);
+      expect(recipe.productionSite).toBe(ProductionSites.AircraftHangar);
+      expect(recipe.powerMw).toBeUndefined();
+    });
+
+    test("has only one recipe (no mass production)", () => {
+      expect(emissaryRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(emissaryRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 100 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(emissaryRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.RefinedMaterials, count: 300 },
+      ]);
+    });
+  });
+
   describe("Recipe calculation integration", () => {
     test("all scout aircraft can be calculated without errors", () => {
-      const aircraftVehicles = [Vehicles.A59VentiPerdix];
+      const aircraftVehicles = [
+        Vehicles.A59VentiPerdix,
+        Vehicles.LuminaryMkVIEmissary,
+      ];
 
       aircraftVehicles.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;

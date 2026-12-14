@@ -6,11 +6,13 @@ import { ProductionSites } from "../../productionSites";
 
 export enum ScoutAircrafts {
   A59VentiPerdix = 'A59 Venti "Perdix"',
+  LuminaryMkVIEmissary = "Luminary Mk. VI Emissary",
 }
 
 /** Icon map entries for aircrafts/scoutAircrafts vehicles. */
 export const scoutAircraftsIcons: ReadonlyArray<readonly [string, string]> = [
   [ScoutAircrafts.A59VentiPerdix, "AircraftScout2CIcon"],
+  [ScoutAircrafts.LuminaryMkVIEmissary, "AircraftScout2WIcon"],
 ];
 
 // ===== SCOUT AIRCRAFT =====
@@ -25,8 +27,19 @@ const a59VentiPerdixRecipes: IRecipe[] = [
   ),
 ];
 
+// Luminary Mk. VI Emissary (Warden Scout Aircraft) recipes
+const luminaryMkVIEmissaryRecipes: IRecipe[] = [
+  // Aircraft Hangar production: 100 x Refined Materials → 1 x Luminary Mk. VI Emissary
+  createRecipe(
+    [{ stuff: Materials.RefinedMaterials, count: 100 }],
+    [{ stuff: ScoutAircrafts.LuminaryMkVIEmissary, count: 1 }],
+    { productionSite: ProductionSites.AircraftHangar }
+  ),
+];
+
 export const scoutAircraftRecipes = new Map<string, IRecipe[]>([
   [ScoutAircrafts.A59VentiPerdix, a59VentiPerdixRecipes],
+  [ScoutAircrafts.LuminaryMkVIEmissary, luminaryMkVIEmissaryRecipes],
 ]);
 
 /** Wiki types owned by this category pack. */
