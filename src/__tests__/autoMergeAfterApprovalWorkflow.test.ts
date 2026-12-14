@@ -62,7 +62,8 @@ describe("Auto-merge after approval workflow", () => {
       /not enabling native auto-merge \(would require reviews\)/
     );
     expect(workflow).toMatch(/AUTO_MERGE_TOKEN/);
-    expect(workflow).toMatch(/github-actions\[bot\] cannot bypass rulesets/);
+    expect(workflow).toMatch(/Label-path merge blocked by ruleset/);
+    expect(workflow).toContain("core.warning(");
   });
 
   test("checks only required CI contexts lint test e2e", () => {
