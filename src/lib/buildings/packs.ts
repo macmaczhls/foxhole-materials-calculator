@@ -11,6 +11,7 @@ import { productionBuildingsPack } from "./production";
 import { defenceBuildingsPack } from "./defence";
 import { resourceHarvesterBuildingsPack } from "./resourceHarvesters";
 import { shippableBuildingsPack } from "./shippables";
+import { facilityUpgradesPack } from "./facilityUpgrades";
 
 /** Ordered list of deep building category packs (the registration seam). */
 export const buildingCategoryPacks: readonly BuildingCategoryPack[] = [
@@ -18,4 +19,5 @@ export const buildingCategoryPacks: readonly BuildingCategoryPack[] = [
   defenceBuildingsPack,
   resourceHarvesterBuildingsPack,
   shippableBuildingsPack,
+  facilityUpgradesPack,
 ];

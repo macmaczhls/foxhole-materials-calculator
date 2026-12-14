@@ -15,11 +15,13 @@ import {
   ProductionBuildings,
   ResourceHarvesterBuildings,
   ShippableBuildings,
+  FacilityUpgrades,
 } from "../lib/buildings";
 import * as productionModule from "../lib/buildings/production";
 import * as defenceModule from "../lib/buildings/defence";
 import * as resourceHarvestersModule from "../lib/buildings/resourceHarvesters";
 import * as shippablesModule from "../lib/buildings/shippables";
+import * as facilityUpgradesModule from "../lib/buildings/facilityUpgrades";
 
 describe("split building registries", () => {
   test("Buildings re-export includes category enum members", () => {
@@ -59,6 +61,12 @@ describe("split building registries", () => {
     expect(Buildings.HuberStarbreaker945mm).toBe(
       ShippableBuildings.HuberStarbreaker945mm
     );
+    expect(Buildings.MaterialsFactoryForge).toBe(
+      FacilityUpgrades.MaterialsFactoryForge
+    );
+    expect(Buildings.LargeAssemblyStationAircraftAssembly).toBe(
+      FacilityUpgrades.LargeAssemblyStationAircraftAssembly
+    );
   });
 
   test("production pack covers player facilities and world rebuilds", () => {
@@ -90,6 +98,12 @@ describe("split building registries", () => {
     expect(shippablesModule.shippableBuildingRecipes.size).toBe(18);
   });
 
+  test("facility upgrades pack covers optional upgrade modules", () => {
+    expect(Object.values(FacilityUpgrades)).toHaveLength(40);
+    expect(facilityUpgradesModule.facilityUpgradeIcons).toHaveLength(40);
+    expect(facilityUpgradesModule.facilityUpgradeRecipes.size).toBe(40);
+  });
+
   test("availableBuildingMaterials is derived from pack names", () => {
     const derived = buildingCategoryPacks.flatMap((pack) =>
       materialsFromNames(pack.names)
@@ -114,6 +128,11 @@ describe("split building registries", () => {
     ).toBe(false);
     expect(
       Object.keys(shippablesModule).some((key) => key.endsWith("Materials"))
+    ).toBe(false);
+    expect(
+      Object.keys(facilityUpgradesModule).some((key) =>
+        key.endsWith("Materials")
+      )
     ).toBe(false);
   });
 
@@ -141,6 +160,9 @@ describe("split building registries", () => {
     );
     expect(buildingWikiTypeChapterMap["Player Manned Defense"]).toBe(
       "shippables.ts"
+    );
+    expect(buildingWikiTypeChapterMap["Facility Upgrade"]).toBe(
+      "facilityUpgrades.ts"
     );
   });
 });
