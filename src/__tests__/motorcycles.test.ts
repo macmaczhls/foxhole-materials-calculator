@@ -12,6 +12,7 @@ const allMotorcycles = [
   Vehicles.O0MSStinger,
   Vehicles.KivelaPowerWheel801,
   Vehicles.FadenAndCoAugurRelayBike,
+  Vehicles.Kb12Oracle,
 ];
 
 describe("Motorcycles", () => {
@@ -43,7 +44,8 @@ describe("Motorcycles", () => {
       expect(motorcycleRecipes.has(Vehicles.FadenAndCoAugurRelayBike)).toBe(
         true
       );
-      expect(motorcycleRecipes.size).toBe(4);
+      expect(motorcycleRecipes.has(Vehicles.Kb12Oracle)).toBe(true);
+      expect(motorcycleRecipes.size).toBe(5);
     });
   });
 
@@ -309,6 +311,58 @@ describe("Motorcycles", () => {
 
     test("calculates components correctly for multiple units", () => {
       const result = calculateComponents(augurRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.ProcessedConstructionMaterials, count: 90 },
+        { stuff: Materials.AssemblyMaterialsI, count: 9 },
+      ]);
+    });
+  });
+
+  describe('Kb-12 "Oracle" (Colonial Half-Track Motorcycle)', () => {
+    let oracleRecipes: IRecipe[];
+    let oracleRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      oracleRecipes = RecipiesByStuff.get(Vehicles.Kb12Oracle)!;
+      oracleRecipeTree = {
+        stuff: Vehicles.Kb12Oracle,
+        selectedRecipe: oracleRecipes[0],
+        recipes: oracleRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct Small Assembly Station Field Station recipe", () => {
+      const assemblyRecipe = oracleRecipes[0];
+      expect(assemblyRecipe.required).toEqual([
+        { stuff: Materials.ProcessedConstructionMaterials, count: 30 },
+        { stuff: Materials.AssemblyMaterialsI, count: 3 },
+      ]);
+      expect(assemblyRecipe.produced).toEqual([
+        { stuff: Vehicles.Kb12Oracle, count: 1 },
+      ]);
+      expect(assemblyRecipe.productionSite).toBe(
+        ProductionSites.SmallAssemblyStation
+      );
+      expect(assemblyRecipe.powerMw).toBe(2);
+    });
+
+    test("has only one recipe (Field Station assembly)", () => {
+      expect(oracleRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(oracleRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.ProcessedConstructionMaterials, count: 30 },
+        { stuff: Materials.AssemblyMaterialsI, count: 3 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(oracleRecipeTree, 3);
 
       expect(result.initial).toEqual([
         { stuff: Materials.ProcessedConstructionMaterials, count: 90 },
