@@ -51,11 +51,13 @@ export const availableMaterials: Stuff[] = [
   { name: Materials.NavalHullSegments },
   { name: Materials.NavalShellPlating },
   { name: Materials.NavalTurbineComponents },
+  { name: Liquids.Diesel },
   { name: Liquids.Petrol },
   { name: Liquids.HeavyOil },
   { name: Liquids.Water },
   { name: Liquids.EnrichedOil },
   { name: Liquids.Oil },
+
   ...availableVehicleMaterials,
   ...availableBuildingMaterials,
 ];

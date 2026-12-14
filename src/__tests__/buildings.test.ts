@@ -18,10 +18,7 @@ const PLAYER_PRODUCTION_BUILDINGS = Object.values(ProductionBuildings);
 const DEFENCE_BUILDINGS = Object.values(DefenceBuildings);
 const RESOURCE_HARVESTER_BUILDINGS = Object.values(ResourceHarvesterBuildings);
 
-const PRODUCTION_COSTS: Record<
-  string,
-  { material: string; count: number }
-> = {
+const PRODUCTION_COSTS: Record<string, { material: string; count: number }> = {
   [Buildings.MaterialsFactory]: {
     material: Materials.BasicMaterials,
     count: 200,
@@ -92,7 +89,10 @@ const PRODUCTION_COSTS: Record<
     material: Materials.BasicMaterials,
     count: 400,
   },
-  [Buildings.AircraftHangar]: { material: Materials.BasicMaterials, count: 400 },
+  [Buildings.AircraftHangar]: {
+    material: Materials.BasicMaterials,
+    count: 400,
+  },
 };
 
 const DEFENCE_COSTS: Record<string, { material: string; count: number }> = {
@@ -107,7 +107,10 @@ const DEFENCE_COSTS: Record<string, { material: string; count: number }> = {
   [Buildings.SandbagWall]: { material: Materials.Sandbag, count: 3 },
   [Buildings.BarbedWireFence]: { material: Materials.BarbedWire, count: 3 },
   [Buildings.TankTrap]: { material: Materials.MetalBeam, count: 3 },
-  [Buildings.DragonsTeeth]: { material: Materials.ConcreteMaterials, count: 10 },
+  [Buildings.DragonsTeeth]: {
+    material: Materials.ConcreteMaterials,
+    count: 10,
+  },
   [Buildings.RiflePillbox]: { material: Materials.BasicMaterials, count: 60 },
   [Buildings.MachineGunPillbox]: {
     material: Materials.BasicMaterials,
@@ -160,10 +163,26 @@ describe("Buildings", () => {
         expect(RecipiesByStuff.has(building)).toBe(true);
         const recipes = RecipiesByStuff.get(building);
         expect(recipes).toBeDefined();
-        expect(recipes!.length).toBe(1);
+        const expectedCount =
+          building === ProductionBuildings.DieselPowerPlant
+            ? 4
+            : building === ProductionBuildings.PowerStation
+              ? 5
+              : 1;
+        expect(recipes!.length).toBe(expectedCount);
         expect(productionBuildingRecipes.has(building)).toBe(true);
         expect(buildingRecipes.has(building)).toBe(true);
       });
+    });
+
+    test("Diesel Power Plant and Power Station expose fuel generation recipes", () => {
+      const diesel = RecipiesByStuff.get(ProductionBuildings.DieselPowerPlant)!;
+      expect(diesel.slice(1).map((r) => r.outputPowerMw)).toEqual([5, 12, 5]);
+
+      const station = RecipiesByStuff.get(ProductionBuildings.PowerStation)!;
+      expect(station.slice(1).map((r) => r.outputPowerMw)).toEqual([
+        10, 10, 16, 16,
+      ]);
     });
 
     test("world production sites use rebuild cost of 400 Basic Materials", () => {

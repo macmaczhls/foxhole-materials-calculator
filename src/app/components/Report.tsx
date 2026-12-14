@@ -2,6 +2,7 @@ import { useAppSelector } from "@/lib/hooks";
 import {
   selectAdjustedReport,
   selectPlannedPeakPowerMw,
+  selectPlannedPowerSupplyMw,
 } from "@/lib/selectors";
 import { StuffIcon } from "./StuffIcon";
 
@@ -9,6 +10,9 @@ export function Report() {
   const { initial, raw, excess, excessResult } =
     useAppSelector(selectAdjustedReport);
   const plannedPeakMw = useAppSelector(selectPlannedPeakPowerMw);
+  const plannedSupplyMw = useAppSelector(selectPlannedPowerSupplyMw);
+  const showElectricity = plannedPeakMw > 0 || plannedSupplyMw > 0;
+  const powerBalanceMw = plannedSupplyMw - plannedPeakMw;
 
   // Check if there are any results to show
   const hasResults = initial.length > 0 || raw.length > 0 || excess.length > 0;
@@ -67,17 +71,33 @@ export function Report() {
               </div>
             </div>
           )}
-          {plannedPeakMw > 0 ? (
+          {showElectricity ? (
             <div className="mb-3">
               <div className="section-title">Electricity</div>
-              <p className="mt-2 text-sm text-muted-200">
-                Planned peak: {plannedPeakMw} MW
-              </p>
+              {plannedPeakMw > 0 ? (
+                <p className="mt-2 text-sm text-muted-200">
+                  Planned peak (demand): {plannedPeakMw} MW
+                </p>
+              ) : null}
+              {plannedSupplyMw > 0 ? (
+                <p
+                  className={`text-sm text-muted-200 ${plannedPeakMw > 0 ? "mt-1" : "mt-2"}`}
+                >
+                  Generator supply: {plannedSupplyMw} MW
+                </p>
+              ) : null}
+              {plannedPeakMw > 0 && plannedSupplyMw > 0 ? (
+                <p className="mt-1 text-sm text-muted-200">
+                  Balance: {powerBalanceMw} MW
+                  {powerBalanceMw >= 0 ? " surplus" : " shortfall"}
+                </p>
+              ) : null}
               <p className="mt-1 text-xs text-muted-400">
-                Sum of per-site peaks if each production site type runs on its
-                own powered line. Multiple queues on one building only draw the
-                highest queue. Facility power networks cap at 30 MW — this
-                report does not simulate networks.
+                Demand is the sum of per-site peaks if each production site type
+                runs on its own powered line. Multiple queues on one building
+                only draw the highest queue. Supply is desired generators ×
+                selected (or default) output MW. Facility power networks cap at
+                30 MW — this report does not simulate networks.
               </p>
             </div>
           ) : null}
