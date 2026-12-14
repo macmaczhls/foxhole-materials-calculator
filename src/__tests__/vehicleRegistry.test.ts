@@ -31,6 +31,9 @@ describe("split vehicle registries", () => {
     expect(Vehicles.TypeFAbyssTrawler).toBe(NavalVehicles.TypeFAbyssTrawler);
     expect(Vehicles.AFePalaemon).toBe(NavalVehicles.AFePalaemon);
     expect(Vehicles.Hodari).toBe(NavalVehicles.Hodari);
+    expect(Vehicles.RinnspeirReefwardPatrolBoat).toBe(
+      NavalVehicles.RinnspeirReefwardPatrolBoat
+    );
     expect(Vehicles.HA1Sagaris).toBe(LightTanks.HA1Sagaris);
     expect(Vehicles.SharkeyDevittBirdeaterMkI).toBe(
       LightTanks.SharkeyDevittBirdeaterMkI

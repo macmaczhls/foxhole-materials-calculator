@@ -39,6 +39,7 @@ describe("Naval Vehicles", () => {
         Vehicles.TypeFAbyssTrawler,
         Vehicles.AFePalaemon,
         Vehicles.Hodari,
+        Vehicles.RinnspeirReefwardPatrolBoat,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -80,6 +81,7 @@ describe("Naval Vehicles", () => {
         Vehicles.TypeFAbyssTrawler,
         Vehicles.AFePalaemon,
         Vehicles.Hodari,
+        Vehicles.RinnspeirReefwardPatrolBoat,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -126,6 +128,9 @@ describe("Naval Vehicles", () => {
       expect(navalVehicleRecipes.has(Vehicles.TypeFAbyssTrawler)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.AFePalaemon)).toBe(true);
       expect(navalVehicleRecipes.has(Vehicles.Hodari)).toBe(true);
+      expect(
+        navalVehicleRecipes.has(Vehicles.RinnspeirReefwardPatrolBoat)
+      ).toBe(true);
     });
   });
 
@@ -258,6 +263,7 @@ describe("Naval Vehicles", () => {
         Vehicles.TypeFAbyssTrawler,
         Vehicles.AFePalaemon,
         Vehicles.Hodari,
+        Vehicles.RinnspeirReefwardPatrolBoat,
       ];
 
       navalVehicles.forEach((vehicle) => {
@@ -1241,6 +1247,79 @@ describe("Naval Vehicles", () => {
 
       expect(result.initial).toEqual([
         { stuff: Materials.RefinedMaterials, count: 899 },
+      ]);
+    });
+  });
+
+  describe("Rinnspeir Reefward Patrol Boat (Warden Light Boat)", () => {
+    let reefwardRecipes: IRecipe[];
+    let reefwardRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      reefwardRecipes = RecipiesByStuff.get(
+        Vehicles.RinnspeirReefwardPatrolBoat
+      )!;
+      reefwardRecipeTree = {
+        stuff: Vehicles.RinnspeirReefwardPatrolBoat,
+        selectedRecipe: reefwardRecipes[0],
+        recipes: reefwardRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct shipyard recipe requirements", () => {
+      const recipe = reefwardRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.BasicMaterials, count: 300 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.RinnspeirReefwardPatrolBoat, count: 1 },
+      ]);
+    });
+
+    test("has mass production recipes", () => {
+      expect(reefwardRecipes.length).toBe(4);
+      const batch9 = reefwardRecipes.find((r) => r.produced[0].count === 9);
+      expect(batch9).toBeDefined();
+      expect(batch9!.required).toEqual([
+        { stuff: Materials.BasicMaterials, count: 2160 },
+      ]);
+    });
+
+    test("has all mass production batch recipes", () => {
+      // Check 12-vehicle batch
+      expect(
+        reefwardRecipes.some(
+          (r) =>
+            r.produced[0].count === 12 &&
+            r.required[0].count === 2700 &&
+            r.required[0].stuff === Materials.BasicMaterials
+        )
+      ).toBe(true);
+      // Check 15-vehicle batch
+      expect(
+        reefwardRecipes.some(
+          (r) =>
+            r.produced[0].count === 15 &&
+            r.required[0].count === 3150 &&
+            r.required[0].stuff === Materials.BasicMaterials
+        )
+      ).toBe(true);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(reefwardRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.BasicMaterials, count: 300 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(reefwardRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.BasicMaterials, count: 900 },
       ]);
     });
   });
