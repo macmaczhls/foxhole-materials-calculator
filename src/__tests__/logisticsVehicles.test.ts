@@ -694,7 +694,7 @@ describe("Logistics Vehicles - Fuel Tankers", () => {
         true
       );
       expect(logisticsVehicleRecipes.has(Vehicles.RR3StolonTanker)).toBe(true);
-      expect(logisticsVehicleRecipes.size).toBe(21); // 8 trucks + 2 fuel tankers + 2 heavy-duty trucks + 1 crane + 1 flatbed truck + 2 fire engines + 1 ambulance + 2 transport buses + 1 harvester + 1 rocket artillery truck
+      expect(logisticsVehicleRecipes.size).toBe(22); // 8 trucks + 2 fuel tankers + 2 heavy-duty trucks + 1 crane + 2 flatbed trucks + 2 fire engines + 1 ambulance + 2 transport buses + 1 harvester + 1 rocket artillery truck
     });
   });
 
@@ -1024,26 +1024,35 @@ describe("Logistics Vehicles - Cranes", () => {
 
 describe("Logistics Vehicles - Flatbed Trucks", () => {
   describe("Recipe availability", () => {
-    test("flatbed truck has recipes defined", () => {
-      expect(RecipiesByStuff.has(Vehicles.BMSPackmuleFlatbed)).toBe(true);
-      const recipes = RecipiesByStuff.get(Vehicles.BMSPackmuleFlatbed);
-      expect(recipes).toBeDefined();
-      expect(recipes!.length).toBeGreaterThan(0);
-    });
+    test("flatbed trucks have recipes defined", () => {
+      const flatbeds = [Vehicles.BMSPackmuleFlatbed, Vehicles.BMSStoneCamel];
 
-    test("flatbed truck recipes have valid requirements", () => {
-      const recipes = RecipiesByStuff.get(Vehicles.BMSPackmuleFlatbed)!;
-      recipes.forEach((recipe) => {
-        expect(recipe.required.length).toBeGreaterThan(0);
-        expect(recipe.required[0].count).toBeGreaterThan(0);
-        expect(recipe.required[0].stuff).toBeDefined();
+      flatbeds.forEach((vehicle) => {
+        expect(RecipiesByStuff.has(vehicle)).toBe(true);
+        const recipes = RecipiesByStuff.get(vehicle);
+        expect(recipes).toBeDefined();
+        expect(recipes!.length).toBeGreaterThan(0);
       });
     });
 
-    test("flatbed truck is in the logistics vehicle recipes", () => {
+    test("flatbed truck recipes have valid requirements", () => {
+      const flatbeds = [Vehicles.BMSPackmuleFlatbed, Vehicles.BMSStoneCamel];
+
+      flatbeds.forEach((vehicle) => {
+        const recipes = RecipiesByStuff.get(vehicle)!;
+        recipes.forEach((recipe) => {
+          expect(recipe.required.length).toBeGreaterThan(0);
+          expect(recipe.required[0].count).toBeGreaterThan(0);
+          expect(recipe.required[0].stuff).toBeDefined();
+        });
+      });
+    });
+
+    test("flatbed trucks are in the logistics vehicle recipes", () => {
       expect(logisticsVehicleRecipes.has(Vehicles.BMSPackmuleFlatbed)).toBe(
         true
       );
+      expect(logisticsVehicleRecipes.has(Vehicles.BMSStoneCamel)).toBe(true);
     });
   });
 
@@ -1117,21 +1126,95 @@ describe("Logistics Vehicles - Flatbed Trucks", () => {
     });
   });
 
-  describe("Recipe calculation integration", () => {
-    test("flatbed truck can be calculated without errors", () => {
-      const recipes = RecipiesByStuff.get(Vehicles.BMSPackmuleFlatbed)!;
-      const recipeTree: RecipeTree = {
-        stuff: Vehicles.BMSPackmuleFlatbed,
-        selectedRecipe: recipes[0],
-        recipes: recipes,
+  describe("BMS - Stone Camel (Flatbed Concrete Truck)", () => {
+    let stoneCamelRecipes: IRecipe[];
+    let stoneCamelRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      stoneCamelRecipes = RecipiesByStuff.get(Vehicles.BMSStoneCamel)!;
+      stoneCamelRecipeTree = {
+        stuff: Vehicles.BMSStoneCamel,
+        selectedRecipe: stoneCamelRecipes[0],
+        recipes: stoneCamelRecipes,
         required: [],
       };
+    });
 
-      // Should not throw an error
-      expect(() => {
-        const result = calculateComponents(recipeTree, 1);
-        expect(result.initial.length).toBeGreaterThan(0);
-      }).not.toThrow();
+    test("has correct Field Station recipe requirements", () => {
+      const fieldStationRecipe = stoneCamelRecipes[0];
+      expect(fieldStationRecipe.required).toEqual([
+        { stuff: Vehicles.BMSPackmuleFlatbed, count: 1 },
+        { stuff: Materials.ConstructionMaterials, count: 10 },
+      ]);
+      expect(fieldStationRecipe.produced).toEqual([
+        { stuff: Vehicles.BMSStoneCamel, count: 1 },
+      ]);
+      expect(fieldStationRecipe.productionSite).toBe(
+        ProductionSites.SmallAssemblyStation
+      );
+      expect(fieldStationRecipe.powerMw).toBe(2);
+    });
+
+    test("has single recipe (Small Assembly Station Field Station)", () => {
+      expect(stoneCamelRecipes.length).toBe(1);
+    });
+
+    test("requires a BMS - Packmule Flatbed as chassis", () => {
+      const recipe = stoneCamelRecipes[0];
+      const chassisRequirement = recipe.required.find(
+        (r) => r.stuff === Vehicles.BMSPackmuleFlatbed
+      );
+      expect(chassisRequirement).toBeDefined();
+      expect(chassisRequirement!.count).toBe(1);
+    });
+
+    test("requires Construction Materials", () => {
+      const recipe = stoneCamelRecipes[0];
+      const cmRequirement = recipe.required.find(
+        (r) => r.stuff === Materials.ConstructionMaterials
+      );
+      expect(cmRequirement).toBeDefined();
+      expect(cmRequirement!.count).toBe(10);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(stoneCamelRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Vehicles.BMSPackmuleFlatbed, count: 1 },
+        { stuff: Materials.ConstructionMaterials, count: 10 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(stoneCamelRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Vehicles.BMSPackmuleFlatbed, count: 3 },
+        { stuff: Materials.ConstructionMaterials, count: 30 },
+      ]);
+    });
+  });
+
+  describe("Recipe calculation integration", () => {
+    test("flatbed trucks can be calculated without errors", () => {
+      const flatbeds = [Vehicles.BMSPackmuleFlatbed, Vehicles.BMSStoneCamel];
+
+      flatbeds.forEach((vehicle) => {
+        const recipes = RecipiesByStuff.get(vehicle)!;
+        const recipeTree: RecipeTree = {
+          stuff: vehicle,
+          selectedRecipe: recipes[0],
+          recipes: recipes,
+          required: [],
+        };
+
+        // Should not throw an error
+        expect(() => {
+          const result = calculateComponents(recipeTree, 1);
+          expect(result.initial.length).toBeGreaterThan(0);
+        }).not.toThrow();
+      });
     });
   });
 });

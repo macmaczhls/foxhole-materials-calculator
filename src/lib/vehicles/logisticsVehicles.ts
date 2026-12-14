@@ -19,6 +19,7 @@ export enum LogisticsVehicles {
   AUA150TaurineRigger = "AU-A150 Taurine Rigger",
   BMSClass2MobileAutoCrane = "BMS - Class 2 Mobile Auto-Crane",
   BMSPackmuleFlatbed = "BMS - Packmule Flatbed",
+  BMSStoneCamel = "BMS - Stone Camel",
   DunneDousingEngine3r = "Dunne Dousing Engine 3r",
   R12bSalvaFlameTruck = 'R-12b - "Salva" Flame Truck',
   R12SalusAmbulance = 'R-12 - "Salus" Ambulance',
@@ -45,6 +46,7 @@ export const logisticsVehiclesIcons: ReadonlyArray<readonly [string, string]> =
     [LogisticsVehicles.AUA150TaurineRigger, "HeavyTruckCVehicleIcon"],
     [LogisticsVehicles.BMSClass2MobileAutoCrane, "CraneVehicleIcon"],
     [LogisticsVehicles.BMSPackmuleFlatbed, "FlatbedTruckVehicleIcon"],
+    [LogisticsVehicles.BMSStoneCamel, "FlatbedTruckConcreteItemIcon"],
     [LogisticsVehicles.DunneDousingEngine3r, "AmbulanceFlameW"],
     [LogisticsVehicles.R12bSalvaFlameTruck, "AmbulanceFlameC"],
     [LogisticsVehicles.R12SalusAmbulance, "Ambulance"],
@@ -360,6 +362,19 @@ const bmsPackmuleFlatbedRecipes: IRecipe[] = [
   ),
 ];
 
+// BMS - Stone Camel (Flatbed Concrete Truck) recipes
+const bmsStoneCamelRecipes: IRecipe[] = [
+  // Small Assembly Station [Field Station]: 1 x BMS - Packmule Flatbed + 10 x Construction Materials → 1 x BMS - Stone Camel
+  createRecipe(
+    [
+      { stuff: LogisticsVehicles.BMSPackmuleFlatbed, count: 1 },
+      { stuff: Materials.ConstructionMaterials, count: 10 },
+    ],
+    [{ stuff: LogisticsVehicles.BMSStoneCamel, count: 1 }],
+    { productionSite: ProductionSites.SmallAssemblyStation, powerMw: 2 }
+  ),
+];
+
 // ===== FIRE ENGINES =====
 
 // Dunne Dousing Engine 3r (Warden Fire Engine) recipes
@@ -525,6 +540,7 @@ export const logisticsVehicleRecipes = new Map<string, IRecipe[]>([
   [LogisticsVehicles.BMSClass2MobileAutoCrane, bmsClass2MobileAutoCraneRecipes],
   // Flatbed Trucks
   [LogisticsVehicles.BMSPackmuleFlatbed, bmsPackmuleFlatbedRecipes],
+  [LogisticsVehicles.BMSStoneCamel, bmsStoneCamelRecipes],
   // Fire Engines
   [LogisticsVehicles.DunneDousingEngine3r, dunneDousingEngine3rRecipes],
   [LogisticsVehicles.R12bSalvaFlameTruck, r12bSalvaFlameTruckRecipes],
@@ -550,7 +566,7 @@ export const logisticsVehiclesWikiTypes = [
   "Fire Engine",
   "Transport Bus",
   "Harvester",
-  "Concrete Truck",
+  "Flatbed Concrete Truck",
 ] as const;
 
 export const logisticsVehiclesPack: VehicleCategoryPack = {
