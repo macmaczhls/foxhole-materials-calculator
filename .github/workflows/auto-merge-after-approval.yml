@@ -269,8 +269,9 @@ jobs:
               core.warning("Direct merge failed: " + err.message);
 
               if (labelPath) {
-                core.setFailed(
-                  "Label-path merge failed. github-actions[bot] cannot bypass rulesets. Add Repository role Admin (or a GitHub App) to the Production ruleset Bypass list, create a PAT/App token for that actor, and set repo secret AUTO_MERGE_TOKEN. " +
+                // Setup incomplete (no Admin bypass / AUTO_MERGE_TOKEN yet): warn, do not fail the check.
+                core.warning(
+                  "Label-path merge blocked by ruleset. Add Repository role Admin to the Production Bypass list (For pull requests only), create a fine-grained PAT, set repo secret AUTO_MERGE_TOKEN, then re-apply the automerge label. " +
                     err.message
                 );
                 return;
