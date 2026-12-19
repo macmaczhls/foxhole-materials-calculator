@@ -6,11 +6,17 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { changeStuff, selectRows } from "@/lib/features/desiredSlice";
 import StuffCombobox from "./StuffCombobox";
 
+interface DesiredEmptyStateProps {
+  embedded?: boolean;
+}
+
 /**
  * First-run Desired CTA (Direction A / H1): same StuffCombobox add flow,
  * not a second search system.
  */
-export function DesiredEmptyState() {
+export function DesiredEmptyState({
+  embedded = false,
+}: DesiredEmptyStateProps) {
   const rows = useAppSelector(selectRows);
   const dispatch = useAppDispatch();
   const firstRow = rows[0];
@@ -18,7 +24,7 @@ export function DesiredEmptyState() {
   if (!firstRow) return null;
 
   return (
-    <div className="panel m-6">
+    <div className={embedded ? "" : "panel m-6"}>
       <div className="flex items-start gap-3 mb-4">
         <WrenchScrewdriverIcon
           className="size-6 shrink-0 text-accent-400"

@@ -11,17 +11,22 @@ import {
 import StuffCombobox from "./StuffCombobox";
 import { XMarkIcon, PlusIcon } from "@heroicons/react/24/solid";
 
-export function DesiredOutput() {
+interface DesiredOutputProps {
+  embedded?: boolean;
+}
+
+export function DesiredOutput({ embedded = false }: DesiredOutputProps) {
   const rows = useAppSelector(selectRows);
   const dispatch = useAppDispatch();
 
   const canDelete = rows.length > 1;
 
   return (
-    <div className="panel m-6">
+    <div className={embedded ? "" : "panel m-6"}>
       <div className="flex items-center justify-between mb-3">
         <h2 className="section-title">Desired items</h2>
         <button
+          type="button"
           className="btn-primary inline-flex items-center"
           onClick={() => dispatch(addRow())}
         >
@@ -33,12 +38,12 @@ export function DesiredOutput() {
         Avoid overflow clipping so StuffCombobox can use CSS-positioned
         options (no Headless UI `anchor` / Floating UI wheel listener).
       */}
-      <table className="w-full ui-table">
+      <table className="w-full table-fixed ui-table">
         <thead>
           <tr>
-            <th className="w-20 md:w-28 text-left">Count</th>
+            <th className="w-16 text-left">Count</th>
             <th className="text-left">Desired stuff</th>
-            <th className="w-12 md:w-20 text-center">Delete</th>
+            <th className="w-12 text-center">Delete</th>
           </tr>
         </thead>
         <tbody>
@@ -54,10 +59,11 @@ export function DesiredOutput() {
                       changeCount({ rowId: row.id, value: e.target.value })
                     )
                   }
-                  className="ui-input w-16 md:w-24"
+                  className="ui-input w-full px-2"
+                  aria-label="Desired count"
                 />
               </td>
-              <td>
+              <td className="min-w-0 px-2">
                 <StuffCombobox
                   value={row.stuffName}
                   onChange={(v) =>
@@ -68,6 +74,7 @@ export function DesiredOutput() {
               </td>
               <td className="text-center">
                 <button
+                  type="button"
                   title={
                     canDelete ? "Delete row" : "Cannot delete the only row"
                   }

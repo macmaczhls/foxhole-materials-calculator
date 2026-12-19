@@ -12,10 +12,11 @@ export default function Home() {
   return (
     <Provider store={store}>
       <BrandHeader />
+      {/* Plan needs full width so Desired + Existing tables can sit side by side. */}
+      <ItemsManager />
       <div className="flex flex-col lg:flex-row">
         <div className="w-full lg:basis-1/2">
           <div className="flex flex-col">
-            <ItemsManager />
             <Report />
             <RequiredBuildings />
           </div>

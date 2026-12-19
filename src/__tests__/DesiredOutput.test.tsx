@@ -59,4 +59,22 @@ describe("DesiredOutput", () => {
     const deleteButton = screen.getByTitle("Cannot delete the only row");
     expect(deleteButton).toBeDisabled();
   });
+
+  it("keeps quantity inputs when rendered embedded in the Plan card", () => {
+    const store = configureStore({
+      reducer: {
+        desired: desiredReducer,
+        existing: existingReducer,
+      },
+    });
+
+    const { container } = render(
+      <Provider store={store}>
+        <DesiredOutput embedded />
+      </Provider>
+    );
+
+    expect(container.querySelector(".panel")).toBeNull();
+    expect(screen.getByLabelText("Desired count")).toBeTruthy();
+  });
 });
