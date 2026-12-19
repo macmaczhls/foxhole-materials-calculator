@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { ItemsManager } from "../app/components/ItemsManager";
 import desiredReducer, { changeStuff } from "@/lib/features/desiredSlice";
-import existingReducer from "@/lib/features/existingSlice";
+import existingReducer, { addExistingItem } from "@/lib/features/existingSlice";
 import { Materials } from "@/lib/models";
 
 jest.mock("next/image", () => ({
@@ -20,6 +20,19 @@ global.ResizeObserver = jest.fn().mockImplementation(() => ({
   disconnect: jest.fn(),
 }));
 
+function mockMatchMedia(matchesLg: boolean) {
+  window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+    matches: query.includes("1024") ? matchesLg : false,
+    media: query,
+    onchange: null,
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+    addListener: jest.fn(),
+    removeListener: jest.fn(),
+    dispatchEvent: jest.fn(),
+  }));
+}
+
 function createStore() {
   return configureStore({
     reducer: {
@@ -30,6 +43,10 @@ function createStore() {
 }
 
 describe("ItemsManager", () => {
+  beforeEach(() => {
+    mockMatchMedia(false);
+  });
+
   it("shows the first-run Desired CTA when nothing is selected", () => {
     const store = createStore();
 
@@ -46,7 +63,7 @@ describe("ItemsManager", () => {
     expect(screen.queryByRole("button", { name: "Desired items" })).toBeNull();
   });
 
-  it("opens Existing add from the stock affordance and keeps tabs", () => {
+  it("opens Existing add from the stock affordance and keeps tabs below lg", () => {
     const store = createStore();
 
     render(
@@ -63,6 +80,9 @@ describe("ItemsManager", () => {
       screen.getByRole("heading", { name: "Existing items" })
     ).toBeTruthy();
     expect(screen.getByText("Add existing item")).toBeTruthy();
+    expect(
+      screen.getByText("Existing never crafts — it only credits the report.")
+    ).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Desired items" }));
     expect(
@@ -71,7 +91,7 @@ describe("ItemsManager", () => {
     expect(screen.getByRole("button", { name: "Existing items" })).toBeTruthy();
   });
 
-  it("shows Desired/Existing tabs once a desired item is selected", () => {
+  it("shows Desired/Existing tabs once a desired item is selected below lg", () => {
     const store = createStore();
     const rowId = store.getState().desired.rows[0].id;
     store.dispatch(
@@ -90,5 +110,56 @@ describe("ItemsManager", () => {
     expect(
       screen.getByRole("heading", { name: "Existing items" })
     ).toBeTruthy();
+  });
+
+  it("shows Desired and Existing together on lg without exclusive tabs", () => {
+    mockMatchMedia(true);
+    const store = createStore();
+    const rowId = store.getState().desired.rows[0].id;
+    store.dispatch(
+      changeStuff({ rowId, value: Materials.ConstructionMaterials })
+    );
+
+    render(
+      <Provider store={store}>
+        <ItemsManager />
+      </Provider>
+    );
+
+    expect(screen.getByRole("heading", { name: "Plan" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Desired items" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: "Existing items" })
+    ).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Desired items" })).toBeNull();
+    expect(
+      screen.getByText("Existing never crafts — it only credits the report.")
+    ).toBeTruthy();
+  });
+
+  it("leaves first-run and shows Plan when existing stock is already present", () => {
+    mockMatchMedia(true);
+    const store = createStore();
+    store.dispatch(
+      addExistingItem({
+        stuffName: Materials.ConstructionMaterials,
+        count: 20,
+      })
+    );
+
+    render(
+      <Provider store={store}>
+        <ItemsManager />
+      </Provider>
+    );
+
+    expect(screen.getByRole("heading", { name: "Plan" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: "What are you building?" })
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: "Existing items" })
+    ).toBeTruthy();
+    expect(screen.getByDisplayValue("20")).toBeTruthy();
   });
 });

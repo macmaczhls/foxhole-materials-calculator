@@ -35,8 +35,8 @@ export function AddItemForm({ onClose }: AddItemFormProps) {
       <h3 className="text-sm font-medium text-neutral-300 mb-3">
         Add existing item
       </h3>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div className="md:col-span-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_7rem]">
+        <div className="min-w-0">
           <StuffCombobox
             value={newItemStuff}
             onChange={setNewItemStuff}

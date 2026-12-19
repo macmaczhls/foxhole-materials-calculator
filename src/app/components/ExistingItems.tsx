@@ -8,11 +8,13 @@ import { ExistingItemsList } from "./ExistingItemsList";
 interface ExistingItemsProps {
   initialShowAddForm?: boolean;
   onAddFormClose?: () => void;
+  embedded?: boolean;
 }
 
 export function ExistingItems({
   initialShowAddForm = false,
   onAddFormClose,
+  embedded = false,
 }: ExistingItemsProps) {
   const [showAddForm, setShowAddForm] = useState(initialShowAddForm);
 
@@ -22,11 +24,12 @@ export function ExistingItems({
   };
 
   return (
-    <div className="panel m-6">
+    <div className={embedded ? "" : "panel m-6"}>
       <div className="flex items-center justify-between mb-3">
         <h2 className="section-title">Existing items</h2>
         {!showAddForm && (
           <button
+            type="button"
             className="btn-primary inline-flex items-center"
             onClick={() => setShowAddForm(true)}
           >

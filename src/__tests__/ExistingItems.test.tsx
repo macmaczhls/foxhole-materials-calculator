@@ -38,4 +38,21 @@ describe("ExistingItems", () => {
     fireEvent.click(screen.getByRole("button", { name: /Add/i }));
     expect(screen.getByText("Add existing item")).toBeTruthy();
   });
+
+  it("opens the add form when initialShowAddForm is set", () => {
+    const store = configureStore({
+      reducer: {
+        desired: desiredReducer,
+        existing: existingReducer,
+      },
+    });
+
+    render(
+      <Provider store={store}>
+        <ExistingItems initialShowAddForm />
+      </Provider>
+    );
+
+    expect(screen.getByText("Add existing item")).toBeTruthy();
+  });
 });
