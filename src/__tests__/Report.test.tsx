@@ -44,13 +44,11 @@ function renderReport(
 }
 
 describe("Report", () => {
-  it("shows the empty guidance when nothing is selected", () => {
+  it("shows the dimmed Need placeholder when nothing is selected", () => {
     renderReport();
-    expect(
-      screen.getByText(
-        "Choose items and set quantities to see the material requirements"
-      )
-    ).toBeTruthy();
+    expect(screen.getByLabelText("Need summary placeholder")).toBeTruthy();
+    expect(screen.getByText("Materials")).toBeTruthy();
+    expect(screen.getAllByText("0 awaiting data")).toHaveLength(3);
   });
 
   it("shows initial and calculated sections for a desired item", () => {
