@@ -11,11 +11,12 @@ const STATS = [
 ] as const;
 
 /**
- * Dimmed Need strip for empty/first-run (C3). Filled Need panel is Phase 3.
+ * Dimmed Need strip for empty/first-run (C3). Filled Need panel is C1.
  */
 export function NeedPlaceholder() {
   return (
     <div className="panel m-6 opacity-55" aria-label="Need summary placeholder">
+      <h2 className="section-title mb-3 text-lg">Need</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[var(--border-600)]">
         {STATS.map(({ label, icon: Icon }) => (
           <div

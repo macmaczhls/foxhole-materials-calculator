@@ -3,6 +3,7 @@ import { selectRows } from "./features/desiredSlice";
 import { selectExistingItems } from "./features/existingSlice";
 import { IRecipe } from "./models";
 import { createSelector } from "@reduxjs/toolkit";
+import { toNeedCreditLines } from "./needCredit";
 import { adjustReport } from "./services/adjustReport";
 import {
   collectPowerDemand,
@@ -29,6 +30,32 @@ export const useTreeSelectedRecipe = (
 export const selectAdjustedReport = createSelector(
   [selectRows, selectExistingItems],
   adjustReport
+);
+
+/**
+ * Presentation view of the inventory-adjusted report: unadjusted demand paired
+ * with remaining need so the Need panel can show stock credit and covered rows.
+ */
+export const selectNeedMaterials = createSelector(
+  [selectRows, selectExistingItems],
+  (rows, existingItems) => {
+    const demand = adjustReport(rows, []);
+    const remaining =
+      existingItems.length === 0 ? demand : adjustReport(rows, existingItems);
+
+    return {
+      hasDemand:
+        demand.initial.length > 0 ||
+        demand.raw.length > 0 ||
+        demand.excess.length > 0 ||
+        demand.excessResult.length > 0,
+      // Initial stays the remaining first-level inputs; stock credit is shown on raw.
+      initial: toNeedCreditLines(remaining.initial, remaining.initial),
+      raw: toNeedCreditLines(demand.raw, remaining.raw),
+      excess: remaining.excess,
+      excessResult: remaining.excessResult,
+    };
+  }
 );
 
 /** Unique production sites on selected recipe paths for desired rows. */

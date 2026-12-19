@@ -6,6 +6,7 @@ describe("NeedPlaceholder", () => {
     render(<NeedPlaceholder />);
 
     expect(screen.getByLabelText("Need summary placeholder")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Need" })).toBeTruthy();
     expect(screen.getByText("Materials")).toBeTruthy();
     expect(screen.getByText("Buildings")).toBeTruthy();
     expect(screen.getByText("Power")).toBeTruthy();

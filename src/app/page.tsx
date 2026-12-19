@@ -6,7 +6,6 @@ import store from "@/lib/store";
 import { BrandHeader } from "./components/BrandHeader";
 import { RecipesSelectors } from "./components/RecipesSelectors";
 import { Report } from "./components/Report";
-import { RequiredBuildings } from "./components/RequiredBuildings";
 
 export default function Home() {
   return (
@@ -18,7 +17,6 @@ export default function Home() {
         <div className="w-full lg:basis-1/2">
           <div className="flex flex-col">
             <Report />
-            <RequiredBuildings />
           </div>
         </div>
         <div className="w-full lg:basis-1/2">
