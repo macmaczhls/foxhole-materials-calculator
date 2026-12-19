@@ -96,7 +96,24 @@ describe("RequiredBuildings", () => {
     expect(screen.getAllByText("Materials Factory").length).toBeGreaterThan(0);
     expect(screen.getByText("2 MW")).toBeTruthy();
     expect(
-      screen.getByText(/max of queues on one building/, { exact: false })
+      screen.getByText(/highest queue on that building/, { exact: false })
     ).toBeTruthy();
+  });
+
+  test("hides the heading when the Need panel already labels the block", () => {
+    const store = createTestStore();
+    const rowId = store.getState().desired.rows[0].id;
+    store.dispatch(
+      changeStuff({ rowId, value: Materials.ConstructionMaterials })
+    );
+
+    render(
+      <Provider store={store}>
+        <RequiredBuildings heading={null} />
+      </Provider>
+    );
+
+    expect(screen.queryByText("Buildings needed")).toBeNull();
+    expect(screen.getAllByText("Materials Factory").length).toBeGreaterThan(0);
   });
 });

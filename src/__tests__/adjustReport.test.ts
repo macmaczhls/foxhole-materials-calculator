@@ -5,7 +5,7 @@ import { RecipiesByStuff } from "../lib/recipes";
 import { buildRecipeTree, selectRecipeAtPath } from "../lib/recipeTree";
 import { adjustReport } from "../lib/services/adjustReport";
 import { calculateComponents } from "../lib/services/calculateComponents";
-import { selectAdjustedReport } from "../lib/selectors";
+import { selectAdjustedReport, selectNeedMaterials } from "../lib/selectors";
 import type { RootState } from "../lib/store";
 import type { DesiredRow } from "../lib/features/desiredSlice";
 import type { ExistingItem } from "../lib/features/existingSlice";
@@ -327,5 +327,84 @@ describe("selectAdjustedReport", () => {
     const first = selectAdjustedReport(state);
     const second = selectAdjustedReport(state);
     expect(first).toBe(second);
+  });
+});
+
+describe("selectNeedMaterials", () => {
+  const createState = (
+    rows: DesiredRow[],
+    existingItems: ExistingItem[] = []
+  ): RootState =>
+    ({
+      desired: { rows },
+      existing: { items: existingItems },
+    }) as RootState;
+
+  test("pairs unadjusted demand with remaining need for stock credit", () => {
+    const tree = mustBuild(Materials.ConstructionMaterials);
+    const state = createState(
+      [
+        {
+          id: "1",
+          count: 5,
+          stuffName: Materials.ConstructionMaterials,
+          recipeTree: tree,
+        },
+      ],
+      [{ id: "e1", stuffName: RawResources.Salvage, count: 20 }]
+    );
+
+    const need = selectNeedMaterials(state);
+    const salvage = need.raw.find(
+      (line) => line.stuff === RawResources.Salvage
+    );
+
+    expect(salvage).toEqual({
+      stuff: RawResources.Salvage,
+      demand: 50,
+      remaining: 30,
+      credit: 20,
+      covered: false,
+    });
+    expect(need.hasDemand).toBe(true);
+    expect(need.initial).toEqual([
+      {
+        stuff: RawResources.Salvage,
+        demand: 30,
+        remaining: 30,
+        credit: 0,
+        covered: false,
+      },
+    ]);
+  });
+
+  test("keeps covered raw lines after inventory clears remaining need", () => {
+    const tree = mustBuild(Materials.ConstructionMaterials);
+    const state = createState(
+      [
+        {
+          id: "1",
+          count: 5,
+          stuffName: Materials.ConstructionMaterials,
+          recipeTree: tree,
+        },
+      ],
+      [{ id: "e1", stuffName: RawResources.Salvage, count: 50 }]
+    );
+
+    expect(selectAdjustedReport(state).raw).toEqual([]);
+    expect(selectNeedMaterials(state).hasDemand).toBe(true);
+    expect(selectNeedMaterials(state).initial).toEqual([]);
+    expect(
+      selectNeedMaterials(state).raw.find(
+        (line) => line.stuff === RawResources.Salvage
+      )
+    ).toEqual({
+      stuff: RawResources.Salvage,
+      demand: 50,
+      remaining: 0,
+      credit: 50,
+      covered: true,
+    });
   });
 });
