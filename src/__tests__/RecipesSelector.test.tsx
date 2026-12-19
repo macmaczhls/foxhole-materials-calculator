@@ -54,4 +54,25 @@ describe("RecipesSelector", () => {
       screen.getAllByText("at Mass Production Factory").length
     ).toBeGreaterThan(0);
   });
+
+  test("lets recipe rows shrink and wrap instead of forcing page width", () => {
+    const store = createTestStore();
+    const rowId = store.getState().desired.rows[0].id;
+    store.dispatch(changeStuff({ rowId, value: Vehicles.R1Hauler }));
+    const tree = store.getState().desired.rows[0].recipeTree!;
+
+    const { container } = render(
+      <Provider store={store}>
+        <RecipesSelector
+          rowId={rowId}
+          stuff={Vehicles.R1Hauler}
+          recipes={tree.recipes}
+          treePath={[Vehicles.R1Hauler]}
+        />
+      </Provider>
+    );
+
+    expect(container.firstChild).toHaveClass("min-w-0");
+    expect(container.querySelector("label")?.className).toContain("min-w-0");
+  });
 });

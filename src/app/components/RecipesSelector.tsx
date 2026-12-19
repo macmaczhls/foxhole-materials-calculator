@@ -27,8 +27,8 @@ export function RecipesSelector({
   };
 
   return (
-    <div className="relative z-10 panel-compact">
-      <div className="relative z-10">
+    <div className="relative z-10 panel-compact max-w-full min-w-0">
+      <div className="relative z-10 min-w-0">
         <span className="font-medium text-sm tracking-wide text-muted-300">
           {stuff}
         </span>
@@ -36,18 +36,21 @@ export function RecipesSelector({
           value={selectedRecipe}
           onChange={(e) => selectRecipe(e)}
           aria-label={`Recipe for ${stuff}`}
-          className="mt-1"
+          className="mt-1 min-w-0"
         >
           {recipes.map((recipe) => (
-            <Field key={recipe.id} className="flex items-center gap-2 mb-0.5">
+            <Field
+              key={recipe.id}
+              className="mb-0.5 flex min-w-0 items-start gap-2"
+            >
               <Radio
                 value={recipe}
-                className="group flex size-5 items-center justify-center rounded-full border border-border-600 bg-panel-300 data-[checked]:bg-accent-500 data-[disabled]:bg-gray-800"
+                className="group mt-1 flex size-5 shrink-0 items-center justify-center rounded-full border border-border-600 bg-panel-300 data-[checked]:bg-accent-500 data-[disabled]:bg-gray-800"
               >
                 <span className="invisible size-2 rounded-full bg-white group-data-[checked]:visible" />
               </Radio>
-              <Label className="data-[disabled]:opacity-50 flex flex-row flex-wrap gap-x-1 gap-y-0.5 items-center">
-                <div className="flex flex-row space-x-1">
+              <Label className="flex min-w-0 flex-1 flex-row flex-wrap items-center gap-x-1 gap-y-0.5 data-[disabled]:opacity-50">
+                <div className="flex min-w-0 flex-row flex-wrap gap-1">
                   {recipe.required.map((e) => (
                     <StuffIcon
                       key={e.stuff}
@@ -56,8 +59,8 @@ export function RecipesSelector({
                     />
                   ))}
                 </div>
-                <ArrowRightIcon className="size-6 mx-1 text-muted-400" />
-                <div className="flex flex-row space-x-1">
+                <div className="flex min-w-0 flex-row flex-wrap items-center gap-1">
+                  <ArrowRightIcon className="mx-1 size-6 shrink-0 text-muted-400" />
                   {recipe.produced.map((e) => (
                     <StuffIcon
                       key={e.stuff}

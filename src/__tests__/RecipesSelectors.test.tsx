@@ -66,6 +66,23 @@ describe("RecipesSelectors", () => {
     expect(screen.queryByText("Recipe choices appear here")).toBeNull();
   });
 
+  it("keeps recipe panels shrinkable so nested trees do not widen the page", () => {
+    const store = createStore();
+    const rowId = store.getState().desired.rows[0].id;
+    store.dispatch(
+      changeStuff({ rowId, value: Materials.ConstructionMaterials })
+    );
+
+    const { container } = render(
+      <Provider store={store}>
+        <RecipesSelectors />
+      </Provider>
+    );
+
+    expect(container.firstChild).toHaveClass("min-w-0");
+    expect(container.querySelector(".panel")).toHaveClass("min-w-0");
+  });
+
   it("shows only the focused row tree when focusedRowId is set", () => {
     const store = createStore();
     const firstId = store.getState().desired.rows[0].id;

@@ -50,4 +50,33 @@ test.describe("Mobile task tabs", () => {
     await page.getByRole("button", { name: "View Report" }).click();
     await expect(page.getByRole("heading", { name: "Need" })).toBeVisible();
   });
+
+  test("keeps the Recipes tab centered when a nested tree is open", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("combobox").fill("BMS Roadhouse");
+    await page
+      .getByRole("listbox")
+      .getByText("BMS Roadhouse", { exact: true })
+      .click();
+    await page.getByLabel("Desired count").fill("1");
+    await page.getByRole("tab", { name: "Recipes" }).click();
+    await expect(page.getByText("Recipes: BMS Roadhouse")).toBeVisible();
+
+    const layout = await page.evaluate(() => {
+      const recipes = document
+        .getElementById("mobile-tab-recipes")
+        ?.getBoundingClientRect();
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+        recipesCenter: recipes ? recipes.x + recipes.width / 2 : null,
+        screenCenter: window.innerWidth / 2,
+      };
+    });
+
+    expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
+    expect(layout.recipesCenter).toBeCloseTo(layout.screenCenter, 0);
+  });
 });

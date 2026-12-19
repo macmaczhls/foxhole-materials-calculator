@@ -28,7 +28,7 @@ export function RecipesSelectors({
     : selectedRows;
 
   return (
-    <div className="my-6 mx-6 flex flex-col space-y-4 lg:ml-0 lg:mr-6">
+    <div className="mx-6 my-6 flex min-w-0 flex-col space-y-4 lg:ml-0 lg:mr-6">
       {selectedRows.length === 0 ? (
         <div
           className="flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-600)] px-6 py-10 text-center"
@@ -67,12 +67,12 @@ export function RecipesSelectors({
             </div>
           ) : null}
           {visibleRows.map((row) => (
-            <div key={row.id} className="panel">
+            <div key={row.id} className="panel min-w-0 max-w-full">
               <div className="mb-2 text-sm font-semibold text-muted-200">
                 {`Recipes: ${row.stuffName}`}
               </div>
               {row.recipeTree && (
-                <div className="flex flex-col">
+                <div className="flex min-w-0 max-w-full flex-col">
                   <SelectorTree
                     rowId={row.id}
                     recipesTree={row.recipeTree}

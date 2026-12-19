@@ -86,7 +86,7 @@ export function CalculatorShell() {
           <Report />
         </div>
         <div
-          className="w-full lg:basis-1/2"
+          className="w-full min-w-0 lg:basis-1/2"
           {...panelProps(isLgUp, "recipes", mobileTab)}
         >
           <RecipesSelectors

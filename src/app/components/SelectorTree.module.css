@@ -6,9 +6,18 @@
   --tree-gutter: 1.5rem;
   --tree-spine-offset: calc(var(--tree-gutter) / 4);
   --tree-elbow-y: 2rem;
+  min-width: 0;
+  max-width: 100%;
   margin-left: calc(var(--tree-depth) * var(--tree-indent-step));
   padding-left: var(--tree-gutter);
   padding-top: 0.25rem;
+}
+
+@media (max-width: 1023px) {
+  .treeNode {
+    --tree-indent-step: 0.4rem;
+    --tree-gutter: 0.75rem;
+  }
 }
 
 .treeNodeRoot {
@@ -47,8 +56,11 @@
 .treeNodeContent {
   position: relative;
   z-index: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .treeNodeChildren {
-  /* padding-top: 0.25rem; */
+  min-width: 0;
+  max-width: 100%;
 }

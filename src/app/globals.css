@@ -31,13 +31,13 @@ body.app-body {
 
 @layer components {
   .panel {
-    @apply rounded-xl border shadow-sm p-4;
+    @apply max-w-full min-w-0 rounded-xl border p-4 shadow-sm;
     background-color: var(--panel);
     border-color: var(--border-600);
   }
 
   .panel-compact {
-    @apply rounded-xl border shadow-sm p-2;
+    @apply max-w-full min-w-0 rounded-xl border p-2 shadow-sm;
     background-color: var(--panel);
     border-color: var(--border-600);
   }
