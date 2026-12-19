@@ -15,4 +15,10 @@ describe("FeedbackFooter", () => {
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
+
+  it("pads the footer above the mobile task tab bar", () => {
+    const { container } = render(<FeedbackFooter />);
+    expect(container.querySelector("footer")?.className).toContain("pb-36");
+    expect(container.querySelector("footer")?.className).toContain("lg:pb-3");
+  });
 });

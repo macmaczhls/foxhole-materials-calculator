@@ -63,7 +63,7 @@ describe("ItemsManager", () => {
     expect(screen.queryByRole("button", { name: "Desired items" })).toBeNull();
   });
 
-  it("opens Existing add from the stock affordance and keeps tabs below lg", () => {
+  it("opens Existing add from the stock affordance and keeps Existing collapsible below lg", () => {
     const store = createStore();
 
     render(
@@ -76,22 +76,20 @@ describe("ItemsManager", () => {
       screen.getByRole("button", { name: /Add existing items/i })
     );
 
+    expect(screen.getByRole("heading", { name: "Plan" })).toBeTruthy();
     expect(
-      screen.getByRole("heading", { name: "Existing items" })
-    ).toBeTruthy();
+      screen.getByRole("button", { name: "Existing items" })
+    ).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("Add existing item")).toBeTruthy();
     expect(
       screen.getByText("Existing never crafts — it only credits the report.")
     ).toBeTruthy();
-
-    fireEvent.click(screen.getByRole("button", { name: "Desired items" }));
     expect(
       screen.getByRole("heading", { name: "What are you building?" })
     ).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Existing items" })).toBeTruthy();
   });
 
-  it("shows Desired/Existing tabs once a desired item is selected below lg", () => {
+  it("keeps Desired visible and Existing collapsed below lg once a desired item is selected", () => {
     const store = createStore();
     const rowId = store.getState().desired.rows[0].id;
     store.dispatch(
@@ -105,11 +103,15 @@ describe("ItemsManager", () => {
     );
 
     expect(screen.getByRole("heading", { name: "Desired items" })).toBeTruthy();
+    const existingToggle = screen.getByRole("button", {
+      name: "Existing items",
+    });
+    expect(existingToggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("No existing items added yet.")).not.toBeVisible();
 
-    fireEvent.click(screen.getByRole("button", { name: "Existing items" }));
-    expect(
-      screen.getByRole("heading", { name: "Existing items" })
-    ).toBeTruthy();
+    fireEvent.click(existingToggle);
+    expect(existingToggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("No existing items added yet.")).toBeVisible();
   });
 
   it("shows Desired and Existing together on lg without exclusive tabs", () => {
@@ -131,7 +133,7 @@ describe("ItemsManager", () => {
     expect(
       screen.getByRole("heading", { name: "Existing items" })
     ).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Desired items" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Existing items" })).toBeNull();
     expect(
       screen.getByText("Existing never crafts — it only credits the report.")
     ).toBeTruthy();

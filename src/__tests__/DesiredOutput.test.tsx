@@ -19,7 +19,24 @@ global.ResizeObserver = jest.fn().mockImplementation(() => ({
   disconnect: jest.fn(),
 }));
 
+function mockMatchMedia(matchesLg: boolean) {
+  window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+    matches: query.includes("1024") ? matchesLg : false,
+    media: query,
+    onchange: null,
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+    addListener: jest.fn(),
+    removeListener: jest.fn(),
+    dispatchEvent: jest.fn(),
+  }));
+}
+
 describe("DesiredOutput", () => {
+  beforeEach(() => {
+    mockMatchMedia(true);
+  });
+
   it("renders the desired items table and can add a row", () => {
     const store = configureStore({
       reducer: {
@@ -76,5 +93,46 @@ describe("DesiredOutput", () => {
 
     expect(container.querySelector(".panel")).toBeNull();
     expect(screen.getByLabelText("Desired count")).toBeTruthy();
+  });
+
+  it("notifies when a desired row is focused", () => {
+    mockMatchMedia(false);
+    const store = configureStore({
+      reducer: {
+        desired: desiredReducer,
+        existing: existingReducer,
+      },
+    });
+    const onFocusRow = jest.fn();
+    const rowId = store.getState().desired.rows[0].id;
+
+    render(
+      <Provider store={store}>
+        <DesiredOutput focusedRowId={rowId} onFocusRow={onFocusRow} />
+      </Provider>
+    );
+
+    fireEvent.click(screen.getByLabelText("Desired count"));
+    expect(onFocusRow).toHaveBeenCalledWith(rowId);
+  });
+
+  it("stacks desired rows below lg so the selected name stays readable", () => {
+    mockMatchMedia(false);
+    const store = configureStore({
+      reducer: {
+        desired: desiredReducer,
+        existing: existingReducer,
+      },
+    });
+
+    const { container } = render(
+      <Provider store={store}>
+        <DesiredOutput embedded />
+      </Provider>
+    );
+
+    expect(container.querySelector("table")).toBeNull();
+    expect(screen.getByLabelText("Desired count")).toBeTruthy();
+    expect(screen.getByRole("combobox")).toBeTruthy();
   });
 });
