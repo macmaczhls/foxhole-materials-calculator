@@ -63,6 +63,8 @@ describe("RecipesSelectors", () => {
     expect(
       screen.getByText(`Recipes: ${Materials.ConstructionMaterials}`)
     ).toBeTruthy();
+    expect(screen.getByText("Choose a production recipe path")).toBeTruthy();
+    expect(screen.getByText("Path choice updates Need")).toBeTruthy();
     expect(screen.queryByText("Recipe choices appear here")).toBeNull();
   });
 
