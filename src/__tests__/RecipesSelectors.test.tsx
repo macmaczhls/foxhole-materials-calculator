@@ -1,10 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { RecipesSelectors } from "../app/components/RecipesSelectors";
-import desiredReducer, { changeStuff } from "@/lib/features/desiredSlice";
+import desiredReducer, {
+  addRow,
+  changeStuff,
+} from "@/lib/features/desiredSlice";
 import existingReducer from "@/lib/features/existingSlice";
 import { Materials } from "@/lib/models";
+import { Vehicles } from "@/lib/vehicles";
 
 jest.mock("next/image", () => ({
   __esModule: true,
@@ -60,5 +64,54 @@ describe("RecipesSelectors", () => {
       screen.getByText(`Recipes: ${Materials.ConstructionMaterials}`)
     ).toBeTruthy();
     expect(screen.queryByText("Recipe choices appear here")).toBeNull();
+  });
+
+  it("keeps recipe panels shrinkable so nested trees do not widen the page", () => {
+    const store = createStore();
+    const rowId = store.getState().desired.rows[0].id;
+    store.dispatch(
+      changeStuff({ rowId, value: Materials.ConstructionMaterials })
+    );
+
+    const { container } = render(
+      <Provider store={store}>
+        <RecipesSelectors />
+      </Provider>
+    );
+
+    expect(container.firstChild).toHaveClass("min-w-0");
+    expect(container.querySelector(".panel")).toHaveClass("min-w-0");
+  });
+
+  it("shows only the focused row tree when focusedRowId is set", () => {
+    const store = createStore();
+    const firstId = store.getState().desired.rows[0].id;
+    store.dispatch(
+      changeStuff({ rowId: firstId, value: Materials.ConstructionMaterials })
+    );
+    store.dispatch(addRow());
+    const secondId = store.getState().desired.rows[1].id;
+    store.dispatch(
+      changeStuff({ rowId: secondId, value: Vehicles.DunneTransport })
+    );
+    const onFocusRow = jest.fn();
+
+    render(
+      <Provider store={store}>
+        <RecipesSelectors focusedRowId={firstId} onFocusRow={onFocusRow} />
+      </Provider>
+    );
+
+    expect(
+      screen.getByText(`Recipes: ${Materials.ConstructionMaterials}`)
+    ).toBeTruthy();
+    expect(
+      screen.queryByText(`Recipes: ${Vehicles.DunneTransport}`)
+    ).toBeNull();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: Vehicles.DunneTransport })
+    );
+    expect(onFocusRow).toHaveBeenCalledWith(secondId);
   });
 });

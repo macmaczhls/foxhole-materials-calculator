@@ -3,7 +3,7 @@ export const GITHUB_ISSUES_URL =
 
 export function FeedbackFooter() {
   return (
-    <footer className="px-4 py-3 text-center text-xs text-muted-400">
+    <footer className="px-4 py-3 pb-36 text-center text-xs text-muted-400 lg:pb-3">
       <a
         href={GITHUB_ISSUES_URL}
         target="_blank"

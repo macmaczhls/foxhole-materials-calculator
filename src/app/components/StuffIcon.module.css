@@ -32,10 +32,14 @@
     visibility 0.2s ease-in-out;
   left: 50%;
   transform: translateX(-50%);
+  /* Hidden tooltips still expand document scroll width; keep them out of layout. */
+  display: none;
 }
 
 /* Show tooltip on hover */
-.iconTile:hover .instantTooltip {
+.iconTile:hover .instantTooltip,
+.iconTile:focus-within .instantTooltip {
+  display: block;
   opacity: 1;
   visibility: visible;
 }

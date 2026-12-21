@@ -9,12 +9,14 @@ interface ExistingItemsProps {
   initialShowAddForm?: boolean;
   onAddFormClose?: () => void;
   embedded?: boolean;
+  showHeading?: boolean;
 }
 
 export function ExistingItems({
   initialShowAddForm = false,
   onAddFormClose,
   embedded = false,
+  showHeading = true,
 }: ExistingItemsProps) {
   const [showAddForm, setShowAddForm] = useState(initialShowAddForm);
 
@@ -25,8 +27,12 @@ export function ExistingItems({
 
   return (
     <div className={embedded ? "" : "panel m-6"}>
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="section-title">Existing items</h2>
+      <div
+        className={`mb-3 flex items-center ${
+          showHeading ? "justify-between" : "justify-end"
+        }`}
+      >
+        {showHeading ? <h2 className="section-title">Existing items</h2> : null}
         {!showAddForm && (
           <button
             type="button"
