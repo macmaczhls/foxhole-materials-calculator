@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { SelectorTree } from "../app/components/SelectorTree";
 import { RecipeTree } from "../lib/models";
 import styles from "../app/components/SelectorTree.module.css";
@@ -243,5 +243,96 @@ describe("SelectorTree", () => {
     expect(
       container.querySelector(`.${styles.treeNodeChildren}`)
     ).not.toBeInTheDocument();
+  });
+
+  test("collapses nested branches by default and expands them in place", () => {
+    const nestedTree: RecipeTree = {
+      stuff: "R-1 Hauler",
+      selectedRecipe: {
+        id: 10,
+        required: [{ stuff: "Basic Materials", count: 100 }],
+        produced: [{ stuff: "R-1 Hauler", count: 1 }],
+      },
+      recipes: [
+        {
+          id: 10,
+          required: [{ stuff: "Basic Materials", count: 100 }],
+          produced: [{ stuff: "R-1 Hauler", count: 1 }],
+        },
+      ],
+      required: [
+        {
+          stuff: "Basic Materials",
+          selectedRecipe: {
+            id: 11,
+            required: [{ stuff: "Salvage", count: 2 }],
+            produced: [{ stuff: "Basic Materials", count: 1 }],
+            productionSite: "Refinery",
+          },
+          recipes: [
+            {
+              id: 11,
+              required: [{ stuff: "Salvage", count: 2 }],
+              produced: [{ stuff: "Basic Materials", count: 1 }],
+              productionSite: "Refinery",
+            },
+          ],
+          required: [
+            {
+              stuff: "Salvage",
+              selectedRecipe: {
+                id: 12,
+                required: [],
+                produced: [{ stuff: "Salvage", count: 1 }],
+              },
+              recipes: [
+                {
+                  id: 12,
+                  required: [],
+                  produced: [{ stuff: "Salvage", count: 1 }],
+                },
+              ],
+              required: [],
+            },
+          ],
+        },
+      ],
+    };
+
+    render(
+      <SelectorTree
+        rowId="test-row-1"
+        recipesTree={nestedTree}
+        treePath={["R-1 Hauler"]}
+      />
+    );
+
+    expect(
+      screen.getByTestId("recipes-selector-R-1 Hauler")
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Expand Basic Materials nest" })
+    ).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByTestId("recipes-selector-Basic Materials")
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("recipes-selector-Salvage")
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText("2 Salvage → 1 Basic Materials at Refinery")
+    ).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Expand Basic Materials nest" })
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Collapse Basic Materials nest" })
+    ).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByTestId("recipes-selector-Basic Materials")
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("recipes-selector-Salvage")).toBeInTheDocument();
   });
 });

@@ -1,6 +1,7 @@
 import { RecipeTree } from "@/lib/models";
+import { formatCollapsedRecipeSummary } from "@/lib/recipePath";
 import { RecipesSelector } from "./RecipesSelector";
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import styles from "./SelectorTree.module.css";
 
 interface SelectorTreeProps {
@@ -12,11 +13,13 @@ interface SelectorTreeProps {
 
 export const SelectorTree = React.memo<SelectorTreeProps>(
   function SelectorTree({ rowId, recipesTree, treePath, isLast = false }) {
-    // Memoize expensive computations
-    const { depth, hasChildren, wrapperClassNames } = useMemo(() => {
-      const depth = treePath.length - 1;
-      const isRoot = depth === 0;
-      const hasChildren = recipesTree.required.length > 0;
+    const depth = treePath.length - 1;
+    const isRoot = depth === 0;
+    const hasChildren = recipesTree.required.length > 0;
+    const canCollapse = !isRoot && hasChildren;
+    const [expanded, setExpanded] = useState(!canCollapse);
+
+    const { wrapperClassNames } = useMemo(() => {
       const wrapperClassNames = [
         styles.treeNode,
         !hasChildren ? styles.treeNodeLeaf : "",
@@ -26,12 +29,11 @@ export const SelectorTree = React.memo<SelectorTreeProps>(
         .filter(Boolean)
         .join(" ");
 
-      return { depth, hasChildren, wrapperClassNames };
-    }, [treePath.length, recipesTree.required.length, isLast]);
+      return { wrapperClassNames };
+    }, [hasChildren, isLast, isRoot]);
 
-    // Memoize child components to prevent unnecessary re-renders
     const childComponents = useMemo(() => {
-      if (!hasChildren) return null;
+      if (!hasChildren || !expanded) return null;
 
       return recipesTree.required.map((e, index) => {
         const newTreePath = [...treePath, e.stuff];
@@ -45,22 +47,59 @@ export const SelectorTree = React.memo<SelectorTreeProps>(
           />
         );
       });
-    }, [hasChildren, recipesTree.required, treePath, rowId]);
+    }, [expanded, hasChildren, recipesTree.required, treePath, rowId]);
 
     return (
       <div
         className={wrapperClassNames}
         style={{ "--tree-depth": depth } as React.CSSProperties}
       >
-        <div className={styles.treeNodeContent}>
-          <RecipesSelector
-            rowId={rowId}
-            stuff={recipesTree.stuff}
-            recipes={recipesTree.recipes}
-            treePath={treePath}
-          />
-        </div>
-        {hasChildren && (
+        {canCollapse ? (
+          <div className={styles.treeNodeContent}>
+            <button
+              type="button"
+              className="flex w-full min-w-0 items-start gap-2 rounded-lg border border-[var(--border-600)] bg-[var(--panel-300)] px-2 py-1.5 text-left"
+              aria-expanded={expanded}
+              aria-label={`${expanded ? "Collapse" : "Expand"} ${recipesTree.stuff} nest`}
+              onClick={() => setExpanded((open) => !open)}
+            >
+              <span
+                className="mt-0.5 shrink-0 text-xs text-muted-400"
+                aria-hidden="true"
+              >
+                {expanded ? "▼" : "▶"}
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-medium text-muted-200">
+                  {recipesTree.stuff}
+                </span>
+                <span className="block break-words text-xs text-muted-400">
+                  {formatCollapsedRecipeSummary(recipesTree.selectedRecipe)}
+                </span>
+              </span>
+            </button>
+          </div>
+        ) : (
+          <div className={styles.treeNodeContent}>
+            <RecipesSelector
+              rowId={rowId}
+              stuff={recipesTree.stuff}
+              recipes={recipesTree.recipes}
+              treePath={treePath}
+            />
+          </div>
+        )}
+        {canCollapse && expanded ? (
+          <div className={`${styles.treeNodeContent} mt-1`}>
+            <RecipesSelector
+              rowId={rowId}
+              stuff={recipesTree.stuff}
+              recipes={recipesTree.recipes}
+              treePath={treePath}
+            />
+          </div>
+        ) : null}
+        {hasChildren && expanded && (
           <div className={styles.treeNodeChildren}>{childComponents}</div>
         )}
       </div>

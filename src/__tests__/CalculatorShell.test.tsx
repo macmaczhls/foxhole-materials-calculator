@@ -176,4 +176,23 @@ describe("CalculatorShell", () => {
     ).toBeTruthy();
     expect(screen.queryByLabelText("Need summary")).toBeNull();
   });
+
+  it("updates Need buildings when the recipe path card changes", () => {
+    mockMatchMedia(true);
+    renderShell((store) => {
+      const rowId = store.getState().desired.rows[0].id;
+      store.dispatch(changeStuff({ rowId, value: Vehicles.R1Hauler }));
+      store.dispatch(changeCount({ rowId, value: "1" }));
+    });
+
+    expect(screen.getByText("Path choice updates Need")).toBeTruthy();
+    expect(screen.getAllByText("Garage").length).toBeGreaterThan(0);
+
+    const radios = screen.getAllByRole("radio");
+    fireEvent.click(radios[1]);
+
+    expect(
+      screen.getAllByText("Mass Production Factory").length
+    ).toBeGreaterThan(0);
+  });
 });

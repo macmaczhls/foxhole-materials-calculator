@@ -71,6 +71,9 @@ export function RecipesSelectors({
               <div className="mb-2 text-sm font-semibold text-muted-200">
                 {`Recipes: ${row.stuffName}`}
               </div>
+              <p className="mb-3 text-xs text-muted-400">
+                Choose a production recipe path
+              </p>
               {row.recipeTree && (
                 <div className="flex min-w-0 max-w-full flex-col">
                   <SelectorTree

@@ -23,12 +23,8 @@ test.describe("Dunne Transport Recipe Integration", () => {
     const recipesHeader = page.getByText("Recipes: Dunne Transport");
     await expect(recipesHeader).toBeVisible();
 
-    // Verify that "Dunne Transport" is shown in the recipe selector
-    const dunneTransportSelector = page
-      .locator(".panel-compact")
-      .filter({ hasText: "Dunne Transport" })
-      .first();
-    await expect(dunneTransportSelector).toBeVisible();
+    await expect(page.getByText("Path choice updates Need")).toBeVisible();
+    await expect(page.getByText("3 crates")).toBeVisible();
 
     // The Dunne Transport recipe selector should have 4 radio buttons for its 4 recipes:
     // Recipe 1: 100 Basic Materials → 1 Dunne Transport
