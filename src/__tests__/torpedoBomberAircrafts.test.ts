@@ -9,7 +9,10 @@ import { torpedoBomberAircraftRecipes } from "../lib/vehicles/aircrafts/torpedoB
 describe("Torpedo Bomber Aircraft", () => {
   describe("Recipe availability", () => {
     test("all torpedo bomber aircraft have recipes defined", () => {
-      const aircraftVehicles = [Vehicles.M925AustringerManOWar];
+      const aircraftVehicles = [
+        Vehicles.M925AustringerManOWar,
+        Vehicles.DaimonEO1Siren,
+      ];
 
       aircraftVehicles.forEach((vehicle) => {
         expect(RecipiesByStuff.has(vehicle)).toBe(true);
@@ -20,7 +23,10 @@ describe("Torpedo Bomber Aircraft", () => {
     });
 
     test("all torpedo bomber aircraft recipes have valid requirements", () => {
-      const aircraftVehicles = [Vehicles.M925AustringerManOWar];
+      const aircraftVehicles = [
+        Vehicles.M925AustringerManOWar,
+        Vehicles.DaimonEO1Siren,
+      ];
 
       aircraftVehicles.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;
@@ -36,7 +42,10 @@ describe("Torpedo Bomber Aircraft", () => {
       expect(
         torpedoBomberAircraftRecipes.has(Vehicles.M925AustringerManOWar)
       ).toBe(true);
-      expect(torpedoBomberAircraftRecipes.size).toBe(1);
+      expect(torpedoBomberAircraftRecipes.has(Vehicles.DaimonEO1Siren)).toBe(
+        true
+      );
+      expect(torpedoBomberAircraftRecipes.size).toBe(2);
     });
   });
 
@@ -97,9 +106,69 @@ describe("Torpedo Bomber Aircraft", () => {
     });
   });
 
+  describe('Daimon eO-1 "Siren" (Colonial Torpedo Bomber Aircraft)', () => {
+    let sirenRecipes: IRecipe[];
+    let sirenRecipeTree: RecipeTree;
+
+    beforeEach(() => {
+      sirenRecipes = RecipiesByStuff.get(Vehicles.DaimonEO1Siren)!;
+      sirenRecipeTree = {
+        stuff: Vehicles.DaimonEO1Siren,
+        selectedRecipe: sirenRecipes[0],
+        recipes: sirenRecipes,
+        required: [],
+      };
+    });
+
+    test("has correct large assembly station recipe requirements", () => {
+      const recipe = sirenRecipes[0];
+      expect(recipe.required).toEqual([
+        { stuff: Materials.ProcessedConstructionMaterials, count: 40 },
+        { stuff: Materials.AssemblyMaterialsI, count: 85 },
+        { stuff: Materials.AssemblyMaterialsII, count: 100 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 55 },
+        { stuff: Materials.RareAlloys, count: 4 },
+      ]);
+      expect(recipe.produced).toEqual([
+        { stuff: Vehicles.DaimonEO1Siren, count: 1 },
+      ]);
+    });
+
+    test("has only one recipe (no mass production)", () => {
+      expect(sirenRecipes.length).toBe(1);
+    });
+
+    test("calculates components correctly for single unit", () => {
+      const result = calculateComponents(sirenRecipeTree, 1);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.ProcessedConstructionMaterials, count: 40 },
+        { stuff: Materials.AssemblyMaterialsI, count: 85 },
+        { stuff: Materials.AssemblyMaterialsII, count: 100 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 55 },
+        { stuff: Materials.RareAlloys, count: 4 },
+      ]);
+    });
+
+    test("calculates components correctly for multiple units", () => {
+      const result = calculateComponents(sirenRecipeTree, 3);
+
+      expect(result.initial).toEqual([
+        { stuff: Materials.ProcessedConstructionMaterials, count: 120 },
+        { stuff: Materials.AssemblyMaterialsI, count: 255 },
+        { stuff: Materials.AssemblyMaterialsII, count: 300 },
+        { stuff: Materials.AssemblyMaterialsIII, count: 165 },
+        { stuff: Materials.RareAlloys, count: 12 },
+      ]);
+    });
+  });
+
   describe("Recipe calculation integration", () => {
     test("all torpedo bomber aircraft can be calculated without errors", () => {
-      const aircraftVehicles = [Vehicles.M925AustringerManOWar];
+      const aircraftVehicles = [
+        Vehicles.M925AustringerManOWar,
+        Vehicles.DaimonEO1Siren,
+      ];
 
       aircraftVehicles.forEach((vehicle) => {
         const recipes = RecipiesByStuff.get(vehicle)!;
